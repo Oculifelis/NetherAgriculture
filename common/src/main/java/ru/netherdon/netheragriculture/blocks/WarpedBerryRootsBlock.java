@@ -1,10 +1,10 @@
 package ru.netherdon.netheragriculture.blocks;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
@@ -20,8 +20,6 @@ import ru.netherdon.netheragriculture.registries.NATags;
 
 public class WarpedBerryRootsBlock extends NetherCropBlock
 {
-    public static final MapCodec<WarpedBerryRootsBlock> CODEC = Block.simpleCodec(WarpedBerryRootsBlock::new);
-
     private static final VoxelShape SHAPE0 = box(0f, 0f, 0f, 16f, 2f,16f);
     private static final VoxelShape SHAPE1 = box(0f, 0f, 0f, 16f, 6f,16f);
     private static final VoxelShape SHAPE2 = box(0f, 0f, 0f, 16f, 8f,16f);
@@ -38,7 +36,7 @@ public class WarpedBerryRootsBlock extends NetherCropBlock
     }
 
     @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult)
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult)
     {
         int age = this.getAge(state);
         if (age >= this.getMaxAge())
@@ -54,19 +52,14 @@ public class WarpedBerryRootsBlock extends NetherCropBlock
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
 
-        return super.useWithoutItem(state, level, pos, player, hitResult);
+        return super.use(state, level, pos, player, hand, hitResult);
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context)
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context)
     {
         int age = this.getAge(state);
         return SHAPE_BY_AGE[age];
     }
 
-    @Override
-    public MapCodec<? extends WarpedBerryRootsBlock> codec()
-    {
-        return CODEC;
-    }
 }

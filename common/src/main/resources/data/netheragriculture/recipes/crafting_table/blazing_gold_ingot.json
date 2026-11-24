@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "forge:ingots/gold"
+    },
+    {
+      "tag": "forge:ingots/gold"
+    },
+    {
+      "tag": "forge:drinks/blazing_blend"
+    },
+    {
+      "tag": "forge:drinks/blazing_blend"
+    },
+    {
+      "tag": "forge:drinks/blazing_blend"
+    },
+    {
+      "tag": "forge:drinks/blazing_blend"
+    }
+  ],
+  "result": {
+    "item": "netheragriculture:blazing_gold_ingot",
+    "count": 1
+  }
+}

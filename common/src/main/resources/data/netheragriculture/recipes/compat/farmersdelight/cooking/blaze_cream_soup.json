@@ -1,0 +1,34 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 600,
+  "experience": 2.0,
+  "recipe_book_tab": "meals",
+  "ingredients": [
+    {
+      "item": "netheragriculture:lothun"
+    },
+    {
+      "item": "minecraft:warped_fungus"
+    },
+    {
+      "item": "netheragriculture:blaze_fruit"
+    },
+    {
+      "tag": "netheragriculture:nether_spices"
+    }
+  ],
+  "container": {
+    "item": "minecraft:bowl",
+    "count": 1
+  },
+  "result": {
+    "item": "netheragriculture:blaze_cream_soup",
+    "count": 1
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ]
+}

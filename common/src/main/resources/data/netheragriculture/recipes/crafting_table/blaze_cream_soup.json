@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "item": "netheragriculture:lothun"
+    },
+    {
+      "item": "minecraft:warped_fungus"
+    },
+    {
+      "item": "netheragriculture:blaze_fruit"
+    },
+    {
+      "tag": "netheragriculture:nether_spices"
+    }
+  ],
+  "result": {
+    "item": "netheragriculture:blaze_cream_soup",
+    "count": 1
+  },
+  "conditions": [
+    {
+      "type": "netheragriculture:farmers_delight_integration"
+    }
+  ]
+}

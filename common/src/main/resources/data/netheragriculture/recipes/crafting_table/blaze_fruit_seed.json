@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "netheragriculture:blaze_fruit"
+    }
+  ],
+  "result": {
+    "item": "netheragriculture:blaze_fruit_seed",
+    "count": 1
+  }
+}

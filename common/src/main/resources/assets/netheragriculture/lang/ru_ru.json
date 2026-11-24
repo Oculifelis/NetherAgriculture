@@ -207,5 +207,7 @@
   "tag.block.netheragriculture.fertile_soils.warped_berry": "Плодородные почвы для искажённой ягоды",
   "tag.block.netheragriculture.fertile_soils.sinful_eyes": "Плодородные почвы для глаз грешников",
   "tag.block.netheragriculture.fertile_soils.lothun": "Плодородные почвы для лотуна",
-  "tag.block.netheragriculture.glowing_stems": "Светящиеся стебли"
+  "tag.block.netheragriculture.glowing_stems": "Светящиеся стебли",
+  "netheragriculture.viewer.cooking_time": "%s с",
+  "netheragriculture.viewer.experience": "%s опыта"
 }

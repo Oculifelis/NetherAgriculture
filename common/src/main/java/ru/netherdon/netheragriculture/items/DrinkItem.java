@@ -36,7 +36,7 @@ public class DrinkItem extends Item
         }
         else
         {
-            if (entityLiving instanceof Player player && !player.hasInfiniteMaterials())
+            if (entityLiving instanceof Player player && !player.getAbilities().instabuild)
             {
                 ItemStack itemstack = new ItemStack(Items.GLASS_BOTTLE);
                 if (!player.getInventory().add(itemstack))
@@ -54,7 +54,7 @@ public class DrinkItem extends Item
     }
 
     @Override
-    public int getUseDuration(ItemStack stack, LivingEntity entity)
+    public int getUseDuration(ItemStack stack)
     {
         return 40;
     }

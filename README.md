@@ -1,7 +1,9 @@
-![Logo](neoforge/src/main/resources/logo.png)
+![Logo](forge/src/main/resources/logo.png)
 
 ## About
 A **Minecraft mod** that adds **new crops** and **new food** to **the Nether**.
+
+This branch brings Nether Agriculture 2.1.1 to Minecraft 1.20.1 with Forge 47.4.28 and Java 17. NetherDon created the original mod. Oculifelis maintains this backport.
 
 ## FAQ
 - **Can I use this mod in my modpack?**

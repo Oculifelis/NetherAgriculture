@@ -1,0 +1,31 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "recipe_book_tab": "drinks",
+  "ingredients": [
+    {
+      "item": "netheragriculture:crimson_berry"
+    },
+    {
+      "item": "netheragriculture:crimson_berry"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "container": {
+    "item": "minecraft:glass_bottle",
+    "count": 1
+  },
+  "result": {
+    "item": "netheragriculture:crimson_berry_jam",
+    "count": 1
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ]
+}

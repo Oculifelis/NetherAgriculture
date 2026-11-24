@@ -16,7 +16,7 @@ public class BlazeFlightEffect extends MobEffect
     }
 
     @Override
-    public boolean applyEffectTick(LivingEntity entity, int tick)
+    public void applyEffectTick(LivingEntity entity, int tick)
     {
         MobEffectService.fireBlazeFlightTick(entity, tick);
 
@@ -28,14 +28,28 @@ public class BlazeFlightEffect extends MobEffect
             && NAServerConfig.get().entity.isBurningFromBlazeFlightEnabled()
         )
         {
-            player.igniteForTicks(20);
+            player.setRemainingFireTicks(20);
         }
 
-        return super.applyEffectTick(entity, tick);
+        super.applyEffectTick(entity, tick);
     }
 
     @Override
-    public boolean shouldApplyEffectTickThisTick(int i, int j)
+    public void removeAttributeModifiers(LivingEntity entity, net.minecraft.world.entity.ai.attributes.AttributeMap attributes, int amplifier) {
+        super.removeAttributeModifiers(entity, attributes, amplifier);
+        if (entity instanceof net.minecraft.server.level.ServerPlayer player
+                && player.getPersistentData().getBoolean("netheragriculture:blaze_flight_grant")) {
+            player.getPersistentData().remove("netheragriculture:blaze_flight_grant");
+            if (!player.isCreative() && !player.isSpectator()) {
+                player.getAbilities().mayfly = false;
+                player.getAbilities().flying = false;
+                player.onUpdateAbilities();
+            }
+        }
+    }
+
+    @Override
+    public boolean isDurationEffectTick(int i, int j)
     {
         return true;
     }

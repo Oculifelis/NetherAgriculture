@@ -9,7 +9,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potion;
-import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.PotionUtils;
 import ru.netherdon.netheragriculture.NetherAgriculture;
 import ru.netherdon.netheragriculture.services.RegistryManager;
 
@@ -166,7 +166,7 @@ public final class NACreativeTabs
             for (var entry : potionStacks.entrySet())
             {
                 entry.getValue().add(
-                    PotionContents.createItemStack(entry.getKey(), potion)
+                    PotionUtils.setPotion(new ItemStack(entry.getKey()), potion.value())
                 );
             }
         }

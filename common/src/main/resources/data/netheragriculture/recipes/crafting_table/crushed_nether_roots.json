@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "netheragriculture:nether_roots"
+    }
+  ],
+  "result": {
+    "item": "netheragriculture:crushed_nether_roots",
+    "count": 1
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "farmersdelight:cutting",
+  "tool": {
+    "tag": "forge:tools/knives"
+  },
+  "ingredients": [
+    {
+      "item": "netheragriculture:warped_berry_sprouts"
+    }
+  ],
+  "result": [
+    {
+      "item": "netheragriculture:warped_berry_seeds",
+      "count": 1
+    }
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ]
+}

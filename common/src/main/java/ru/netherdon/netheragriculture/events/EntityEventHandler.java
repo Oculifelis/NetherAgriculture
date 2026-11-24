@@ -13,7 +13,7 @@ public final class EntityEventHandler
         if (entity instanceof EnderMan enderMan)
         {
             enderMan.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(enderMan, LivingEntity.class, 10, true, false, (target) ->
-                target instanceof LivingEntity livingTarget && livingTarget.hasEffect(NAMobEffects.WARP))
+                target.hasEffect(NAMobEffects.WARP.value()))
             );
         }
     }

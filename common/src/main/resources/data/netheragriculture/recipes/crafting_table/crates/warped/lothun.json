@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "netheragriculture:lothun"
+    },
+    {
+      "item": "netheragriculture:lothun"
+    },
+    {
+      "item": "netheragriculture:lothun"
+    },
+    {
+      "item": "netheragriculture:lothun"
+    },
+    {
+      "item": "netheragriculture:warped_crate"
+    },
+    {
+      "item": "netheragriculture:lothun"
+    },
+    {
+      "item": "netheragriculture:lothun"
+    },
+    {
+      "item": "netheragriculture:lothun"
+    },
+    {
+      "item": "netheragriculture:lothun"
+    }
+  ],
+  "result": {
+    "item": "netheragriculture:warped_crate_of_lothun",
+    "count": 1
+  }
+}

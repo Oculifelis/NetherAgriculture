@@ -1,6 +1,5 @@
 package ru.netherdon.netheragriculture.blocks;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -22,8 +21,6 @@ import ru.netherdon.netheragriculture.services.EntityService;
 
 public class NetherFarmlandBlock extends Block
 {
-    public static final MapCodec<NetherFarmlandBlock> CODEC = Block.simpleCodec(NetherFarmlandBlock::new);
-
     public static final VoxelShape SHAPE = box(0, 0, 0, 16, 15, 16);
 
     public NetherFarmlandBlock(Properties properties)
@@ -32,13 +29,13 @@ public class NetherFarmlandBlock extends Block
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context)
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context)
     {
         return SHAPE;
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos)
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos)
     {
         if (direction == Direction.UP && !state.canSurvive(level, pos))
         {
@@ -49,7 +46,7 @@ public class NetherFarmlandBlock extends Block
     }
 
     @Override
-    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random)
+    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random)
     {
         super.tick(state, level, pos, random);
         if (!state.canSurvive(level, pos))
@@ -59,7 +56,7 @@ public class NetherFarmlandBlock extends Block
     }
 
     @Override
-    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos)
+    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos)
     {
         BlockPos posAbove = pos.above();
         BlockState stateAbove = level.getBlockState(posAbove);
@@ -86,16 +83,11 @@ public class NetherFarmlandBlock extends Block
     }
 
     @Override
-    protected boolean useShapeForLightOcclusion(BlockState state)
+    public boolean useShapeForLightOcclusion(BlockState state)
     {
         return true;
     }
 
-    @Override
-    protected MapCodec<? extends NetherFarmlandBlock> codec()
-    {
-        return CODEC;
-    }
 
     public static void turnToNetherrack(@Nullable Entity entity, BlockState state, Level level, BlockPos pos)
     {

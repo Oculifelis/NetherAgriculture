@@ -21,7 +21,7 @@ public class GlowingSporesInBottleItem extends BlockItem
     {
         InteractionResult interactionResult = super.useOn(context);
         Player player = context.getPlayer();
-        if (interactionResult.consumesAction() && player != null && !player.hasInfiniteMaterials())
+        if (interactionResult.consumesAction() && player != null && !player.getAbilities().instabuild)
         {
             ItemStack emptyStack = new ItemStack(this.container);
             if (player.getItemInHand(context.getHand()).isEmpty())

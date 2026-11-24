@@ -1,6 +1,6 @@
 package ru.netherdon.netheragriculture.config.settings.common;
 
-import net.neoforged.neoforge.common.ModConfigSpec;
+import net.minecraftforge.common.ForgeConfigSpec;
 import ru.netherdon.netheragriculture.misc.TranslationBuilder;
 
 public record ModCompatibilitySettings(
@@ -8,7 +8,7 @@ public record ModCompatibilitySettings(
     NethersDelightSettings nethersDelight
 )
 {
-    public static ModCompatibilitySettings create(ModConfigSpec.Builder builder, TranslationBuilder translation)
+    public static ModCompatibilitySettings create(ForgeConfigSpec.Builder builder, TranslationBuilder translation)
     {
         builder.push("ModCompatibility");
         translation.push("mod_compatibility");

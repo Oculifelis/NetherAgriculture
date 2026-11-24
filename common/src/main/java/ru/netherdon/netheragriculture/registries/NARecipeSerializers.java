@@ -3,7 +3,6 @@ package ru.netherdon.netheragriculture.registries;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
-import net.minecraft.world.item.crafting.SimpleCookingSerializer;
 import ru.netherdon.netheragriculture.recipes.crafting.EmptyingStorageRecipe;
 import ru.netherdon.netheragriculture.recipes.furnace.NetherCookingRecipe;
 import ru.netherdon.netheragriculture.services.RegistryManager;
@@ -16,7 +15,7 @@ public final class NARecipeSerializers
         REGISTER.register("emptying_storage", EmptyingStorageRecipe.Serializer::new);
 
     public static final Holder<RecipeSerializer<?>> NETHER_COOKING =
-        REGISTER.register("nether_cooking", () -> new SimpleCookingSerializer<>(NetherCookingRecipe::new, 100));
+        REGISTER.register("nether_cooking", NetherCookingRecipe.Serializer::new);
 
 
 

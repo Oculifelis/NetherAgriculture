@@ -1,12 +1,12 @@
 package ru.netherdon.netheragriculture.blocks;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -18,8 +18,6 @@ import net.minecraft.world.phys.BlockHitResult;
 
 public class CrateBlock extends Block
 {
-    public static final MapCodec<CrateBlock> CODEC = simpleCodec(CrateBlock::new);
-
     public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
 
     public CrateBlock(Properties properties)
@@ -29,14 +27,14 @@ public class CrateBlock extends Block
     }
 
     @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult)
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult)
     {
         if (tryToggleState(level, player, state, pos))
         {
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
 
-        return super.useWithoutItem(state, level, pos, player, hitResult);
+        return super.use(state, level, pos, player, hand, hitResult);
     }
 
     @Override
@@ -67,9 +65,4 @@ public class CrateBlock extends Block
         return false;
     }
 
-    @Override
-    protected MapCodec<? extends CrateBlock> codec()
-    {
-        return CODEC;
-    }
 }

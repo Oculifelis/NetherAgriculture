@@ -1,6 +1,5 @@
 package ru.netherdon.netheragriculture.blocks;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
@@ -25,8 +24,6 @@ import java.util.Map;
 
 public class AzureMelonCropBlock extends Block
 {
-    public static final MapCodec<AzureMelonCropBlock> CODEC = simpleCodec(AzureMelonCropBlock::new);
-
     public static final BooleanProperty ATTACHED = BlockStateProperties.ATTACHED;
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
 
@@ -61,7 +58,7 @@ public class AzureMelonCropBlock extends Block
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction facing, BlockState facingState, LevelAccessor level, BlockPos currentPos, BlockPos facingPos)
+    public BlockState updateShape(BlockState state, Direction facing, BlockState facingState, LevelAccessor level, BlockPos currentPos, BlockPos facingPos)
     {
         if (!facingState.is(NABlocks.ATTACHED_AZURE_MELON_STEM.value()) && facing == state.getValue(FACING))
         {
@@ -72,7 +69,7 @@ public class AzureMelonCropBlock extends Block
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context)
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context)
     {
         Direction facing = state.getValue(FACING);
         boolean attached = state.getValue(ATTACHED);
@@ -80,27 +77,27 @@ public class AzureMelonCropBlock extends Block
     }
 
     @Override
-    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos)
+    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos)
     {
         BlockPos posBelow = pos.below();
         return level.getBlockState(posBelow).isFaceSturdy(level, posBelow, Direction.UP);
     }
 
     @Override
-    public ItemStack getCloneItemStack(LevelReader levelReader, BlockPos blockPos, BlockState blockState)
+    public ItemStack getCloneItemStack(BlockGetter levelReader, BlockPos blockPos, BlockState blockState)
     {
         return NAItems.AZURE_MELON.value().getDefaultInstance();
     }
 
     @Override
-    protected BlockState rotate(BlockState state, Rotation rotation)
+    public BlockState rotate(BlockState state, Rotation rotation)
     {
         Direction facing = state.getValue(FACING);
         return state.setValue(FACING, rotation.rotate(facing));
     }
 
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror)
+    public BlockState mirror(BlockState state, Mirror mirror)
     {
         Direction facing = state.getValue(FACING);
         return state.setValue(FACING, mirror.mirror(facing));
@@ -113,9 +110,4 @@ public class AzureMelonCropBlock extends Block
         builder.add(ATTACHED, FACING);
     }
 
-    @Override
-    protected MapCodec<? extends AzureMelonCropBlock> codec()
-    {
-        return CODEC;
-    }
 }

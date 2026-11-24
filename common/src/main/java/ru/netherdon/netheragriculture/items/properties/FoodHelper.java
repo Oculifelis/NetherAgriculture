@@ -1,7 +1,6 @@
 package ru.netherdon.netheragriculture.items.properties;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -15,25 +14,38 @@ import java.util.List;
 
 public class FoodHelper
 {
-    public static void appendTooltip(ItemStack stack, Item.TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag)
+    public static ItemStack returnContainer(ItemStack remaining, net.minecraft.world.entity.LivingEntity eater, Item container) {
+        if (container == net.minecraft.world.item.Items.AIR ||
+                eater instanceof net.minecraft.world.entity.player.Player player && player.getAbilities().instabuild) {
+            return remaining;
+        }
+        ItemStack returned = new ItemStack(container);
+        if (remaining.isEmpty()) return returned;
+        if (eater instanceof net.minecraft.world.entity.player.Player player && !player.getInventory().add(returned)) {
+            player.drop(returned, false);
+        }
+        return remaining;
+    }
+
+    public static void appendTooltip(ItemStack stack, net.minecraft.world.level.Level context, List<Component> tooltipComponents, TooltipFlag tooltipFlag)
     {
-        FoodProperties food = stack.get(DataComponents.FOOD);
+        FoodProperties food = stack.getFoodProperties(null);
         if (food != null)
         {
             appendTooltip(food, context, tooltipComponents, tooltipFlag);
         }
     }
 
-    public static void appendTooltip(FoodProperties food, Item.TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag)
+    public static void appendTooltip(FoodProperties food, net.minecraft.world.level.Level context, List<Component> tooltipComponents, TooltipFlag tooltipFlag)
     {
-        for (FoodProperties.PossibleEffect effect : food.effects())
+        for (var effect : food.getEffects())
         {
-            Component text = createEffectTooltip(effect.effect(), effect.probability(), context, tooltipFlag);
+            Component text = createEffectTooltip(effect.getFirst(), effect.getSecond(), context, tooltipFlag);
             tooltipComponents.add(text);
         }
     }
 
-    public static Component createEffectTooltip(MobEffectInstance effectInstance, float probability, Item.TooltipContext context, TooltipFlag tooltipFlag)
+    public static Component createEffectTooltip(MobEffectInstance effectInstance, float probability, net.minecraft.world.level.Level context, TooltipFlag tooltipFlag)
     {
         MutableComponent prefix = Component.empty();
         if (probability != 1f)
@@ -41,7 +53,7 @@ public class FoodHelper
             prefix = Component.literal("*");
         }
 
-        ChatFormatting formatting = effectInstance.getEffect().value().getCategory().getTooltipFormatting();
+        ChatFormatting formatting = effectInstance.getEffect().getCategory().getTooltipFormatting();
 
         MutableComponent name = Component.translatable(effectInstance.getDescriptionId());
         if (effectInstance.getAmplifier() > 0)
@@ -54,7 +66,7 @@ public class FoodHelper
         if (!effectInstance.endsWithin(20))
         {
             name = Component.translatable(
-                "potion.withDuration", name, MobEffectUtil.formatDuration(effectInstance, 1f, context.tickRate())
+                "potion.withDuration", name, MobEffectUtil.formatDuration(effectInstance, 1f)
             );
         }
 

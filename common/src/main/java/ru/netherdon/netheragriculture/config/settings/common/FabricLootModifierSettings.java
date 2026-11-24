@@ -1,13 +1,13 @@
 package ru.netherdon.netheragriculture.config.settings.common;
 
-import net.neoforged.neoforge.common.ModConfigSpec;
+import net.minecraftforge.common.ForgeConfigSpec;
 import ru.netherdon.netheragriculture.misc.TranslationBuilder;
 
 public record FabricLootModifierSettings(
-    ModConfigSpec.BooleanValue striderEnabled,
-    ModConfigSpec.BooleanValue hoglinEnabled,
-    ModConfigSpec.BooleanValue bastionHoglinStableEnabled,
-    ModConfigSpec.BooleanValue netherBridgeEnabled
+    ForgeConfigSpec.BooleanValue striderEnabled,
+    ForgeConfigSpec.BooleanValue hoglinEnabled,
+    ForgeConfigSpec.BooleanValue bastionHoglinStableEnabled,
+    ForgeConfigSpec.BooleanValue netherBridgeEnabled
 )
 {
     public static final boolean DEFAULT_LOOT_MODIFIER_STRIDER_LEG_ENABLED = true;
@@ -15,12 +15,12 @@ public record FabricLootModifierSettings(
     public static final boolean DEFAULT_LOOT_MODIFIER_NETHER_BRIDGE_ENABLED = true;
     public static final boolean DEFAULT_LOOT_MODIFIER_BASTION_HOGLIN_STABLE_ENABLED = true;
 
-    public boolean isStriderEnabled() { return this.striderEnabled.getAsBoolean(); }
-    public boolean isHoglinEnabled() { return this.hoglinEnabled.getAsBoolean(); }
-    public boolean isBastionHoglinStableEnabled() { return this.bastionHoglinStableEnabled.getAsBoolean(); }
-    public boolean isNetherBridgeEnabled() { return this.netherBridgeEnabled.getAsBoolean(); }
+    public boolean isStriderEnabled() { return this.striderEnabled.get(); }
+    public boolean isHoglinEnabled() { return this.hoglinEnabled.get(); }
+    public boolean isBastionHoglinStableEnabled() { return this.bastionHoglinStableEnabled.get(); }
+    public boolean isNetherBridgeEnabled() { return this.netherBridgeEnabled.get(); }
 
-    public static FabricLootModifierSettings create(ModConfigSpec.Builder builder, TranslationBuilder translation)
+    public static FabricLootModifierSettings create(ForgeConfigSpec.Builder builder, TranslationBuilder translation)
     {
         return new FabricLootModifierSettings(
             builder.translation(translation.build("strider"))

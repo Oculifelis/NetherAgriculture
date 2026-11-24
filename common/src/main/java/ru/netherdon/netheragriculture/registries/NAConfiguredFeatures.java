@@ -1,6 +1,7 @@
 package ru.netherdon.netheragriculture.registries;
 
 import net.minecraft.core.registries.Registries;
+import ru.netherdon.netheragriculture.forge.mixin.WeightedStateAccess;
 import net.minecraft.data.worldgen.features.NetherFeatures;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -63,13 +64,15 @@ public final class NAConfiguredFeatures
             && config.stateProvider instanceof WeightedStateProvider provider
         )
         {
+            WeightedStateAccess states = (WeightedStateAccess) provider;
             SimpleWeightedRandomList.Builder<BlockState> builder = SimpleWeightedRandomList.builder();
-            for (WeightedEntry.Wrapper<BlockState> wrapper : provider.weightedList.unwrap())
+            for (WeightedEntry.Wrapper<BlockState> wrapper : states.netheragriculture$getStates().unwrap())
             {
-                builder.add(wrapper.data(), wrapper.weight().asInt());
+                if (wrapper.getData().is(NABlocks.GLOWING_FUNGUS.value())) return;
+                builder.add(wrapper.getData(), wrapper.getWeight().asInt());
             }
             builder.add(NABlocks.GLOWING_FUNGUS.value().defaultBlockState(), weight);
-            provider.weightedList = builder.build();
+            states.netheragriculture$setStates(builder.build());
         }
     }
 

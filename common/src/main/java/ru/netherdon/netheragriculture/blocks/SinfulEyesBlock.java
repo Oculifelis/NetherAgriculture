@@ -1,6 +1,5 @@
 package ru.netherdon.netheragriculture.blocks;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.state.BlockState;
@@ -10,8 +9,6 @@ import ru.netherdon.netheragriculture.registries.NATags;
 
 public class SinfulEyesBlock extends NetherCropBlock
 {
-    public static final MapCodec<SinfulEyesBlock> CODEC = simpleCodec(SinfulEyesBlock::new);
-
     private static final VoxelShape[] SHAPE_BY_AGE = new VoxelShape[]
     {
         box(0f, 0f, 0f, 16f, 2f,16f),
@@ -30,15 +27,10 @@ public class SinfulEyesBlock extends NetherCropBlock
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context)
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context)
     {
         int age = this.getAge(state);
         return SHAPE_BY_AGE[age];
     }
 
-    @Override
-    public MapCodec<? extends SinfulEyesBlock> codec()
-    {
-        return CODEC;
-    }
 }

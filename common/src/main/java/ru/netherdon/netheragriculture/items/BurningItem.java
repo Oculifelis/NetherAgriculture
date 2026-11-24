@@ -28,7 +28,7 @@ public class BurningItem extends Item
             && NAServerConfig.get().entity.isBurningFromItemEnabled()
         )
         {
-            entity.igniteForTicks(this.getFireTicks());
+            entity.setRemainingFireTicks(this.getFireTicks());
         }
     }
 

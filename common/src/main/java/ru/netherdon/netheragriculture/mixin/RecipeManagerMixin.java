@@ -44,7 +44,7 @@ public abstract class RecipeManagerMixin
     {
         for (String recipeId : recipeIds)
         {
-            map.remove(ResourceLocation.fromNamespaceAndPath(modId,recipeId));
+            map.remove(new ResourceLocation(modId,recipeId));
         }
     }
 }

@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "#forge:foods/cooked_hoglin",
+    "#forge:foods/cooked_strider_leg"
+  ]
+}

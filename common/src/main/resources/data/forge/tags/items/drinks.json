@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#forge:drinks/blazing_blend",
+    "#forge:drinks/crimson_berry_jam",
+    "#forge:drinks/warped_berry_jam"
+  ]
+}

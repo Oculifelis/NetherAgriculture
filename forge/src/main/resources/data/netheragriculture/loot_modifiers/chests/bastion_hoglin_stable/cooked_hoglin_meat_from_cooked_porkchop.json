@@ -1,0 +1,17 @@
+{
+  "type": "netheragriculture:replace_item",
+  "conditions": [
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "minecraft:chests/bastion_hoglin_stable"
+    }
+  ],
+  "from": {
+    "item": "minecraft:cooked_porkchop"
+  },
+  "to": {
+    "id": "netheragriculture:cooked_hoglin_meat",
+    "Count": 1
+  },
+  "unless_mod_loaded": "mynethersdelight"
+}

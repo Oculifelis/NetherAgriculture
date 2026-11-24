@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "netheragriculture:small_crimson_crate"
+    },
+    {
+      "item": "netheragriculture:lothun"
+    },
+    {
+      "item": "netheragriculture:lothun"
+    },
+    {
+      "item": "netheragriculture:lothun"
+    },
+    {
+      "item": "netheragriculture:lothun"
+    }
+  ],
+  "result": {
+    "item": "netheragriculture:small_crimson_crate_of_lothun",
+    "count": 1
+  }
+}

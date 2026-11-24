@@ -1,0 +1,77 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev.legacyforge'
+}
+group = 'ru.netherdon.netheragriculture'
+version = mod_version
+base.archivesName = "netheragriculture-forge-${minecraft_version}"
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+sourceSets.main {
+    java.srcDir rootProject.file('common/src/main/java')
+    resources.srcDir rootProject.file('common/src/main/resources')
+    resources.exclude '*.accesswidener'
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.blamejared.com/' }
+    maven { url = 'https://maven.terraformersmc.com/' }
+    maven { url = 'https://maven.shedaniel.me/' }
+}
+
+legacyForge {
+    version = "${minecraft_version}-${forge_version}"
+    parchment {
+        minecraftVersion = '1.20.1'
+        mappingsVersion = '2023.09.03'
+    }
+    runs {
+        server {
+            server()
+            programArgument '--nogui'
+        }
+        gameTestServer {
+            type = 'gameTestServer'
+            systemProperty 'forge.enabledGameTestNamespaces', 'netheragriculture'
+            systemProperty 'java.awt.headless', 'true'
+        }
+    }
+    mods { netheragriculture { sourceSet sourceSets.main } }
+}
+mixin {
+    add(sourceSets.main, 'netheragriculture.refmap.json')
+    config 'netheragriculture.mixins.json'
+    config 'netheragriculture.forge.mixins.json'
+}
+dependencies {
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    compileOnly "mezz.jei:jei-1.20.1-common-api:${jei_version}"
+    compileOnly "mezz.jei:jei-1.20.1-forge-api:${jei_version}"
+    modCompileOnly("dev.emi:emi-forge:${emi_version}:api") { transitive = false }
+    modCompileOnly("me.shedaniel.cloth:cloth-config-forge:${cloth_version}") { transitive = false }
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.named('jar') {
+    from(rootProject.file('LICENSE.txt')) { into 'META-INF' }
+    manifest.attributes('MixinConfigs': 'netheragriculture.mixins.json,netheragriculture.forge.mixins.json')
+    manifest.attributes('Implementation-Version': project.version, 'Source-Revision': providers.exec {
+        workingDir rootProject.projectDir
+        commandLine 'git', 'rev-parse', 'HEAD'
+    }.standardOutput.asText.get().trim())
+    finalizedBy 'reobfJar'
+}
+
+if (providers.gradleProperty('portChecks').isPresent()) {
+    sourceSets {
+        gametest {
+            compileClasspath += sourceSets.main.output + configurations.compileClasspath
+            runtimeClasspath += sourceSets.main.output + configurations.runtimeClasspath
+        }
+    }
+    legacyForge.mods { netheragriculture_checks { sourceSet(sourceSets.gametest) } }
+    legacyForge.runs.gameTestServer {
+        gameDirectory = file('build/survival-world')
+        jvmArgument '-Xmx2G'
+    }
+}

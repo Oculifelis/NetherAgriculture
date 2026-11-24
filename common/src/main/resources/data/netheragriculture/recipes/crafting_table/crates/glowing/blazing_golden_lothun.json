@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "netheragriculture:blazing_golden_lothun"
+    },
+    {
+      "item": "netheragriculture:blazing_golden_lothun"
+    },
+    {
+      "item": "netheragriculture:blazing_golden_lothun"
+    },
+    {
+      "item": "netheragriculture:blazing_golden_lothun"
+    },
+    {
+      "item": "netheragriculture:glowing_crate"
+    },
+    {
+      "item": "netheragriculture:blazing_golden_lothun"
+    },
+    {
+      "item": "netheragriculture:blazing_golden_lothun"
+    },
+    {
+      "item": "netheragriculture:blazing_golden_lothun"
+    },
+    {
+      "item": "netheragriculture:blazing_golden_lothun"
+    }
+  ],
+  "result": {
+    "item": "netheragriculture:glowing_crate_of_blazing_golden_lothun",
+    "count": 1
+  }
+}

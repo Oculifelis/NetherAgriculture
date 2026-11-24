@@ -1,0 +1,13 @@
+{
+  "type": "netheragriculture:emptying_storage",
+  "input": {
+    "item": "netheragriculture:crimson_crate_of_blaze_fruit"
+  },
+  "storage": {
+    "item": "netheragriculture:crimson_crate"
+  },
+  "result": {
+    "item": "netheragriculture:blaze_fruit",
+    "count": 8
+  }
+}

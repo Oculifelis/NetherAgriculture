@@ -1,7 +1,7 @@
 package ru.netherdon.netheragriculture.config;
 
-import net.neoforged.fml.config.IConfigSpec;
-import net.neoforged.neoforge.common.ModConfigSpec;
+
+import net.minecraftforge.common.ForgeConfigSpec;
 import org.apache.commons.lang3.tuple.Pair;
 import org.jetbrains.annotations.Nullable;
 import ru.netherdon.netheragriculture.NetherAgriculture;
@@ -14,13 +14,13 @@ import ru.netherdon.netheragriculture.misc.TranslationBuilder;
 import ru.netherdon.netheragriculture.services.ModLoaderService;
 
 import static ru.netherdon.netheragriculture.misc.TranslationHelper.key;
-import static net.neoforged.neoforge.common.ModConfigSpec.*;
+import static net.minecraftforge.common.ForgeConfigSpec.*;
 
 public final class NACommonConfig
 {
     public static final String FILE_NAME = NetherAgriculture.ID + "/common.toml";
     private static final Builder BUILDER = new Builder();
-    private static final Pair<NACommonConfig, ModConfigSpec> PAIR = BUILDER.configure(NACommonConfig::new);
+    private static final Pair<NACommonConfig, ForgeConfigSpec> PAIR = BUILDER.configure(NACommonConfig::new);
 
     public final OverrideSettings overrides;
     public final ModCompatibilitySettings modCompatibility;
@@ -37,7 +37,7 @@ public final class NACommonConfig
         return PAIR.getLeft();
     }
 
-    public static IConfigSpec getSpec()
+    public static ForgeConfigSpec getSpec()
     {
         return PAIR.getRight();
     }

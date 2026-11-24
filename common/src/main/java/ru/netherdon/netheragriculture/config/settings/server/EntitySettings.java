@@ -1,20 +1,20 @@
 package ru.netherdon.netheragriculture.config.settings.server;
 
-import net.neoforged.neoforge.common.ModConfigSpec;
+import net.minecraftforge.common.ForgeConfigSpec;
 import ru.netherdon.netheragriculture.misc.TranslationBuilder;
 
 public record EntitySettings(
-    ModConfigSpec.BooleanValue burningFromItemEnabled,
-    ModConfigSpec.BooleanValue burningFromBlazeFlightEnabled
+    ForgeConfigSpec.BooleanValue burningFromItemEnabled,
+    ForgeConfigSpec.BooleanValue burningFromBlazeFlightEnabled
 )
 {
     public static final boolean DEFAULT_BURNING_FROM_ITEMS_ENABLED = true;
     public static final boolean DEFAULT_BURNING_FROM_BLAZE_FLIGHT_ENABLED = true;
 
-    public boolean isBurningFromItemEnabled() { return this.burningFromItemEnabled.getAsBoolean(); }
-    public boolean isBurningFromBlazeFlightEnabled() { return this.burningFromBlazeFlightEnabled.getAsBoolean(); }
+    public boolean isBurningFromItemEnabled() { return this.burningFromItemEnabled.get(); }
+    public boolean isBurningFromBlazeFlightEnabled() { return this.burningFromBlazeFlightEnabled.get(); }
 
-    public static EntitySettings create(ModConfigSpec.Builder builder, TranslationBuilder translation)
+    public static EntitySettings create(ForgeConfigSpec.Builder builder, TranslationBuilder translation)
     {
         builder.push("Entity");
         translation.push("entity");

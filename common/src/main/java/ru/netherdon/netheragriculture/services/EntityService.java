@@ -1,6 +1,6 @@
 package ru.netherdon.netheragriculture.services;
 
-import dev.architectury.injectables.annotations.ExpectPlatform;
+import ru.netherdon.netheragriculture.services.forge.EntityServiceImpl;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -19,17 +19,15 @@ public final class EntityService
             || EntityService.isLocalImmuneToFire(entity);
     }
 
-    @ExpectPlatform
     @Contract(pure = true)
     private static boolean isLocalImmuneToFire(Entity entity)
     {
-        throw new UnsupportedOperationException();
+        return EntityServiceImpl.isLocalImmuneToFire(entity);
     }
 
-    @ExpectPlatform
     @Contract(pure = true)
     public static boolean canTrample(Entity entity, BlockState state, BlockPos pos, float fallDistance)
     {
-        throw new UnsupportedOperationException();
+        return EntityServiceImpl.canTrample(entity, state, pos, fallDistance);
     }
 }

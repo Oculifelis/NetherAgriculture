@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "netheragriculture:sinful_eyes"
+    },
+    {
+      "item": "netheragriculture:sinful_eyes"
+    },
+    {
+      "item": "netheragriculture:sinful_eyes"
+    },
+    {
+      "item": "netheragriculture:sinful_eyes"
+    },
+    {
+      "item": "netheragriculture:warped_crate"
+    },
+    {
+      "item": "netheragriculture:sinful_eyes"
+    },
+    {
+      "item": "netheragriculture:sinful_eyes"
+    },
+    {
+      "item": "netheragriculture:sinful_eyes"
+    },
+    {
+      "item": "netheragriculture:sinful_eyes"
+    }
+  ],
+  "result": {
+    "item": "netheragriculture:warped_crate_of_sinful_eyes",
+    "count": 1
+  }
+}

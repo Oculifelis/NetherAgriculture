@@ -3,6 +3,10 @@ package ru.netherdon.netheragriculture.compat.jei;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.constants.RecipeTypes;
+import mezz.jei.api.constants.VanillaTypes;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.network.chat.Component;
+import java.util.List;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
@@ -55,5 +59,17 @@ public class NAJeiPlugin implements IModPlugin
         registration.addRecipes(NetherCookingCategory.TYPE,
             Minecraft.getInstance().level.getRecipeManager().getAllRecipesFor(NARecipeTypes.NETHER_COOKING.value())
         );
+        registration.addIngredientInfo(new ItemStack(NAItems.HOGLIN_MEAT.value()), VanillaTypes.ITEM_STACK,
+            Component.translatable("jei.netheragriculture.info.hoglin_meat"));
+        registration.addIngredientInfo(new ItemStack(NAItems.STRIDER_LEG.value()), VanillaTypes.ITEM_STACK,
+            Component.translatable("jei.netheragriculture.info.strider_leg"));
+        registration.addIngredientInfo(new ItemStack(NAItems.BLAZE_FRUIT_SEED.value()), VanillaTypes.ITEM_STACK,
+            Component.translatable("jei.netheragriculture.info.blaze_fruit_seed"));
+        registration.addIngredientInfo(List.of(new ItemStack(NAItems.CRIMSON_BERRY_SEEDS.value()),
+            new ItemStack(NAItems.CRIMSON_BERRY.value())), VanillaTypes.ITEM_STACK,
+            Component.translatable("jei.netheragriculture.info.crimson_berries"));
+        registration.addIngredientInfo(List.of(new ItemStack(NAItems.WARPED_BERRY_SEEDS.value()),
+            new ItemStack(NAItems.WARPED_BERRY.value())), VanillaTypes.ITEM_STACK,
+            Component.translatable("jei.netheragriculture.info.warped_berries"));
     }
 }

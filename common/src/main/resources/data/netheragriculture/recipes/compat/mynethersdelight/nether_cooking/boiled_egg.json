@@ -1,0 +1,22 @@
+{
+  "type": "netheragriculture:nether_cooking",
+  "category": "food",
+  "experience": 0.35,
+  "cookingtime": 200,
+  "ingredient": {
+    "item": "mynethersdelight:strider_egg"
+  },
+  "result": {
+    "item": "mynethersdelight:boiled_egg"
+  },
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "mynethersdelight:strider_egg"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "mynethersdelight:boiled_egg"
+    }
+  ]
+}

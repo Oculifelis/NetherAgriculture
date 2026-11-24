@@ -22,8 +22,8 @@ import java.util.List;
 public class StriderTreatItem extends Item
 {
     private static final Lazy<List<MobEffectInstance>> EFFECTS = Lazy.lazy(() -> List.of(
-        new MobEffectInstance(NAMobEffects.INTERNAL_HEAT, 6000, 0),
-        new MobEffectInstance(NAMobEffects.LONG_LEGS, 6000, 0),
+        new MobEffectInstance(NAMobEffects.INTERNAL_HEAT.value(), 6000, 0),
+        new MobEffectInstance(NAMobEffects.LONG_LEGS.value(), 6000, 0),
         new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 6000, 0),
         new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 6000, 0)
     ));
@@ -34,7 +34,7 @@ public class StriderTreatItem extends Item
     }
 
     @Override
-    public void appendHoverText(ItemStack itemStack, TooltipContext tooltipContext, List<Component> tooltip, TooltipFlag tooltipFlag)
+    public void appendHoverText(ItemStack itemStack, net.minecraft.world.level.Level tooltipContext, List<Component> tooltip, TooltipFlag tooltipFlag)
     {
         super.appendHoverText(itemStack, tooltipContext, tooltip, tooltipFlag);
         tooltip.add(Component.translatable(this.getDescriptionId() + ".description").withStyle(ChatFormatting.GRAY));
@@ -68,7 +68,7 @@ public class StriderTreatItem extends Item
             }
         }
 
-        stack.consume(1, player);
+        if (!player.getAbilities().instabuild) stack.shrink(1);
     }
 
     public static InteractionResult mobInteract(ItemStack stack, Level level, Entity entity, Player player)

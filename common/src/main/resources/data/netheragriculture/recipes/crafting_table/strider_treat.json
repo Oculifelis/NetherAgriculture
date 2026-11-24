@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "netheragriculture:mortofruct_half"
+    },
+    {
+      "item": "netheragriculture:blazing_golden_lothun"
+    },
+    {
+      "item": "minecraft:warped_fungus"
+    },
+    {
+      "item": "minecraft:warped_fungus"
+    }
+  ],
+  "result": {
+    "item": "netheragriculture:strider_treat",
+    "count": 1
+  }
+}

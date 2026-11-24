@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "netheragriculture:warped_crate"
+    }
+  },
+  "result": {
+    "item": "netheragriculture:small_warped_crate",
+    "count": 6
+  }
+}

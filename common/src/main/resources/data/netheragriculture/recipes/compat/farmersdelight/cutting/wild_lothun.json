@@ -1,0 +1,28 @@
+{
+  "type": "farmersdelight:cutting",
+  "tool": {
+    "tag": "forge:tools/knives"
+  },
+  "ingredients": [
+    {
+      "item": "netheragriculture:wild_lothun"
+    }
+  ],
+  "result": [
+    {
+      "item": "netheragriculture:lothun",
+      "count": 1
+    },
+    {
+      "item": "netheragriculture:crushed_warped_roots",
+      "count": 1,
+      "chance": 0.5
+    }
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ]
+}

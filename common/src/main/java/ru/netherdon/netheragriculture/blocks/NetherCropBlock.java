@@ -1,6 +1,5 @@
 package ru.netherdon.netheragriculture.blocks;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -15,14 +14,13 @@ import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import org.jetbrains.annotations.Nullable;
+import net.minecraftforge.common.PlantType;
 import ru.netherdon.netheragriculture.services.CropService;
 
 import java.util.Objects;
 
 public class NetherCropBlock extends CropBlock implements INetherCrop
 {
-    public static final MapCodec<NetherCropBlock> CODEC = Block.simpleCodec(NetherCropBlock::new);
-
     @Nullable
     private final TagKey<Block> fertileSoilsTag;
 
@@ -38,7 +36,7 @@ public class NetherCropBlock extends CropBlock implements INetherCrop
     }
 
     @Override
-    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random)
+    public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random)
     {
         if (this.canGrow(state, level, pos))
         {
@@ -79,13 +77,19 @@ public class NetherCropBlock extends CropBlock implements INetherCrop
     }
 
     @Override
+    public PlantType getPlantType(BlockGetter level, BlockPos pos)
+    {
+        return PlantType.get("netheragriculture_crop");
+    }
+
+    @Override
     protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos)
     {
         return state.getBlock() instanceof NetherFarmlandBlock;
     }
 
     @Override
-    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos)
+    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos)
     {
         BlockPos blockpos = pos.below();
         BlockState belowBlockState = level.getBlockState(blockpos);
@@ -106,11 +110,6 @@ public class NetherCropBlock extends CropBlock implements INetherCrop
         return super.getBaseSeedId();
     }
 
-    @Override
-    public MapCodec<? extends NetherCropBlock> codec()
-    {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder)

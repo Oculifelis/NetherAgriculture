@@ -46,39 +46,39 @@ public final class NAItems
     public static final Holder<Item> COOKED_STRIDER_LEG = registerItem("cooked_strider_leg", FoodItem::new, new Item.Properties().food(NAFoods.COOKED_STRIDER_LEG).fireResistant());
 
     public static final Holder<Item> NETHER_BARBECUE_ON_A_STICK = REGISTER.register("nether_barbecue_on_a_stick", () -> new FoodItem(
-        new Item.Properties().stacksTo(16).food(NAFoods.NETHER_BARBECUE_ON_A_STICK)
+        new Item.Properties().stacksTo(16).food(NAFoods.NETHER_BARBECUE_ON_A_STICK), Items.STICK
     ));
 
     public static final Holder<Item> BLAZE_CREAM_SOUP = REGISTER.register("blaze_cream_soup", () -> new BurningFoodItem(
         100,
-        new Item.Properties().stacksTo(16).food(NAFoods.BLAZE_CREAM_SOUP).fireResistant()
+        new Item.Properties().stacksTo(16).food(NAFoods.BLAZE_CREAM_SOUP).fireResistant(), Items.BOWL
     ));
     public static final Holder<Item> NETHER_MUSHROOM_STEW = REGISTER.register("nether_mushroom_stew", () -> new FoodItem(
-        new Item.Properties().stacksTo(16).food(NAFoods.NETHER_MUSHROOM_STEW)
+        new Item.Properties().stacksTo(16).food(NAFoods.NETHER_MUSHROOM_STEW), Items.BOWL
     ));
     public static final Holder<Item> GLOWING_MUSHROOM_STEW = REGISTER.register("glowing_mushroom_stew", () -> new FoodItem(
-        new Item.Properties().stacksTo(16).food(NAFoods.GLOWING_MUSHROOM_STEW)
+        new Item.Properties().stacksTo(16).food(NAFoods.GLOWING_MUSHROOM_STEW), Items.BOWL
     ));
     public static final Holder<Item> NETHER_FRUIT_SALAD = REGISTER.register("nether_fruit_salad", () -> new FoodItem(
-        new Item.Properties().stacksTo(16).food(NAFoods.NETHER_FRUIT_SALAD)
+        new Item.Properties().stacksTo(16).food(NAFoods.NETHER_FRUIT_SALAD), Items.BOWL
     ));
     public static final Holder<Item> GLAZED_HOGLIN_MEAT = REGISTER.register("glazed_hoglin_meat", () -> new FoodItem(
-        new Item.Properties().stacksTo(16).food(NAFoods.GLAZED_HOGLIN_MEAT)
+        new Item.Properties().stacksTo(16).food(NAFoods.GLAZED_HOGLIN_MEAT), Items.BOWL
     ));
     public static final Holder<Item> NETHER_PORK_ROAST = REGISTER.register("nether_pork_roast", () -> new FoodItem(
-        new Item.Properties().stacksTo(16).food(NAFoods.NETHER_PORK_ROAST)
+        new Item.Properties().stacksTo(16).food(NAFoods.NETHER_PORK_ROAST), Items.BOWL
     ));
     public static final Holder<Item> STRIDER_WITH_VEGETABLES = REGISTER.register("strider_with_vegetables", () -> new FoodItem(
-        new Item.Properties().stacksTo(16).food(NAFoods.STRIDER_WITH_VEGETABLES)
+        new Item.Properties().stacksTo(16).food(NAFoods.STRIDER_WITH_VEGETABLES), Items.BOWL
     ));
     public static final Holder<Item> AZURE_MELON_PUREE = REGISTER.register("azure_melon_puree", () -> new FoodItem(
         new Item.Properties().stacksTo(16).food(NAFoods.AZURE_MELON_PUREE)
     ));
     public static final Holder<Item> AZURE_MELON_JELLY = REGISTER.register("azure_melon_jelly", () -> new FoodItem(
-        new Item.Properties().stacksTo(16).food(NAFoods.AZURE_MELON_JELLY)
+        new Item.Properties().stacksTo(16).food(NAFoods.AZURE_MELON_JELLY), Items.BOWL
     ));
     public static final Holder<Item> NETHER_BERRY_JELLY = REGISTER.register("nether_berry_jelly", () -> new FoodItem(
-        new Item.Properties().stacksTo(16).food(NAFoods.NETHER_BERRY_JELLY)
+        new Item.Properties().stacksTo(16).food(NAFoods.NETHER_BERRY_JELLY), Items.BOWL
     ));
 
     public static final Holder<Item> CRIMSON_BERRY_JAM = REGISTER.register("crimson_berry_jam", () -> new JamItem(

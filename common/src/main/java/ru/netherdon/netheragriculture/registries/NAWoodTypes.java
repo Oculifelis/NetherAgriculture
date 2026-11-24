@@ -14,9 +14,6 @@ public final class NAWoodTypes
         new BlockSetType(
             name("glowing"),
             true,
-            true,
-            true,
-            BlockSetType.PressurePlateSensitivity.EVERYTHING,
             SoundType.NETHER_WOOD,
             SoundEvents.NETHER_WOOD_DOOR_CLOSE,
             SoundEvents.NETHER_WOOD_DOOR_OPEN,

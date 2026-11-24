@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "item": "netheragriculture:azure_melon_slice"
+    },
+    {
+      "item": "netheragriculture:azure_melon_slice"
+    },
+    {
+      "tag": "forge:bones"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "result": {
+    "item": "netheragriculture:azure_melon_jelly",
+    "count": 1
+  },
+  "conditions": [
+    {
+      "type": "netheragriculture:farmers_delight_integration"
+    }
+  ]
+}

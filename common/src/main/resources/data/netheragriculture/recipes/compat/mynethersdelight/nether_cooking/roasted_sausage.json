@@ -1,0 +1,22 @@
+{
+  "type": "netheragriculture:nether_cooking",
+  "category": "food",
+  "experience": 0.35,
+  "cookingtime": 200,
+  "ingredient": {
+    "item": "mynethersdelight:hoglin_sausage"
+  },
+  "result": {
+    "item": "mynethersdelight:roasted_sausage"
+  },
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "mynethersdelight:hoglin_sausage"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "mynethersdelight:roasted_sausage"
+    }
+  ]
+}

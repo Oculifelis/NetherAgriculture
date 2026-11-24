@@ -1,0 +1,23 @@
+{
+  "type": "farmersdelight:cutting",
+  "tool": {
+    "tag": "forge:tools/knives"
+  },
+  "ingredients": [
+    {
+      "item": "netheragriculture:azure_melon"
+    }
+  ],
+  "result": [
+    {
+      "item": "netheragriculture:azure_melon_slice",
+      "count": 4
+    }
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 600,
+  "experience": 2.0,
+  "recipe_book_tab": "drinks",
+  "ingredients": [
+    {
+      "item": "netheragriculture:blaze_fruit"
+    },
+    {
+      "item": "netheragriculture:blaze_fruit"
+    },
+    {
+      "tag": "forge:dusts/glowstone"
+    },
+    {
+      "tag": "netheragriculture:nether_spices"
+    }
+  ],
+  "container": {
+    "item": "minecraft:glass_bottle",
+    "count": 1
+  },
+  "result": {
+    "item": "netheragriculture:blazing_blend",
+    "count": 1
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ]
+}

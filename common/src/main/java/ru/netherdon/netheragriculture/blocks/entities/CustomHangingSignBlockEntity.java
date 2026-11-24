@@ -14,12 +14,6 @@ public class CustomHangingSignBlockEntity extends HangingSignBlockEntity
     }
 
     @Override
-    public boolean isValidBlockState(BlockState blockState)
-    {
-        return this.getType().isValid(blockState);
-    }
-
-    @Override
     public BlockEntityType<?> getType()
     {
         return NABlockEntityTypes.CUSTOM_HANGING_SIGN.value();

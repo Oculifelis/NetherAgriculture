@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "netheragriculture:small_glowing_crate"
+    },
+    {
+      "item": "netheragriculture:sinful_eyes"
+    },
+    {
+      "item": "netheragriculture:sinful_eyes"
+    },
+    {
+      "item": "netheragriculture:sinful_eyes"
+    },
+    {
+      "item": "netheragriculture:sinful_eyes"
+    }
+  ],
+  "result": {
+    "item": "netheragriculture:small_glowing_crate_of_sinful_eyes",
+    "count": 1
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "netheragriculture:glowing_planks"
+    }
+  ],
+  "result": {
+    "item": "netheragriculture:glowing_button",
+    "count": 1
+  }
+}

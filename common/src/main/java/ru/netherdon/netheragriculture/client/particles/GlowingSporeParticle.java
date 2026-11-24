@@ -1,8 +1,8 @@
 package ru.netherdon.netheragriculture.client.particles;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
@@ -10,28 +10,30 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleGroup;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.state.BlockState;
 import ru.netherdon.netheragriculture.client.particles.options.GlowingSporeAirParticleOptions;
 
-import java.util.List;
 import java.util.Optional;
 
-@Environment(EnvType.CLIENT)
-public class GlowingSporeParticle extends SuspendedParticle implements ISourcedParticle
+@OnlyIn(Dist.CLIENT)
+public class GlowingSporeParticle extends TextureSheetParticle
 {
     private static final float SPEED = 0.03f;
     private static final int FADE_TIME = 10;
 
-    private final List<LifetimeAlpha> faders;
     private final BlockPos sourcePos;
     private final Block sourceBlock;
 
-    public GlowingSporeParticle(ClientLevel level, BlockPos sourcePos, Block sourceBlock, SpriteSet spriteSet, List<LifetimeAlpha> faders, double x, double y, double z, double dx, double dy, double dz)
+    public GlowingSporeParticle(ClientLevel level, BlockPos sourcePos, Block sourceBlock, SpriteSet spriteSet, double x, double y, double z, double dx, double dy, double dz)
     {
-        super(level, spriteSet, x, y, z, dx, dy, dz);
+        super(level, x, y - 0.125, z, dx, dy, dz);
+        this.setSize(0.01F, 0.01F);
+        this.pickSprite(spriteSet);
+        this.quadSize *= this.random.nextFloat() * 0.6F + 0.6F;
+        this.hasPhysics = false;
+        this.friction = 1F;
+        this.gravity = 0F;
         this.sourcePos = sourcePos;
         this.sourceBlock = sourceBlock;
-        this.faders = faders;
         this.setColor(1f, 1f, 1f);
         this.setAlpha(0f);
     }
@@ -43,15 +45,10 @@ public class GlowingSporeParticle extends SuspendedParticle implements ISourcedP
     }
 
     @Override
-    public BlockPos getSourcePos()
+    public void tick()
     {
-        return this.sourcePos;
-    }
-
-    @Override
-    public void sourceChanged(BlockState newState)
-    {
-        if (!newState.is(this.sourceBlock))
+        super.tick();
+        if (this.isAlive() && !this.level.getBlockState(this.sourcePos).is(this.sourceBlock))
         {
             int newAge = this.lifetime - Math.min(this.age, FADE_TIME);
             if (this.age < newAge)
@@ -64,13 +61,8 @@ public class GlowingSporeParticle extends SuspendedParticle implements ISourcedP
     @Override
     public void render(VertexConsumer vertexConsumer, Camera camera, float partialTick)
     {
-        this.setAlpha(
-            this.faders.stream()
-                .map((fader) -> fader.currentAlphaForAge(this.age, this.lifetime, partialTick))
-                .filter((alpha) -> alpha != 1f)
-                .findFirst()
-                .orElse(1f)
-        );
+        float elapsed = this.age + partialTick;
+        this.setAlpha(Mth.clamp(Math.min(elapsed, this.lifetime - elapsed) / FADE_TIME, 0F, 1F));
 
         super.render(vertexConsumer, camera, partialTick);
     }
@@ -96,7 +88,7 @@ public class GlowingSporeParticle extends SuspendedParticle implements ISourcedP
         return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
     }
 
-    @Environment(EnvType.CLIENT)
+    @OnlyIn(Dist.CLIENT)
     public static class GlowingSporeAirProvider implements ParticleProvider<GlowingSporeAirParticleOptions>
     {
         private final SpriteSet sprites;
@@ -110,10 +102,8 @@ public class GlowingSporeParticle extends SuspendedParticle implements ISourcedP
         public Particle createParticle(GlowingSporeAirParticleOptions options, ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed)
         {
             int lifetime = Mth.randomBetweenInclusive(level.random, 60, 100);
-            LifetimeAlpha faderIn = new LifetimeAlpha(0f, 1f, 0f, (float)FADE_TIME / lifetime);
-            LifetimeAlpha faderOut = new LifetimeAlpha(1f, 0f, (float)(lifetime - FADE_TIME) / lifetime, 1f);
 
-            var particle = new GlowingSporeParticle(level, options.pos(), options.block(), this.sprites, List.of(faderIn, faderOut), x, y, z, xSpeed, ySpeed, zSpeed);
+            var particle = new GlowingSporeParticle(level, options.pos(), options.block(), this.sprites, x, y, z, xSpeed, ySpeed, zSpeed);
             particle.setLifetime(lifetime);
             particle.xd *= SPEED;
             particle.yd *= SPEED;

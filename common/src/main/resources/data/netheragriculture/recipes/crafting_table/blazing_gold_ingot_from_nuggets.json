@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "netheragriculture:blazing_gold_nugget"
+    },
+    {
+      "item": "netheragriculture:blazing_gold_nugget"
+    },
+    {
+      "item": "netheragriculture:blazing_gold_nugget"
+    },
+    {
+      "item": "netheragriculture:blazing_gold_nugget"
+    },
+    {
+      "item": "netheragriculture:blazing_gold_nugget"
+    },
+    {
+      "item": "netheragriculture:blazing_gold_nugget"
+    },
+    {
+      "item": "netheragriculture:blazing_gold_nugget"
+    },
+    {
+      "item": "netheragriculture:blazing_gold_nugget"
+    },
+    {
+      "item": "netheragriculture:blazing_gold_nugget"
+    }
+  ],
+  "result": {
+    "item": "netheragriculture:blazing_gold_ingot",
+    "count": 1
+  }
+}

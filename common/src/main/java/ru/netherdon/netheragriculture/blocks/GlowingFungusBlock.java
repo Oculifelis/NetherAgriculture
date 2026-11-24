@@ -1,7 +1,5 @@
 package ru.netherdon.netheragriculture.blocks;
 
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -15,24 +13,16 @@ import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 
 public class GlowingFungusBlock extends FungusBlock
 {
-    public static final MapCodec<GlowingFungusBlock> CODEC = RecordCodecBuilder.mapCodec(
-        instance -> instance.group(
-                ResourceKey.codec(Registries.CONFIGURED_FEATURE).fieldOf("feature").forGetter(fungusBlock -> fungusBlock.feature),
-                propertiesCodec()
-            )
-            .apply(instance, GlowingFungusBlock::new)
-    );
-
     protected final ResourceKey<ConfiguredFeature<?, ?>> feature;
 
     protected GlowingFungusBlock(ResourceKey<ConfiguredFeature<?, ?>> resourceKey, Properties properties)
     {
-        super(resourceKey, Blocks.CRIMSON_NYLIUM, properties);
+        super(properties, resourceKey, Blocks.CRIMSON_NYLIUM);
         this.feature = resourceKey;
     }
 
     @Override
-    public boolean isValidBonemealTarget(LevelReader levelReader, BlockPos blockPos, BlockState blockState)
+    public boolean isValidBonemealTarget(LevelReader levelReader, BlockPos blockPos, BlockState blockState, boolean isClient)
     {
         BlockState blockState2 = levelReader.getBlockState(blockPos.below());
         return blockState2.is(BlockTags.NYLIUM);

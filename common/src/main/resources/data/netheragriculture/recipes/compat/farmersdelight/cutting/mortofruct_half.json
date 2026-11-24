@@ -1,0 +1,23 @@
+{
+  "type": "farmersdelight:cutting",
+  "tool": {
+    "tag": "forge:tools/knives"
+  },
+  "ingredients": [
+    {
+      "item": "netheragriculture:mortofruct"
+    }
+  ],
+  "result": [
+    {
+      "item": "netheragriculture:mortofruct_half",
+      "count": 2
+    }
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ]
+}

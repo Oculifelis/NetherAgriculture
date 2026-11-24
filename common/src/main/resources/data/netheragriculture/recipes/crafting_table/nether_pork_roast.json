@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "tag": "forge:foods/cooked_hoglin"
+    },
+    {
+      "item": "netheragriculture:lothun"
+    },
+    {
+      "item": "netheragriculture:mortofruct_half"
+    },
+    {
+      "tag": "netheragriculture:nether_spices"
+    }
+  ],
+  "result": {
+    "item": "netheragriculture:nether_pork_roast",
+    "count": 1
+  }
+}

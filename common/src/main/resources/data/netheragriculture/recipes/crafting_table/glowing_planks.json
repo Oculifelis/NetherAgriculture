@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "netheragriculture:glowing_stems"
+    }
+  ],
+  "result": {
+    "item": "netheragriculture:glowing_planks",
+    "count": 4
+  }
+}

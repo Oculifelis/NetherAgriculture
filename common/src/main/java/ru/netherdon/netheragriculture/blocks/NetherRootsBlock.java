@@ -1,6 +1,5 @@
 package ru.netherdon.netheragriculture.blocks;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
@@ -22,8 +21,6 @@ import ru.netherdon.netheragriculture.registries.NATags;
 
 public class NetherRootsBlock extends BushBlock implements BonemealableBlock
 {
-    public static final MapCodec<NetherRootsBlock> CODEC = Block.simpleCodec(NetherRootsBlock::new);
-
     public static final VoxelShape SHAPE = Block.box(2, 0, 2, 14, 13, 14);
 
     public NetherRootsBlock(Properties properties)
@@ -32,7 +29,7 @@ public class NetherRootsBlock extends BushBlock implements BonemealableBlock
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context)
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context)
     {
         return SHAPE;
     }
@@ -46,14 +43,9 @@ public class NetherRootsBlock extends BushBlock implements BonemealableBlock
             || super.mayPlaceOn(state, level, pos);
     }
 
-    @Override
-    protected MapCodec<? extends NetherRootsBlock> codec()
-    {
-        return CODEC;
-    }
 
     @Override
-    public boolean isValidBonemealTarget(LevelReader levelReader, BlockPos blockPos, BlockState blockState)
+    public boolean isValidBonemealTarget(LevelReader levelReader, BlockPos blockPos, BlockState blockState, boolean isClient)
     {
         BlockState stateBelow = levelReader.getBlockState(blockPos.below());
         return stateBelow.is(NATags.Blocks.NETHERRACKS);
@@ -63,18 +55,6 @@ public class NetherRootsBlock extends BushBlock implements BonemealableBlock
     public boolean isBonemealSuccess(Level level, RandomSource randomSource, BlockPos blockPos, BlockState blockState)
     {
         return true;
-    }
-
-    @Override
-    public Type getType()
-    {
-        return Type.NEIGHBOR_SPREADER;
-    }
-
-    @Override
-    public BlockPos getParticlePos(BlockPos pos)
-    {
-        return pos;
     }
 
     @Override

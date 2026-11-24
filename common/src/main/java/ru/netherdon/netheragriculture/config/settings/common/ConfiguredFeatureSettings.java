@@ -1,36 +1,36 @@
 package ru.netherdon.netheragriculture.config.settings.common;
 
-import net.neoforged.neoforge.common.ModConfigSpec;
+import net.minecraftforge.common.ForgeConfigSpec;
 import ru.netherdon.netheragriculture.misc.TranslationBuilder;
 
 public record ConfiguredFeatureSettings(
-    ModConfigSpec.BooleanValue crimsonForestVegetationEnabled,
-    ModConfigSpec.BooleanValue crimsonNyliumBonemealEnabled,
-    ModConfigSpec.BooleanValue warpedForestVegetationEnabled,
-    ModConfigSpec.BooleanValue warpedNyliumBonemealEnabled
+    ForgeConfigSpec.BooleanValue crimsonForestVegetationEnabled,
+    ForgeConfigSpec.BooleanValue crimsonNyliumBonemealEnabled,
+    ForgeConfigSpec.BooleanValue warpedForestVegetationEnabled,
+    ForgeConfigSpec.BooleanValue warpedNyliumBonemealEnabled
 )
 {
     public boolean isCrimsonForestVegetationEnabled()
     {
-        return this.crimsonForestVegetationEnabled.getAsBoolean();
+        return this.crimsonForestVegetationEnabled.get();
     }
 
     public boolean isCrimsonNyliumBonemealEnabled()
     {
-        return this.crimsonNyliumBonemealEnabled.getAsBoolean();
+        return this.crimsonNyliumBonemealEnabled.get();
     }
 
     public boolean isWarpedForestVegetationEnabled()
     {
-        return this.warpedForestVegetationEnabled.getAsBoolean();
+        return this.warpedForestVegetationEnabled.get();
     }
 
     public boolean isWarpedNyliumBonemealEnabled()
     {
-        return this.warpedNyliumBonemealEnabled.getAsBoolean();
+        return this.warpedNyliumBonemealEnabled.get();
     }
 
-    public static ConfiguredFeatureSettings create(ModConfigSpec.Builder builder, TranslationBuilder translation)
+    public static ConfiguredFeatureSettings create(ForgeConfigSpec.Builder builder, TranslationBuilder translation)
     {
         builder.push("ConfiguredFeatureModifiers");
         translation.push("configured_feature");

@@ -1,6 +1,5 @@
 package ru.netherdon.netheragriculture.blocks;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleOptions;
@@ -22,8 +21,6 @@ import ru.netherdon.netheragriculture.registries.NATags;
 
 public class BlazeFruitBlock extends NetherCropBlock
 {
-    public static final MapCodec<BlazeFruitBlock> CODEC = simpleCodec(BlazeFruitBlock::new);
-
     public static final BooleanProperty SOUL = BooleanProperty.create("soul");
 
     private static final VoxelShape SHAPE0 = box(5f, 0f, 5f, 11f, 2f,11f);
@@ -107,7 +104,7 @@ public class BlazeFruitBlock extends NetherCropBlock
     }
 
     @Override
-    protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity)
+    public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity)
     {
         if (this.isMaxAge(state))
         {
@@ -116,7 +113,7 @@ public class BlazeFruitBlock extends NetherCropBlock
                 entity.setRemainingFireTicks(entity.getRemainingFireTicks() + 1);
                 if (entity.getRemainingFireTicks() == 0)
                 {
-                    entity.igniteForSeconds(3.0f);
+                    entity.setSecondsOnFire(3);
                 }
             }
 
@@ -126,7 +123,7 @@ public class BlazeFruitBlock extends NetherCropBlock
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context)
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context)
     {
         int age = this.getAge(state);
         return SHAPE_BY_AGE[age];
@@ -139,9 +136,4 @@ public class BlazeFruitBlock extends NetherCropBlock
         builder.add(SOUL);
     }
 
-    @Override
-    public MapCodec<? extends BlazeFruitBlock> codec()
-    {
-        return CODEC;
-    }
 }

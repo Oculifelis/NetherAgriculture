@@ -252,47 +252,47 @@ public final class NABlocks
     );
 
     public static final Holder<StairBlock> GLOWING_STAIRS = REGISTER.register("glowing_stairs", () -> new StairBlock(
-        GLOWING_PLANKS.value().defaultBlockState(),
-        BlockBehaviour.Properties.ofFullCopy(GLOWING_PLANKS.value())
+        () -> GLOWING_PLANKS.value().defaultBlockState(),
+        BlockBehaviour.Properties.copy(GLOWING_PLANKS.value())
     ) {});
 
     public static final Holder<SlabBlock> GLOWING_SLAB = registerBlock("glowing_slab", SlabBlock::new,
-        () -> BlockBehaviour.Properties.ofFullCopy(GLOWING_PLANKS.value())
+        () -> BlockBehaviour.Properties.copy(GLOWING_PLANKS.value())
     );
 
     public static final Holder<FenceBlock> GLOWING_FENCE = registerBlock("glowing_fence", FenceBlock::new,
-        () -> BlockBehaviour.Properties.ofFullCopy(GLOWING_PLANKS.value())
+        () -> BlockBehaviour.Properties.copy(GLOWING_PLANKS.value())
     );
 
     public static final Holder<FenceGateBlock> GLOWING_FENCE_GATE = REGISTER.register("glowing_fence_gate", () -> new FenceGateBlock(
-        NAWoodTypes.GLOWING,
-        BlockBehaviour.Properties.ofFullCopy(GLOWING_PLANKS.value())
+        BlockBehaviour.Properties.copy(GLOWING_PLANKS.value()),
+        NAWoodTypes.GLOWING
     ));
 
     public static final Holder<DoorBlock> GLOWING_DOOR = REGISTER.register("glowing_door", () -> new DoorBlock(
-        NAWoodTypes.GLOWING_BLOCK_SET,
         BlockBehaviour.Properties.of()
             .mapColor(GLOWING_PLANKS.value().defaultMapColor())
             .instrument(NoteBlockInstrument.BASS)
             .strength(3f)
             .lightLevel(maxLight())
             .noOcclusion()
-            .pushReaction(PushReaction.DESTROY)
+            .pushReaction(PushReaction.DESTROY),
+        NAWoodTypes.GLOWING_BLOCK_SET
     ) {});
 
     public static final Holder<TrapDoorBlock> GLOWING_TRAPDOOR = REGISTER.register("glowing_trapdoor", () -> new TrapDoorBlock(
-        NAWoodTypes.GLOWING_BLOCK_SET,
         BlockBehaviour.Properties.of()
             .mapColor(GLOWING_PLANKS.value().defaultMapColor())
             .instrument(NoteBlockInstrument.BASS)
             .strength(3f)
             .lightLevel(maxLight())
             .noOcclusion()
-            .isValidSpawn(NABlocks::never)
+            .isValidSpawn(NABlocks::never),
+        NAWoodTypes.GLOWING_BLOCK_SET
     ) {});
 
     public static final Holder<PressurePlateBlock> GLOWING_PRESSURE_PLATE = REGISTER.register("glowing_pressure_plate", () -> new PressurePlateBlock(
-        NAWoodTypes.GLOWING_BLOCK_SET,
+        PressurePlateBlock.Sensitivity.EVERYTHING,
         BlockBehaviour.Properties.of()
             .mapColor(GLOWING_PLANKS.value().defaultMapColor())
             .forceSolidOn()
@@ -300,17 +300,17 @@ public final class NABlocks
             .noCollission()
             .strength(0.5f)
             .lightLevel(maxLight())
-            .pushReaction(PushReaction.DESTROY)
+            .pushReaction(PushReaction.DESTROY),
+        NAWoodTypes.GLOWING_BLOCK_SET
     ) {});
 
     public static final Holder<ButtonBlock> GLOWING_BUTTON = REGISTER.register("glowing_button", () -> new ButtonBlock(
-        NAWoodTypes.GLOWING_BLOCK_SET,
-        30,
         BlockBehaviour.Properties.of()
             .noCollission()
             .strength(0.5f)
             .lightLevel(maxLight())
-            .pushReaction(PushReaction.DESTROY)
+            .pushReaction(PushReaction.DESTROY),
+        NAWoodTypes.GLOWING_BLOCK_SET, 30, true
     ) {});
 
     public static final Holder<CustomStandingSignBlock> GLOWING_SIGN = REGISTER.register("glowing_sign", () -> new CustomStandingSignBlock(
@@ -326,7 +326,7 @@ public final class NABlocks
 
     public static final Holder<CustomWallSignBlock> GLOWING_WALL_SIGN = REGISTER.register("glowing_wall_sign", () -> new CustomWallSignBlock(
         NAWoodTypes.GLOWING,
-        BlockBehaviour.Properties.ofFullCopy(GLOWING_SIGN.value())
+        BlockBehaviour.Properties.copy(GLOWING_SIGN.value())
             .dropsLike(GLOWING_SIGN.value())
     ));
 
@@ -343,7 +343,7 @@ public final class NABlocks
 
     public static final Holder<CustomWallHangingSignBlock> GLOWING_WALL_HANGING_SIGN = REGISTER.register("glowing_wall_hanging_sign", () -> new CustomWallHangingSignBlock(
         NAWoodTypes.GLOWING,
-        BlockBehaviour.Properties.ofFullCopy(GLOWING_HANGING_SIGN.value())
+        BlockBehaviour.Properties.copy(GLOWING_HANGING_SIGN.value())
             .dropsLike(GLOWING_HANGING_SIGN.value())
     ));
 

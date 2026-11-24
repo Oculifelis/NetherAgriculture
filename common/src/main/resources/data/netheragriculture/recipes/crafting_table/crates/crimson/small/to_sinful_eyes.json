@@ -1,0 +1,13 @@
+{
+  "type": "netheragriculture:emptying_storage",
+  "input": {
+    "item": "netheragriculture:small_crimson_crate_of_sinful_eyes"
+  },
+  "storage": {
+    "item": "netheragriculture:small_crimson_crate"
+  },
+  "result": {
+    "item": "netheragriculture:sinful_eyes",
+    "count": 4
+  }
+}

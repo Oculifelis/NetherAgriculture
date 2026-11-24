@@ -6,6 +6,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 
 import java.util.Set;
+import java.util.HashSet;
+import ru.netherdon.netheragriculture.forge.ForgeItemRules;
 
 public class NetherCookingRecipeBookComponent extends AbstractFurnaceRecipeBookComponent
 {
@@ -20,6 +22,11 @@ public class NetherCookingRecipeBookComponent extends AbstractFurnaceRecipeBookC
     @Override
     protected Set<Item> getFuelItems()
     {
-        return AbstractFurnaceBlockEntity.getFuel().keySet();
+        Set<Item> fuels = new HashSet<>(AbstractFurnaceBlockEntity.getFuel().keySet());
+        ForgeItemRules.INSTANCE.fuelTimes().forEach((item, ticks) -> {
+            if (ticks > 0) fuels.add(item);
+            else fuels.remove(item);
+        });
+        return fuels;
     }
 }

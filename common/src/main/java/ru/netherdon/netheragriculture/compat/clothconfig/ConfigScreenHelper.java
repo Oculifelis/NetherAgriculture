@@ -6,7 +6,10 @@ import me.shedaniel.clothconfig2.impl.builders.*;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.StringRepresentable;
-import net.neoforged.neoforge.common.ModConfigSpec;
+import net.minecraftforge.common.ForgeConfigSpec;
+
+import ru.netherdon.netheragriculture.config.NACommonConfig;
+import ru.netherdon.netheragriculture.config.NAServerConfig;
 
 import java.util.List;
 import java.util.Optional;
@@ -19,7 +22,7 @@ public final class ConfigScreenHelper
     private static final Component ONLINE_MODE_CATEGORY_DESCRIPTION = text("config","online_mode_category_description").withStyle(ChatFormatting.RED);
     private static final Component CHANGE_ALERT = text("config", "server_properties_change_alert").withStyle(ChatFormatting.YELLOW);
 
-    public static <T extends Enum<T>> EnumSelectorBuilder<T> enumSelector(ModConfigSpec.EnumValue<T> configValue, ConfigEntryBuilder builder, Class<T> enumClass, ConfigPermission permission)
+    public static <T extends Enum<T>> EnumSelectorBuilder<T> enumSelector(ForgeConfigSpec.EnumValue<T> configValue, ConfigEntryBuilder builder, Class<T> enumClass, ConfigPermission permission)
     {
         return init(
             builder.startEnumSelector(name(configValue), enumClass, value(configValue, permission))
@@ -32,7 +35,7 @@ public final class ConfigScreenHelper
         );
     }
 
-    public static BooleanToggleBuilder booleanToggle(ModConfigSpec.BooleanValue configValue, ConfigEntryBuilder builder, ConfigPermission permission)
+    public static BooleanToggleBuilder booleanToggle(ForgeConfigSpec.BooleanValue configValue, ConfigEntryBuilder builder, ConfigPermission permission)
     {
         return init(
             builder.startBooleanToggle(name(configValue), value(configValue, permission)),
@@ -40,14 +43,14 @@ public final class ConfigScreenHelper
         );
     }
 
-    public static IntFieldBuilder intField(ModConfigSpec.ConfigValue<Integer> configValue, ConfigEntryBuilder builder, ConfigPermission permission)
+    public static IntFieldBuilder intField(ForgeConfigSpec.ConfigValue<Integer> configValue, ConfigEntryBuilder builder, ConfigPermission permission)
     {
         var result = init(
             builder.startIntField(name(configValue), value(configValue, permission)),
             configValue, permission
         );
 
-        ModConfigSpec.Range<Integer> range = configValue.getSpec().getRange();
+        ForgeConfigSpec.Range<Integer> range = spec(configValue).getRange();
         if (range != null)
         {
             result.setMin(range.getMin());
@@ -57,16 +60,16 @@ public final class ConfigScreenHelper
         return result;
     }
 
-    public static IntSliderBuilder percentageSlider(ModConfigSpec.ConfigValue<Integer> configValue, ConfigEntryBuilder builder, ConfigPermission permission)
+    public static IntSliderBuilder percentageSlider(ForgeConfigSpec.ConfigValue<Integer> configValue, ConfigEntryBuilder builder, ConfigPermission permission)
     {
-        ModConfigSpec.Range<Integer> range = configValue.getSpec().getRange();
+        ForgeConfigSpec.Range<Integer> range = spec(configValue).getRange();
         return init(
             builder.startIntSlider(name(configValue), value(configValue, permission), range.getMin(), range.getMax()),
             configValue, permission
         ).setTextGetter((value) -> Component.literal(value + "%"));
     }
 
-    public static <V, T extends AbstractFieldBuilder<V, ?, ?>> T init(T t, ModConfigSpec.ConfigValue<V> configValue, ConfigPermission permission)
+    public static <V, T extends AbstractFieldBuilder<V, ?, ?>> T init(T t, ForgeConfigSpec.ConfigValue<V> configValue, ConfigPermission permission)
     {
         t.setDefaultValue(configValue.getDefault());
         t.setSaveConsumer(permission.levelLoaded() ? (value) ->
@@ -76,18 +79,26 @@ public final class ConfigScreenHelper
         } : null);
         t.setRequirement(permission::entryAvailable);
         t.setTooltip(tooltip(configValue, permission));
-        t.requireRestart(configValue.getSpec().restartType() == ModConfigSpec.RestartType.GAME);
+        t.requireRestart(spec(configValue).needsWorldRestart());
         return t;
     }
 
-    public static <T> T value(ModConfigSpec.ConfigValue<T> configValue, ConfigPermission permission)
+    public static <T> T value(ForgeConfigSpec.ConfigValue<T> configValue, ConfigPermission permission)
     {
-        return permission.levelLoaded() ? configValue.getRaw() : configValue.getDefault();
+        return permission.levelLoaded() ? configValue.get() : configValue.getDefault();
     }
 
-    public static Component name(ModConfigSpec.ConfigValue<?> value)
+    private static ForgeConfigSpec.ValueSpec spec(ForgeConfigSpec.ConfigValue<?> value)
     {
-        String key = value.getSpec().getTranslationKey();
+        List<String> path = value.getPath();
+        ForgeConfigSpec common = NACommonConfig.getSpec();
+        ForgeConfigSpec owner = common.getValues().get(path) == value ? common : NAServerConfig.getSpec();
+        return owner.getSpec().get(path);
+    }
+
+    public static Component name(ForgeConfigSpec.ConfigValue<?> value)
+    {
+        String key = spec(value).getTranslationKey();
         if (key == null)
         {
             key = String.join(".", value.getPath());
@@ -95,10 +106,10 @@ public final class ConfigScreenHelper
         return Component.translatable(key);
     }
 
-    public static Optional<Component[]> tooltip(ModConfigSpec.ConfigValue<?> value, ConfigPermission permission)
+    public static Optional<Component[]> tooltip(ForgeConfigSpec.ConfigValue<?> value, ConfigPermission permission)
     {
         List<Component> list = Lists.newArrayList();
-        String key = value.getSpec().getTranslationKey();
+        String key = spec(value).getTranslationKey();
         if (key == null)
         {
             return Optional.empty();

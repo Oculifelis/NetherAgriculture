@@ -1,6 +1,5 @@
 package ru.netherdon.netheragriculture.blocks;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -25,8 +24,6 @@ import ru.netherdon.netheragriculture.registries.NABlocks;
 
 public class DeadVinesBlock extends Block implements BonemealableBlock
 {
-    public static final MapCodec<DeadVinesBlock> CODEC = simpleCodec(DeadVinesBlock::new);
-
     public static final BooleanProperty ATTACHED = BlockStateProperties.ATTACHED;
     public static final BooleanProperty SHOOTS = BooleanProperty.create("shoots");
     public static final IntegerProperty AGE = BlockStateProperties.AGE_3;
@@ -44,7 +41,7 @@ public class DeadVinesBlock extends Block implements BonemealableBlock
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context)
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context)
     {
         return state.getValue(ATTACHED) ? SHAPE : HEAD_SHAPE;
     }
@@ -71,7 +68,7 @@ public class DeadVinesBlock extends Block implements BonemealableBlock
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos)
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos)
     {
         if (!this.canSurvive(state, level, pos))
         {
@@ -88,7 +85,7 @@ public class DeadVinesBlock extends Block implements BonemealableBlock
     }
 
     @Override
-    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos)
+    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos)
     {
         BlockPos posAbove = pos.above();
         BlockState stateAbove = level.getBlockState(posAbove);
@@ -96,7 +93,7 @@ public class DeadVinesBlock extends Block implements BonemealableBlock
     }
 
     @Override
-    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random)
+    public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random)
     {
         super.randomTick(state, level, pos, random);
         if (random.nextFloat() < GROWTH_PROBABILITY)
@@ -128,13 +125,13 @@ public class DeadVinesBlock extends Block implements BonemealableBlock
     }
 
     @Override
-    protected boolean isRandomlyTicking(BlockState state)
+    public boolean isRandomlyTicking(BlockState state)
     {
         return super.isRandomlyTicking(state) && !state.getValue(ATTACHED);
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston)
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston)
     {
         super.onRemove(state, level, pos, newState, movedByPiston);
 
@@ -150,7 +147,7 @@ public class DeadVinesBlock extends Block implements BonemealableBlock
     }
 
     @Override
-    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state)
+    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, boolean isClient)
     {
         BlockPos.MutableBlockPos mutablePos = pos.mutable();
         while (true)
@@ -227,9 +224,4 @@ public class DeadVinesBlock extends Block implements BonemealableBlock
         builder.add(ATTACHED, SHOOTS, AGE);
     }
 
-    @Override
-    protected MapCodec<? extends DeadVinesBlock> codec()
-    {
-        return CODEC;
-    }
 }

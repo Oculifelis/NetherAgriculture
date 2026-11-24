@@ -1,0 +1,13 @@
+{
+  "type": "netheragriculture:emptying_storage",
+  "input": {
+    "item": "netheragriculture:small_crimson_crate_of_crimson_berries"
+  },
+  "storage": {
+    "item": "netheragriculture:small_crimson_crate"
+  },
+  "result": {
+    "item": "netheragriculture:crimson_berry",
+    "count": 4
+  }
+}

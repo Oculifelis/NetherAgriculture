@@ -1,17 +1,17 @@
 package ru.netherdon.netheragriculture.config.settings.common;
 
-import net.neoforged.neoforge.common.ModConfigSpec;
+import net.minecraftforge.common.ForgeConfigSpec;
 import ru.netherdon.netheragriculture.misc.TranslationBuilder;
 
 public record NethersDelightSettings(
-    ModConfigSpec.BooleanValue useOnlyBlackFurnace
+    ForgeConfigSpec.BooleanValue useOnlyBlackFurnace
 )
 {
     public static final boolean DEFAULT_REMOVING_RECIPE_ENABLED = true;
 
-    public boolean isOnlyBlackFurnaceUsed() { return this.useOnlyBlackFurnace.getAsBoolean(); }
+    public boolean isOnlyBlackFurnaceUsed() { return this.useOnlyBlackFurnace.get(); }
 
-    public static NethersDelightSettings create(ModConfigSpec.Builder builder, TranslationBuilder translation)
+    public static NethersDelightSettings create(ForgeConfigSpec.Builder builder, TranslationBuilder translation)
     {
         builder.push("NethersDelight");
         translation.push("nethers_delight");

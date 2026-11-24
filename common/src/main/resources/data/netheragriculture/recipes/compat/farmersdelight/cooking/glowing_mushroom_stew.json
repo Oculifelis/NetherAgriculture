@@ -1,0 +1,28 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "recipe_book_tab": "meals",
+  "ingredients": [
+    {
+      "item": "netheragriculture:glowing_fungus"
+    },
+    {
+      "item": "netheragriculture:glowing_fungus"
+    }
+  ],
+  "container": {
+    "item": "minecraft:bowl",
+    "count": 1
+  },
+  "result": {
+    "item": "netheragriculture:glowing_mushroom_stew",
+    "count": 1
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ]
+}

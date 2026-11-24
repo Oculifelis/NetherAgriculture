@@ -1,14 +1,12 @@
 package ru.netherdon.netheragriculture.blocks;
 
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -30,13 +28,6 @@ import java.util.List;
 
 public class GlowingSporesBlock extends Block
 {
-    public static final MapCodec<GlowingSporesBlock> CODEC = RecordCodecBuilder.mapCodec((instance) ->
-        instance.group(
-            ResourceKey.codec(Registries.ITEM).fieldOf("container").forGetter((block) -> block.containerKey),
-            propertiesCodec()
-        ).apply(instance, GlowingSporesBlock::new)
-    );
-
     private final ResourceKey<Item> containerKey;
     private Item container;
 
@@ -47,22 +38,24 @@ public class GlowingSporesBlock extends Block
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack itemStack, BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult)
+    public InteractionResult use(BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult)
     {
+        ItemStack itemStack = player.getItemInHand(interactionHand);
         if (itemStack.is(this.getContainer()))
         {
             level.setBlock(blockPos, Blocks.AIR.defaultBlockState(), 11);
             ItemStack glowingSporesStack = new ItemStack(this.asItem());
             player.setItemInHand(interactionHand, ItemUtils.createFilledResult(itemStack, player, glowingSporesStack));
-            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+            return InteractionResult.sidedSuccess(level.isClientSide);
         }
 
-        return super.useItemOn(itemStack, blockState, level, blockPos, player, interactionHand, blockHitResult);
+        return super.use(blockState, level, blockPos, player, interactionHand, blockHitResult);
     }
 
     @Override
     public void animateTick(BlockState blockState, Level level, BlockPos blockPos, RandomSource randomSource)
     {
+        ru.netherdon.netheragriculture.client.NetherAgricultureClient.showSporeMarker(this, level, blockPos);
         if (randomSource.nextInt(7) != 0)
         {
             return;
@@ -76,7 +69,7 @@ public class GlowingSporesBlock extends Block
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context)
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context)
     {
         for (Item item : this.getInteractableItems())
         {
@@ -93,7 +86,7 @@ public class GlowingSporesBlock extends Block
     protected void spawnDestroyParticles(Level level, Player player, BlockPos blockPos, BlockState blockState) {}
 
     @Override
-    protected RenderShape getRenderShape(BlockState blockState)
+    public RenderShape getRenderShape(BlockState blockState)
     {
         return RenderShape.INVISIBLE;
     }
@@ -103,11 +96,6 @@ public class GlowingSporesBlock extends Block
         return List.of(this.asItem(), Items.GLASS_BOTTLE);
     }
 
-    @Override
-    protected MapCodec<? extends GlowingSporesBlock> codec()
-    {
-        return CODEC;
-    }
 
     protected Item getContainer()
     {

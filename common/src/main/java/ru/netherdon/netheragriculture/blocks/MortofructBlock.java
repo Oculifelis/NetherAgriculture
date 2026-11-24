@@ -1,6 +1,5 @@
 package ru.netherdon.netheragriculture.blocks;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -20,8 +19,6 @@ import ru.netherdon.netheragriculture.registries.NADamageSources;
 
 public class MortofructBlock extends Block implements Fallable
 {
-    public static final MapCodec<MortofructBlock> CODEC = Block.simpleCodec(MortofructBlock::new);
-
     public static final BooleanProperty WILD = BooleanProperty.create("wild");
 
     public MortofructBlock(Properties properties)
@@ -31,14 +28,14 @@ public class MortofructBlock extends Block implements Fallable
     }
 
     @Override
-    protected void onProjectileHit(Level level, BlockState state, BlockHitResult hit, Projectile projectile)
+    public void onProjectileHit(Level level, BlockState state, BlockHitResult hit, Projectile projectile)
     {
         super.onProjectileHit(level, state, hit, projectile);
         level.scheduleTick(hit.getBlockPos(), this, 2);
     }
 
     @Override
-    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random)
+    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random)
     {
         super.tick(state, level, pos, random);
         if (state.getValue(WILD) && FallingBlock.isFree(level.getBlockState(pos.below())))
@@ -80,9 +77,4 @@ public class MortofructBlock extends Block implements Fallable
         builder.add(WILD);
     }
 
-    @Override
-    protected MapCodec<? extends MortofructBlock> codec()
-    {
-        return CODEC;
-    }
 }

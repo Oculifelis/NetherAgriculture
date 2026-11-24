@@ -1,0 +1,13 @@
+{
+  "type": "netheragriculture:emptying_storage",
+  "input": {
+    "item": "netheragriculture:warped_crate_of_sinful_eyes"
+  },
+  "storage": {
+    "item": "netheragriculture:warped_crate"
+  },
+  "result": {
+    "item": "netheragriculture:sinful_eyes",
+    "count": 8
+  }
+}

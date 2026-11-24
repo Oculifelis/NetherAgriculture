@@ -1,6 +1,5 @@
 package ru.netherdon.netheragriculture.blocks;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.BlockGetter;
@@ -14,8 +13,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class WildLothunBlock extends BushBlock
 {
-    public static final MapCodec<WildLothunBlock> CODEC = Block.simpleCodec(WildLothunBlock::new);
-
     public static final VoxelShape SHAPE = Block.box(5, 0, 5, 11, 14, 11);
 
     public WildLothunBlock(Properties properties)
@@ -24,7 +21,7 @@ public class WildLothunBlock extends BushBlock
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context)
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context)
     {
         Vec3 offset = state.getOffset(level, pos);
         return SHAPE.move(offset.x, offset.y, offset.z);
@@ -36,9 +33,4 @@ public class WildLothunBlock extends BushBlock
         return state.is(BlockTags.NYLIUM) || state.is(Blocks.SOUL_SOIL) || super.mayPlaceOn(state, level, pos);
     }
 
-    @Override
-    protected MapCodec<? extends WildLothunBlock> codec()
-    {
-        return CODEC;
-    }
 }

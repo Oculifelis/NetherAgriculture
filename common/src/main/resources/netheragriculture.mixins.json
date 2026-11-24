@@ -1,18 +1,16 @@
 {
   "required": true,
   "package": "ru.netherdon.netheragriculture.mixin",
-  "compatibilityLevel": "JAVA_21",
+  "compatibilityLevel": "JAVA_17",
   "minVersion": "0.8",
-  "client": [
-    "ClientLevelMixin",
-    "ParticleEngineMixin"
-  ],
+  "client": [],
   "mixins": [
-    "LevelMixin",
     "RecipeManagerMixin",
-    "StriderMixin"
+    "StriderMixin",
+    "PotionBrewingAccess"
   ],
   "injectors": {
     "defaultRequire": 1
-  }
+  },
+  "refmap": "netheragriculture.refmap.json"
 }

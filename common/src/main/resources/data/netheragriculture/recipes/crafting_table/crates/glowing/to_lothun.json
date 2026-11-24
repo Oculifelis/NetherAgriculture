@@ -1,0 +1,13 @@
+{
+  "type": "netheragriculture:emptying_storage",
+  "input": {
+    "item": "netheragriculture:glowing_crate_of_lothun"
+  },
+  "storage": {
+    "item": "netheragriculture:glowing_crate"
+  },
+  "result": {
+    "item": "netheragriculture:lothun",
+    "count": 8
+  }
+}

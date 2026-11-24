@@ -1,15 +1,14 @@
 package ru.netherdon.netheragriculture.services;
 
-import dev.architectury.injectables.annotations.ExpectPlatform;
+import ru.netherdon.netheragriculture.services.forge.RecipeServiceImpl;
 import net.minecraft.world.inventory.RecipeBookType;
 import org.jetbrains.annotations.Contract;
 
 public final class RecipeService
 {
-    @ExpectPlatform
     @Contract(pure = true)
     public static RecipeBookType getBlackFurnaceRecipeBookType()
     {
-        throw new UnsupportedOperationException();
+        return RecipeServiceImpl.getBlackFurnaceRecipeBookType();
     }
 }

@@ -1,14 +1,10 @@
 package ru.netherdon.netheragriculture.registries;
 
 import net.minecraft.core.Holder;
-import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import ru.netherdon.netheragriculture.NetherAgriculture;
 import ru.netherdon.netheragriculture.effects.BlazeFlightEffect;
 import ru.netherdon.netheragriculture.effects.WarpMobEffect;
 import ru.netherdon.netheragriculture.services.MobEffectService;
@@ -24,12 +20,17 @@ public final class NAMobEffects
         );
 
     public static final Holder<MobEffect> INTERNAL_HEAT =
-        REGISTER.register("internal_heat", () -> new MobEffect(MobEffectCategory.BENEFICIAL, 0xFF3C00)
-        {
+        REGISTER.register("internal_heat", () -> new MobEffect(MobEffectCategory.BENEFICIAL, 0xFF3C00) {
+            @Override public boolean isDurationEffectTick(int duration, int amplifier) { return true; }
+
             @Override
-            public ParticleOptions createParticleOptions(MobEffectInstance mobEffectInstance)
-            {
-                return NAParticleTypes.FLAME_EFFECT.value();
+            public void applyEffectTick(net.minecraft.world.entity.LivingEntity entity, int amplifier) {
+                var effect = entity.getEffect(this);
+                if (entity.level() instanceof net.minecraft.server.level.ServerLevel level && effect != null && effect.isVisible()
+                        && entity.getRandom().nextInt(effect.isAmbient() ? 15 : 5) == 0) {
+                    level.sendParticles(NAParticleTypes.FLAME_EFFECT.value(), entity.getRandomX(0.5), entity.getRandomY(),
+                        entity.getRandomZ(0.5), 1, 0, 0, 0, 0);
+                }
             }
         });
 
@@ -40,10 +41,10 @@ public final class NAMobEffects
         REGISTER.register("long_legs", () ->
             new MobEffect(MobEffectCategory.BENEFICIAL, 0xD2FF00) {}
                 .addAttributeModifier(
-                    Attributes.STEP_HEIGHT,
-                    NetherAgriculture.location("long_legs_mob_effect"),
+                    net.minecraftforge.common.ForgeMod.STEP_HEIGHT_ADDITION.get(),
+                    "e467b884-fc18-39b8-b2a9-e1ee24c549fa",
                     0.9f,
-                    AttributeModifier.Operation.ADD_VALUE
+                    AttributeModifier.Operation.ADDITION
                 )
         );
 

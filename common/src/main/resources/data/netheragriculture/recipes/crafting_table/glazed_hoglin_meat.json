@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "tag": "forge:foods/cooked_hoglin"
+    },
+    {
+      "tag": "forge:drinks/crimson_berry_jam"
+    },
+    {
+      "item": "netheragriculture:lothun"
+    },
+    {
+      "item": "minecraft:crimson_fungus"
+    },
+    {
+      "tag": "netheragriculture:nether_spices"
+    }
+  ],
+  "result": {
+    "item": "netheragriculture:glazed_hoglin_meat",
+    "count": 1
+  }
+}

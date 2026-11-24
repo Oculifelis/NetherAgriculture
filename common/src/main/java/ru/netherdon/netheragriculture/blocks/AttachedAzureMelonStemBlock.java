@@ -1,6 +1,5 @@
 package ru.netherdon.netheragriculture.blocks;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
@@ -21,8 +20,6 @@ import java.util.Map;
 
 public class AttachedAzureMelonStemBlock extends BushBlock
 {
-    public static final MapCodec<AttachedAzureMelonStemBlock> CODEC = simpleCodec(AttachedAzureMelonStemBlock::new);
-
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
 
     public static final VoxelShape SHAPE_NORTH = box(5, 0, 0, 11, 13, 11);
@@ -44,7 +41,7 @@ public class AttachedAzureMelonStemBlock extends BushBlock
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction facing, BlockState facingState, LevelAccessor level, BlockPos currentPos, BlockPos facingPos)
+    public BlockState updateShape(BlockState state, Direction facing, BlockState facingState, LevelAccessor level, BlockPos currentPos, BlockPos facingPos)
     {
         if (!facingState.is(NABlocks.AZURE_MELON_CROP.value()) && facing == state.getValue(FACING))
         {
@@ -55,7 +52,7 @@ public class AttachedAzureMelonStemBlock extends BushBlock
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context)
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context)
     {
         Direction facing = state.getValue(FACING);
         return SHAPE_BY_FACING.get(facing);
@@ -68,7 +65,7 @@ public class AttachedAzureMelonStemBlock extends BushBlock
     }
 
     @Override
-    public ItemStack getCloneItemStack(LevelReader levelReader, BlockPos blockPos, BlockState blockState)
+    public ItemStack getCloneItemStack(BlockGetter levelReader, BlockPos blockPos, BlockState blockState)
     {
         return NAItems.AZURE_MELON_SEEDS.value().getDefaultInstance();
     }
@@ -81,22 +78,17 @@ public class AttachedAzureMelonStemBlock extends BushBlock
     }
 
     @Override
-    protected BlockState rotate(BlockState state, Rotation rotation)
+    public BlockState rotate(BlockState state, Rotation rotation)
     {
         Direction facing = state.getValue(FACING);
         return state.setValue(FACING, rotation.rotate(facing));
     }
 
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror)
+    public BlockState mirror(BlockState state, Mirror mirror)
     {
         Direction facing = state.getValue(FACING);
         return state.setValue(FACING, mirror.mirror(facing));
     }
 
-    @Override
-    protected MapCodec<? extends AttachedAzureMelonStemBlock> codec()
-    {
-        return CODEC;
-    }
 }

@@ -1,20 +1,19 @@
 package ru.netherdon.netheragriculture.client.particles;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 import ru.netherdon.netheragriculture.blocks.GlowingSporesBlock;
 import ru.netherdon.netheragriculture.registries.NABlocks;
 
-@Environment(EnvType.CLIENT)
-public class GlowingSporesBlockMarker extends TextureSheetParticle implements ISourcedParticle
+@OnlyIn(Dist.CLIENT)
+public class GlowingSporesBlockMarker extends TextureSheetParticle
 {
     private final BlockPos sourcePos;
     private final GlowingSporesBlock sourceBlock;
@@ -31,27 +30,12 @@ public class GlowingSporesBlockMarker extends TextureSheetParticle implements IS
     }
 
     @Override
-    public BlockPos getSourcePos()
-    {
-        return this.sourcePos;
-    }
-
-    @Override
-    public void sourceChanged(BlockState newState)
-    {
-        if (!newState.is(NABlocks.GLOWING_SPORES.value()))
-        {
-            this.remove();
-        }
-    }
-
-    @Override
     public void tick()
     {
         if (this.isAlive())
         {
             ItemStack stack = Minecraft.getInstance().player.getMainHandItem();
-            if (!this.sourceBlock.canInteractWith(stack))
+            if (!this.level.getBlockState(this.sourcePos).is(this.sourceBlock) || !this.sourceBlock.canInteractWith(stack))
             {
                 this.remove();
             }
@@ -71,7 +55,7 @@ public class GlowingSporesBlockMarker extends TextureSheetParticle implements IS
         return 0.5f;
     }
 
-    @Environment(EnvType.CLIENT)
+    @OnlyIn(Dist.CLIENT)
     public static class Provider implements ParticleProvider<SimpleParticleType>
     {
         private final SpriteSet sprites;

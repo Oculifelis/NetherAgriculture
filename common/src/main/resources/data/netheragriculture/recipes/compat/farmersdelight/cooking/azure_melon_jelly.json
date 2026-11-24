@@ -1,0 +1,34 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "recipe_book_tab": "meals",
+  "ingredients": [
+    {
+      "item": "netheragriculture:azure_melon_slice"
+    },
+    {
+      "item": "netheragriculture:azure_melon_slice"
+    },
+    {
+      "tag": "forge:bones"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "container": {
+    "item": "minecraft:bowl",
+    "count": 1
+  },
+  "result": {
+    "item": "netheragriculture:azure_melon_jelly",
+    "count": 1
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ]
+}

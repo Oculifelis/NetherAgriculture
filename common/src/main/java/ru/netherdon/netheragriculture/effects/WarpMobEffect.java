@@ -16,7 +16,7 @@ public class WarpMobEffect extends MobEffect
     }
 
     @Override
-    public boolean applyEffectTick(LivingEntity livingEntity, int amplifier)
+    public void applyEffectTick(LivingEntity livingEntity, int amplifier)
     {
         Level level = livingEntity.level();
         if (!level.isClientSide)
@@ -31,11 +31,11 @@ public class WarpMobEffect extends MobEffect
             }
         }
 
-        return super.applyEffectTick(livingEntity, amplifier);
+        super.applyEffectTick(livingEntity, amplifier);
     }
 
     @Override
-    public boolean shouldApplyEffectTickThisTick(int duration, int amplifier)
+    public boolean isDurationEffectTick(int duration, int amplifier)
     {
         int i = 50 >> amplifier;
         return i == 0 || duration % i == 0;

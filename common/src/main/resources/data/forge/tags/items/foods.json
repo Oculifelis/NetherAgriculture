@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "#forge:drinks/blazing_blend",
+    "#forge:drinks/crimson_berry_jam",
+    "#forge:drinks/warped_berry_jam",
+    "#forge:foods/blazing_golden",
+    "netheragriculture:nether_barbecue_on_a_stick",
+    "netheragriculture:nether_mushroom_stew",
+    "netheragriculture:glowing_mushroom_stew",
+    "netheragriculture:azure_melon_puree",
+    "netheragriculture:blaze_cream_soup",
+    "netheragriculture:nether_pork_roast",
+    "netheragriculture:strider_with_vegetables",
+    "netheragriculture:glazed_hoglin_meat",
+    "netheragriculture:azure_melon_jelly",
+    "netheragriculture:nether_berry_jelly"
+  ]
+}

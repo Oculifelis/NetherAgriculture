@@ -1,0 +1,28 @@
+{
+  "type": "farmersdelight:cutting",
+  "tool": {
+    "tag": "forge:tools/knives"
+  },
+  "ingredients": [
+    {
+      "item": "netheragriculture:crimson_berry_sprouts"
+    }
+  ],
+  "result": [
+    {
+      "item": "netheragriculture:crimson_berry_seeds",
+      "count": 1
+    },
+    {
+      "item": "netheragriculture:crushed_crimson_roots",
+      "count": 1,
+      "chance": 0.2
+    }
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ]
+}

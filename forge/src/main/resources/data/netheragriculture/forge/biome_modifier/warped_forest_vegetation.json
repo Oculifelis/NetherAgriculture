@@ -1,0 +1,13 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "minecraft:warped_forest"
+  ],
+  "features": [
+    "netheragriculture:tall_warped_roots",
+    "netheragriculture:wild_lothun",
+    "netheragriculture:warped_berry_sprouts",
+    "netheragriculture:azure_melon"
+  ],
+  "step": "vegetal_decoration"
+}

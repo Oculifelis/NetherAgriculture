@@ -11,7 +11,7 @@ public final class NAItemKeys
 
     private static ResourceKey<Item> minecraft(String name)
     {
-        return key(ResourceLocation.withDefaultNamespace(name));
+        return key(new ResourceLocation(name));
     }
 
     private static ResourceKey<Item> key(ResourceLocation name)

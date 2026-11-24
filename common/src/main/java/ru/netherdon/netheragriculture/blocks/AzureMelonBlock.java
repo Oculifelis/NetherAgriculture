@@ -1,6 +1,5 @@
 package ru.netherdon.netheragriculture.blocks;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -17,8 +16,6 @@ import org.jetbrains.annotations.Nullable;
 
 public class AzureMelonBlock extends Block
 {
-    public static final MapCodec<AzureMelonBlock> CODEC = simpleCodec(AzureMelonBlock::new);
-
     public static final VoxelShape SHAPE_1 = box(5, 0, 5, 11, 9, 11);
     private static final VoxelShape SHAPE_2 = Shapes.or(
         box(1, 0, 4, 7, 9, 10),
@@ -51,21 +48,21 @@ public class AzureMelonBlock extends Block
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context)
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context)
     {
         int count = state.getValue(MELONS);
         return SHAPE_BY_COUNT[count - 1];
     }
 
     @Override
-    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos)
+    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos)
     {
         BlockPos posBelow = pos.below();
         return level.getBlockState(posBelow).isFaceSturdy(level, posBelow, Direction.UP);
     }
 
     @Override
-    protected boolean canBeReplaced(BlockState state, BlockPlaceContext useContext)
+    public boolean canBeReplaced(BlockState state, BlockPlaceContext useContext)
     {
         return useContext.getItemInHand().is(this.asItem()) && state.getValue(MELONS) < MAX_MELONS;
     }
@@ -86,9 +83,4 @@ public class AzureMelonBlock extends Block
         builder.add(MELONS);
     }
 
-    @Override
-    protected MapCodec<? extends AzureMelonBlock> codec()
-    {
-        return CODEC;
-    }
 }

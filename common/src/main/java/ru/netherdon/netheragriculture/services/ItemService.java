@@ -1,6 +1,6 @@
 package ru.netherdon.netheragriculture.services;
 
-import dev.architectury.injectables.annotations.ExpectPlatform;
+import ru.netherdon.netheragriculture.services.forge.ItemServiceImpl;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.food.FoodProperties;
 import org.jetbrains.annotations.Contract;
@@ -9,11 +9,10 @@ import java.util.function.Supplier;
 
 public final class ItemService
 {
-    @ExpectPlatform
     @Contract(pure = true)
     public static FoodProperties.Builder withEffect(FoodProperties.Builder builder, Supplier<MobEffectInstance> effect, float probability)
     {
-        throw new UnsupportedOperationException();
+        return ItemServiceImpl.withEffect(builder, effect, probability);
     }
 
     public static FoodProperties.Builder withEffects(FoodProperties.Builder builder, Supplier<MobEffectInstance>... effects)

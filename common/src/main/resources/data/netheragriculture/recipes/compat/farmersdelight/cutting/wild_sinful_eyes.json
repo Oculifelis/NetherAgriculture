@@ -1,0 +1,27 @@
+{
+  "type": "farmersdelight:cutting",
+  "tool": {
+    "tag": "forge:tools/knives"
+  },
+  "ingredients": [
+    {
+      "item": "netheragriculture:wild_sinful_eyes"
+    }
+  ],
+  "result": [
+    {
+      "item": "netheragriculture:sinful_eyes",
+      "count": 1
+    },
+    {
+      "item": "minecraft:crimson_fungus",
+      "count": 1
+    }
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ]
+}

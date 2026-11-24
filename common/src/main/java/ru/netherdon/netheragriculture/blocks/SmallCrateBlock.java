@@ -1,8 +1,8 @@
 package ru.netherdon.netheragriculture.blocks;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -15,8 +15,6 @@ import net.minecraft.world.phys.BlockHitResult;
 
 public class SmallCrateBlock extends SlabBlock
 {
-    public static final MapCodec<SmallCrateBlock> CODEC = Block.simpleCodec(SmallCrateBlock::new);
-
     public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
 
     public SmallCrateBlock(Properties properties)
@@ -25,14 +23,14 @@ public class SmallCrateBlock extends SlabBlock
     }
 
     @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult)
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult)
     {
         if (CrateBlock.tryToggleState(level, player, state, pos))
         {
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
 
-        return super.useWithoutItem(state, level, pos, player, hitResult);
+        return super.use(state, level, pos, player, hand, hitResult);
     }
 
     @Override
@@ -42,9 +40,4 @@ public class SmallCrateBlock extends SlabBlock
         builder.add(OPEN);
     }
 
-    @Override
-    public MapCodec<? extends SmallCrateBlock> codec()
-    {
-        return CODEC;
-    }
 }

@@ -1,0 +1,13 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "minecraft:crimson_forest"
+  ],
+  "features": [
+    "netheragriculture:tall_crimson_roots",
+    "netheragriculture:wild_sinful_eyes",
+    "netheragriculture:crimson_berry_sprouts",
+    "netheragriculture:mortofruct"
+  ],
+  "step": "vegetal_decoration"
+}

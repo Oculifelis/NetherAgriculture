@@ -10,7 +10,6 @@ public class NetherAgriculture
     public static void initialize()
     {
         NABlocks.initialize();
-        NABlockTypes.initialize();
         NAMobEffects.initialize();
         NAPotions.initialize();
         NAItems.initialize();
@@ -26,6 +25,6 @@ public class NetherAgriculture
 
     public static ResourceLocation location(String path)
     {
-        return ResourceLocation.fromNamespaceAndPath(ID, path);
+        return new ResourceLocation(ID, path);
     }
 }
