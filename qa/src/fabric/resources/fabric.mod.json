@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "netheragriculture_rules",
+  "version": "1.0.0",
+  "name": "Nether Agriculture Rule Checks",
+  "environment": "server",
+  "entrypoints": {
+    "main": [
+      "ru.netherdon.netheragriculture.checks.FabricRuleChecks"
+    ]
+  },
+  "depends": {
+    "netheragriculture": "*"
+  }
+}

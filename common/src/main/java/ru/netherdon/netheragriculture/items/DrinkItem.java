@@ -1,5 +1,6 @@
 package ru.netherdon.netheragriculture.items;
 
+import ru.netherdon.netheragriculture.data.ItemProfile;
 import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
@@ -28,15 +29,17 @@ public class DrinkItem extends Item
 
         this.onDrank(stack, level, entityLiving);
 
+        var container = ItemProfile.find(level.registryAccess(), this).flatMap(ItemProfile::container)
+            .map(ItemProfile::item).orElse(Items.GLASS_BOTTLE);
         if (stack.isEmpty())
         {
-            return new ItemStack(Items.GLASS_BOTTLE);
+            return new ItemStack(container);
         }
         else
         {
             if (entityLiving instanceof Player player && !player.hasInfiniteMaterials())
             {
-                ItemStack itemstack = new ItemStack(Items.GLASS_BOTTLE);
+                ItemStack itemstack = new ItemStack(container);
                 if (!player.getInventory().add(itemstack))
                 {
                     player.drop(itemstack, false);

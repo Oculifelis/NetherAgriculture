@@ -1,0 +1,20 @@
+{
+  "food": {
+    "nutrition": 7,
+    "saturation_modifier": 0.7,
+    "always_edible": true,
+    "effects": [
+      {
+        "id": "minecraft:fire_resistance",
+        "ticks": 600,
+        "chance": 1
+      },
+      {
+        "id": "minecraft:speed",
+        "ticks": 300,
+        "chance": 1
+      }
+    ]
+  },
+  "burning_ticks": 60
+}

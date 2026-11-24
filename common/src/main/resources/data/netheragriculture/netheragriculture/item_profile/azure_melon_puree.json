@@ -1,0 +1,14 @@
+{
+  "food": {
+    "nutrition": 9,
+    "saturation_modifier": 0.35,
+    "always_edible": true,
+    "effects": [
+      {
+        "id": "minecraft:luck",
+        "ticks": 200,
+        "chance": 1
+      }
+    ]
+  }
+}

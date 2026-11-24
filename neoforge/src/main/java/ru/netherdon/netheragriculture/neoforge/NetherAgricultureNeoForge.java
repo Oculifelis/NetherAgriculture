@@ -1,6 +1,12 @@
 package ru.netherdon.netheragriculture.neoforge;
 
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.TagsUpdatedEvent;
+import ru.netherdon.netheragriculture.data.CropConversions;
+import ru.netherdon.netheragriculture.data.ItemProfile;
+import net.neoforged.neoforge.registries.DataPackRegistryEvent;
+import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
@@ -19,6 +25,11 @@ public class NetherAgricultureNeoForge
     {
         NAEntityAttachments.TYPES.register(modEventBus);
         NetherAgriculture.initialize();
+        NeoForge.EVENT_BUS.addListener((TagsUpdatedEvent event) -> CropConversions.reload());
+        modEventBus.addListener((DataPackRegistryEvent.NewRegistry event) ->
+            event.dataPackRegistry(ItemProfile.REGISTRY, ItemProfile.CODEC, ItemProfile.CODEC));
+        modEventBus.addListener((ModifyDefaultComponentsEvent event) ->
+            event.modifyMatching((item, components) -> true, ItemProfile::apply));
         NALootModifiers.initialize();
         NADataLoadConditions.initialize();
         RegistryManagerImpl.registerDeferredRegistries(modEventBus);

@@ -1,0 +1,14 @@
+{
+  "food": {
+    "nutrition": 3,
+    "saturation_modifier": 0.25,
+    "consume_ticks": 12,
+    "effects": [
+      {
+        "id": "minecraft:glowing",
+        "ticks": 77
+      }
+    ]
+  },
+  "burning_ticks": 7
+}

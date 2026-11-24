@@ -111,6 +111,12 @@ public final class NAFood
         }
 
         // 1.21.1 FoodProperties.Builder.fast(): 16 ticks instead of 32
+        public Builder consumeTicks(int ticks)
+        {
+            this.consumeTicks = ticks;
+            return this;
+        }
+
         public Builder fast()
         {
             this.consumeTicks = 16;

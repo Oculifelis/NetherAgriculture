@@ -1,0 +1,13 @@
+{
+  "pack": {
+    "description": "Nether Agriculture rule checks",
+    "min_format": [
+      107,
+      1
+    ],
+    "max_format": [
+      107,
+      1
+    ]
+  }
+}

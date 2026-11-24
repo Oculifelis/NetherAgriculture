@@ -136,3 +136,5 @@ neoForge.runs {
         jvmArgument '-XX:ActiveProcessorCount=4'
     }
 }
+
+if (project.hasProperty('cropRuleTests')) apply from: rootProject.file('gradle/rule-tests.gradle')

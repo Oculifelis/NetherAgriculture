@@ -1,0 +1,16 @@
+{
+  "food": {
+    "nutrition": 11,
+    "saturation_modifier": 0.7,
+    "always_edible": true,
+    "effects": [
+      {
+        "id": "netheragriculture:blaze_flight",
+        "ticks": 200,
+        "chance": 1
+      }
+    ],
+    "remainder": "minecraft:bowl"
+  },
+  "burning_ticks": 100
+}
