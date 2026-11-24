@@ -1,0 +1,7 @@
+{
+  "biomes": [
+    "minecraft:warped_forest"
+  ],
+  "step": "vegetal_decoration",
+  "feature": "netheragriculture:tall_warped_roots"
+}

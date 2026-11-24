@@ -1,0 +1,24 @@
+{
+  "rules": [
+    {
+      "when_contains": "minecraft:warped_roots",
+      "gate": "warped_bonemeal",
+      "add": [
+        {
+          "block": "netheragriculture:glowing_fungus",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "when_contains": "minecraft:crimson_roots",
+      "gate": "crimson_bonemeal",
+      "add": [
+        {
+          "block": "netheragriculture:glowing_fungus",
+          "weight": 4
+        }
+      ]
+    }
+  ]
+}

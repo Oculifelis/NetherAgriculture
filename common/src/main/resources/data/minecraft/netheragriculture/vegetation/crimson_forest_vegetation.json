@@ -1,0 +1,13 @@
+{
+  "rules": [
+    {
+      "gate": "crimson_forest",
+      "add": [
+        {
+          "block": "netheragriculture:glowing_fungus",
+          "weight": 2
+        }
+      ]
+    }
+  ]
+}

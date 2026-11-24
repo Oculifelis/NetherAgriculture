@@ -70,6 +70,7 @@ public final class RuleChecks {
             require(result.getValue(ComposterBlock.LEVEL) == (override ? 0 : 1), "Berry composting");
             checkLoot(level, player, pos.above(5), override, fabric);
             checkBrewing(server, override);
+            WorldRuleChecks.run(level, pos.above(10), override, fabric);
             Files.writeString(Path.of("agriculture-rules.passed"), mode);
         } catch (IOException e) {
             throw new IllegalStateException(e);

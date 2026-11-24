@@ -1,60 +1,55 @@
 package ru.netherdon.netheragriculture.fabric.registries;
 
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.biome.v1.ModificationPhase;
+import net.fabricmc.fabric.api.event.registry.DynamicRegistries;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext;
-import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
+import java.util.Comparator;
+import java.util.function.Function;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
+import ru.netherdon.netheragriculture.NetherAgriculture;
 import ru.netherdon.netheragriculture.registries.NAFeatureKeys;
-
-import java.util.Collection;
-import java.util.List;
-import java.util.function.Predicate;
 
 public final class NABiomeModifiers
 {
+    private record Placement(HolderSet<Biome> biomes, GenerationStep.Decoration step, ResourceKey<PlacedFeature> feature) {
+        static final Codec<Placement> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Biome.LIST_CODEC.fieldOf("biomes").forGetter(Placement::biomes),
+                GenerationStep.Decoration.CODEC.fieldOf("step").forGetter(Placement::step),
+                ResourceKey.codec(Registries.PLACED_FEATURE).fieldOf("feature").forGetter(Placement::feature)
+        ).apply(i, Placement::new));
+    }
+
+    private static final ResourceKey<Registry<Placement>> KEY = ResourceKey.createRegistryKey(NetherAgriculture.location("biome_vegetation"));
+
     public static void initialize()
     {
-        addVegetation(
-            BiomeSelectors.includeByKey(Biomes.WARPED_FOREST),
-            List.of(
-                NAFeatureKeys.WILD_LOTHUN,
-                NAFeatureKeys.WARPED_BERRY_SPROUTS,
-                NAFeatureKeys.TALL_WARPED_ROOTS,
-                NAFeatureKeys.AZURE_MELON
-            )
-        );
+        DynamicRegistries.register(KEY, Placement.CODEC);
+        Function<BiomeSelectionContext, Registry<Placement>> lookup = biome -> biome.getRegistryAccess().lookupOrThrow(KEY);
 
-        addVegetation(
-            BiomeSelectors.includeByKey(Biomes.CRIMSON_FOREST),
-            List.of(
-                NAFeatureKeys.WILD_SINFUL_EYES,
-                NAFeatureKeys.CRIMSON_BERRY_SPROUTS,
-                NAFeatureKeys.TALL_CRIMSON_ROOTS,
-                NAFeatureKeys.MORTOFRUCT
-            )
-        );
-
-        addVegetation(
-            BiomeSelectors.includeByKey(Biomes.NETHER_WASTES),
-            List.of(
-                NAFeatureKeys.NETHER_ROOTS
-            )
-        );
-    }
-
-    private static void addVegetation(Predicate<BiomeSelectionContext> biome, Collection<ResourceKey<PlacedFeature>> features)
-    {
-        addAll(biome, GenerationStep.Decoration.VEGETAL_DECORATION, features);
-    }
-
-    private static void addAll(Predicate<BiomeSelectionContext> biome, GenerationStep.Decoration step, Collection<ResourceKey<PlacedFeature>> features)
-    {
-        for (var feature : features)
-        {
-            BiomeModifications.addFeature(biome, step, feature);
+        // Fabric sorts additions by their modification id, including additions from other mods.
+        var defaults = NAFeatureKeys.placedKeys();
+        for (var key : defaults) {
+            BiomeModifications.create(key.identifier()).add(ModificationPhase.ADDITIONS, biome -> lookup.apply(biome) != null,
+                    (biome, changes) -> lookup.apply(biome).get(key.identifier()).ifPresent(entry -> {
+                        var rule = entry.value();
+                        if (rule.biomes.contains(biome.getBiomeHolder()))
+                            changes.getGenerationSettings().addFeature(rule.step, rule.feature);
+                    }));
         }
+        BiomeModifications.create(NetherAgriculture.location("extra_vegetation")).add(ModificationPhase.ADDITIONS,
+                biome -> lookup.apply(biome) != null, (biome, changes) -> lookup.apply(biome).entrySet().stream()
+                        .filter(entry -> !defaults.contains(ResourceKey.create(Registries.PLACED_FEATURE, entry.getKey().identifier())))
+                        .sorted(Comparator.comparing(entry -> entry.getKey().identifier()))
+                        .map(java.util.Map.Entry::getValue).filter(rule -> rule.biomes.contains(biome.getBiomeHolder()))
+                        .forEach(rule -> changes.getGenerationSettings().addFeature(rule.step, rule.feature)));
     }
 }

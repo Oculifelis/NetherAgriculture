@@ -25,3 +25,17 @@ All six vanilla brewing recipes, covering ordinary, splash and lingering potions
 ## Dedicated checks
 
 Run `gradlew -PcropRuleTests :fabric:runRuleDefaults :fabric:runRuleOverride :neoforge:runRuleDefaults :neoforge:runRuleOverride --no-daemon`. Each loader boots separate worlds for the shipped pack and the replacement pack.
+
+## Wild plants, vines and Warp
+
+- `data/netheragriculture/tags/block/wild_plant_soils.json` adds soils for wild Lothun, Sinful Eyes, roots and berry sprouts. The shipped tag includes nylium and soul soil. Each plant retains its ordinary vanilla planting conditions. Nether roots also accept the existing `c:netherracks` tag.
+- In `data/netheragriculture/tags/block/vine_fruit/<namespace>/<fruit>.json`, list the vines that grow and attach to that fruit. Wild vines grow wild mortofruct by default. A different block uses its default state for natural growth, bonemeal and world generation. An empty mapping disables fruit. When a vine occurs in several fruit tags, the first matching tag in Minecraft identifier order wins.
+- `data/netheragriculture/tags/entity_type/warp_hunters.json` and `tags/mob_effect/provoking_effects.json` select hunters and the effects whose bearers they target. Defaults are endermen and Warp. Enderman subclasses inherit the base entry while it is present.
+
+## Nether vegetation
+
+- Fabric reads each `data/<namespace>/netheragriculture/biome_vegetation/<rule>.json`. Set `biomes` to a biome list or tag, `step` to a decoration step and `feature` to a placed feature id. The nine bundled entries keep Fabric's original modification ids and ordering. Pack-only entries are applied in rule id order.
+- NeoForge reads its native `data/<namespace>/neoforge/biome_modifier/<rule>.json`. The three shipped vegetation files contain their original ordered feature lists.
+- Both loaders read `data/<feature namespace>/netheragriculture/vegetation/<feature path>.json` when world registries load. Each `rules` array contains ordered entries with an optional `when_contains` block, a `gate` and an `add` list of `{"block":"minecraft:nether_wart_block","weight":13}` entries. The first matching rule appends to the native weighted provider. An empty list adds nothing. Gate names are `always` (default), `crimson_forest`, `warped_forest`, `crimson_bonemeal` and `warped_bonemeal`. The four named switches still honor the common configuration. Shipped forest weights are 2 and bonemeal weights are 4. The two bonemeal rules match the warped and crimson providers inside the native nylium overlay.
+
+The server checks also exercise actual vine growth and attachment, all three biomes' feature order, the weighted state provider, and the installed Warp goal against a marked cow.
