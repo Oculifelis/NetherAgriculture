@@ -49,7 +49,7 @@ if (project.name == 'fabric') {
             def properties = new Properties()
             properties.setProperty('server-ip', '127.0.0.1')
             properties.setProperty('server-port', '0')
-            properties.setProperty('initial-enabled-packs', mode == 'override' ? 'vanilla,file/agriculture_rules' : 'vanilla')
+            properties.setProperty('initial-enabled-packs', mode == 'override' && project.name == 'fabric' ? 'vanilla,file/agriculture_rules' : 'vanilla')
             properties.setProperty('online-mode', 'false')
             properties.setProperty('level-type', 'minecraft:flat')
             properties.setProperty('level-seed', '0')
