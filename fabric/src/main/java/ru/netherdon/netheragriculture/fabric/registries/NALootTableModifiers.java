@@ -3,14 +3,14 @@ package ru.netherdon.netheragriculture.fabric.registries;
 import com.google.common.collect.ImmutableList;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.fabricmc.fabric.api.loot.v3.LootTableSource;
-import net.fabricmc.loader.api.FabricLoader;
+import net.fabricmc.fabric.api.event.registry.DynamicRegistries;
+import java.util.LinkedHashMap;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
@@ -25,11 +25,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import ru.netherdon.netheragriculture.NetherAgriculture;
-import ru.netherdon.netheragriculture.compat.OtherModNames;
 import ru.netherdon.netheragriculture.config.NACommonConfig;
 import ru.netherdon.netheragriculture.config.settings.common.LootModifierSettings;
 import ru.netherdon.netheragriculture.misc.LootTableHelper;
-import ru.netherdon.netheragriculture.registries.NAItems;
 import ru.netherdon.netheragriculture.registries.NAPiglinBartering;
 
 import java.util.Map;
@@ -40,6 +38,7 @@ public final class NALootTableModifiers
 {
     public static void initialize()
     {
+        DynamicRegistries.register(FabricLootEdit.REGISTRY, FabricLootEdit.CODEC);
         LootTableEvents.MODIFY.register(NALootTableModifiers::modify);
     }
 
@@ -50,50 +49,24 @@ public final class NALootTableModifiers
             return;
         }
 
-        Identifier tableId = key.identifier();
-        if (tableId.equals(NETHER_BRIDGE))
-        {
-            if (config().fabric().isNetherBridgeEnabled())
-            {
-                builder.withPool(LootPool.lootPool().add(reference(registries, "modifiers/chests/nether_bridge")));
-            }
+        if (key.identifier().equals(PIGLIN_BARTERING) && config().isPiglinBarteringEnabled()) {
+            var pools = builder.pools.build();
+            if (!pools.isEmpty()) LootTableHelper.extendLootPool(pools.getFirst(), NAPiglinBartering.getAdditionalEntries(registries));
         }
-        else if (tableId.equals(STRIDER))
-        {
-            if (config().fabric().isStriderEnabled())
-            {
-                builder.withPool(LootPool.lootPool().add(reference(registries, "modifiers/strider_leg")));
-            }
-        }
-        else if (tableId.equals(PIGLIN_BARTERING))
-        {
-            if (config().isPiglinBarteringEnabled())
-            {
-                LootTableHelper.extendLootPool(builder.pools.build().getFirst(), NAPiglinBartering.getAdditionalEntries());
-            }
-        }
-        else if (!FabricLoader.getInstance().isModLoaded(OtherModNames.MY_NETHERS_DELIGHT))
-        {
-            if (tableId.equals(BASTION_HOGLIN_STABLE))
-            {
-                if (config().fabric().isBastionHoglinStableEnabled())
-                {
-                    replaceItem(builder, Map.of(
-                        Items.PORKCHOP, toItem(NAItems.HOGLIN_MEAT),
-                        Items.COOKED_PORKCHOP, toItem(NAItems.COOKED_HOGLIN_MEAT)
-                    ));
-                }
-            }
-            else if (tableId.equals(HOGLIN))
-            {
-                if (config().fabric().isHoglinEnabled())
-                {
-                    replaceItem(builder, Map.of(
-                        Items.PORKCHOP, all(toItem(NAItems.HOGLIN_MEAT), removeSmelting())
-                    ));
-                }
-            }
-        }
+
+        var entry = ResourceKey.create(FabricLootEdit.REGISTRY, key.identifier());
+        registries.lookup(FabricLootEdit.REGISTRY).flatMap(table -> table.get(entry)).ifPresent(holder -> {
+            var edit = holder.value();
+            if (!edit.enabled(config())) return;
+            edit.extraPool().ifPresent(id -> builder.withPool(LootPool.lootPool().add(reference(registries, id))));
+            if (edit.replacements().isEmpty()) return;
+            Map<Item, Modifier> changes = new LinkedHashMap<>();
+            edit.replacements().forEach((item, rule) -> {
+                var change = toItem(rule.result());
+                changes.put(item, rule.removeSmelting() ? all(change, removeSmelting()) : change);
+            });
+            replaceItem(builder, changes);
+        });
     }
 
     private static Modifier all(Modifier... modifiers)
@@ -187,9 +160,9 @@ public final class NALootTableModifiers
         });
     }
 
-    private static ResourceKey<LootTable> key(String name)
+    private static ResourceKey<LootTable> key(Identifier name)
     {
-        return ResourceKey.create(Registries.LOOT_TABLE, NetherAgriculture.location(name));
+        return ResourceKey.create(Registries.LOOT_TABLE, name);
     }
 
     private static LootModifierSettings config()
@@ -197,7 +170,7 @@ public final class NALootTableModifiers
         return NACommonConfig.get().overrides.lootModifier();
     }
 
-    private static UniformContainerBase.Builder<?> reference(HolderLookup.Provider registries, String name)
+    private static UniformContainerBase.Builder<?> reference(HolderLookup.Provider registries, Identifier name)
     {
         return NestedLootTable.lootTableReference(registries.lookupOrThrow(Registries.LOOT_TABLE).getOrThrow(key(name)));
     }

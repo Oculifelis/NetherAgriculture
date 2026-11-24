@@ -14,6 +14,14 @@ The block tags under `data/netheragriculture/tags/block/tills_to/<result_namespa
 
 The `compost_provider` item profile field names the `context_int_provider` used for the native compostable component. The shipped entries use `data/netheragriculture/context_int_provider/compostable/chance_<percent>.json`.
 
+## Harvests, loot and brewing
+
+Berry picking uses the two native block-interaction tables in `data/netheragriculture/loot_table/harvest/`. Each shipped table drops one or two matching berries, and the crop loses one growth stage. The piglin barter additions live in `data/netheragriculture/netheragriculture/barter/piglin.json`. Entries list the item, stack range and weight in their original order. They share the original barter pool with vanilla entries.
+
+Fabric reads `data/<target_namespace>/netheragriculture/loot_edit/<target_table_path>.json` for built-in loot tables. An edit can add a referenced `extra_pool` or replace items with optional `remove_smelting`. The optional `gate` follows the existing config setting, and `without_mod` skips the edit when that mod is loaded. NeoForge's separate loot modifiers live in `data/netheragriculture/loot_modifiers/`. The native extension tables themselves are under `data/netheragriculture/loot_table/modifiers/`.
+
+All six vanilla brewing recipes, covering ordinary, splash and lingering potions, live in `data/netheragriculture/recipe/brewing/`. Restart the world to load world registries. Native loot tables and native recipes also support `/reload`.
+
 ## Dedicated checks
 
 Run `gradlew -PcropRuleTests :fabric:runRuleDefaults :fabric:runRuleOverride :neoforge:runRuleDefaults :neoforge:runRuleOverride --no-daemon`. Each loader boots separate worlds for the shipped pack and the replacement pack.

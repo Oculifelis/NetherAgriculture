@@ -9,5 +9,13 @@
       121,
       0
     ]
+  },
+  "filter": {
+    "block": [
+      {
+        "namespace": "netheragriculture",
+        "path": "recipe/brewing/(potion|splash_potion|lingering_potion)_warp\\.json"
+      }
+    ]
   }
 }

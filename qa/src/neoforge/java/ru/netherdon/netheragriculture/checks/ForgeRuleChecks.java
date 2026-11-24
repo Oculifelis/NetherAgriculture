@@ -13,6 +13,6 @@ public final class ForgeRuleChecks {
     }
 
     private void started(ServerStartedEvent event) {
-        RuleChecks.run(event.getServer());
+        RuleChecks.run(event.getServer(), false);
     }
 }

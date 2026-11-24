@@ -5,6 +5,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.TagsUpdatedEvent;
 import ru.netherdon.netheragriculture.data.CropConversions;
 import ru.netherdon.netheragriculture.data.ItemProfile;
+import ru.netherdon.netheragriculture.registries.NAPiglinBartering;
 import net.neoforged.neoforge.registries.NewDatapackRegistryEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -27,7 +28,10 @@ public class NetherAgricultureNeoForge
         NetherAgriculture.initialize();
         NeoForge.EVENT_BUS.addListener((TagsUpdatedEvent event) -> CropConversions.reload());
         modEventBus.addListener((NewDatapackRegistryEvent event) ->
-            event.worldRegistry(ItemProfile.REGISTRY, ItemProfile.CODEC, ItemProfile.CODEC));
+            {
+                event.worldRegistry(ItemProfile.REGISTRY, ItemProfile.CODEC, ItemProfile.CODEC);
+                event.worldRegistry(NAPiglinBartering.REGISTRY, NAPiglinBartering.CODEC);
+            });
         modEventBus.addListener((ModifyDefaultComponentsEvent event) ->
             event.modifyMatching((item, components) -> true, ItemProfile::apply));
         NALootModifiers.initialize();
