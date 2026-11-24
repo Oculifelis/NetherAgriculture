@@ -15,6 +15,7 @@ public final class CropConversions<T extends Block> extends AbstractMap<Block, T
     public static final CropConversions<Block> FARMLANDS = new CropConversions<>("tills_to", Block.class);
     public static final CropConversions<DoublePlantBlock> TALL_PLANTS = new CropConversions<>("grows_into", DoublePlantBlock.class);
     public static final CropConversions<Block> STRIPPED_LOGS = new CropConversions<>("strips_to", Block.class);
+    public static final CropConversions<Block> VINE_FRUITS = new CropConversions<>("vine_fruit", Block.class);
     private volatile Map<Block, T> current = Map.of();
     private final String prefix;
     private final Class<T> resultType;
@@ -28,6 +29,7 @@ public final class CropConversions<T extends Block> extends AbstractMap<Block, T
         FARMLANDS.rebuild();
         TALL_PLANTS.rebuild();
         STRIPPED_LOGS.rebuild();
+        VINE_FRUITS.rebuild();
     }
 
     private void rebuild() {

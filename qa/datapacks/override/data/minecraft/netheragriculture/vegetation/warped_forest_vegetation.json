@@ -1,0 +1,13 @@
+{
+  "rules": [
+    {
+      "gate": "warped_forest",
+      "add": [
+        {
+          "block": "minecraft:nether_wart_block",
+          "weight": 13
+        }
+      ]
+    }
+  ]
+}

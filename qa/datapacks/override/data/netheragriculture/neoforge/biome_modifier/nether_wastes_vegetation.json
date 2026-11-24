@@ -1,0 +1,11 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "minecraft:nether_wastes"
+  ],
+  "features": [
+    "netheragriculture:nether_roots",
+    "netheragriculture:azure_melon"
+  ],
+  "step": "vegetal_decoration"
+}

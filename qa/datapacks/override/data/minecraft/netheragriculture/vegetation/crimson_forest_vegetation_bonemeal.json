@@ -1,0 +1,13 @@
+{
+  "rules": [
+    {
+      "gate": "crimson_bonemeal",
+      "add": [
+        {
+          "block": "minecraft:nether_wart_block",
+          "weight": 11
+        }
+      ]
+    }
+  ]
+}

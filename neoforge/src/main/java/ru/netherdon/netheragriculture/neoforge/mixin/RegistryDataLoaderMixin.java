@@ -1,36 +1,40 @@
 package ru.netherdon.netheragriculture.neoforge.mixin;
 
 import com.google.gson.JsonElement;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Decoder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceManagerRegistryLoadTask;
 import net.minecraft.server.packs.resources.Resource;
+import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import ru.netherdon.netheragriculture.data.VegetationPatch;
 import ru.netherdon.netheragriculture.registries.NAConfiguredFeatures;
 
-// 26.x: datapack registry elements are decoded in RegistryLoadTask.PendingRegistration.loadFromResource
-// and registered later; the decoded configured feature is modified here, before it is registered.
-@Mixin(targets = "net.minecraft.resources.RegistryLoadTask$PendingRegistration")
-public class RegistryDataLoaderMixin
-{
-    @Inject(method = "loadFromResource", at = @At("RETURN"))
-    private static <T> void b(
-        Decoder<T> decoder,
-        RegistryOps<JsonElement> registryOps,
-        ResourceKey<T> resourceKey,
-        Resource resource,
-        CallbackInfoReturnable<Either<T, Exception>> cir
-    )
-    {
-        if (resourceKey.registry().equals(Registries.CONFIGURED_FEATURE.identifier()))
-        {
-            cir.getReturnValue().ifLeft(object -> NAConfiguredFeatures.modify(resourceKey.identifier(), (ConfiguredFeature<?, ?>)object));
+@Mixin(ResourceManagerRegistryLoadTask.class)
+public abstract class RegistryDataLoaderMixin {
+    @Shadow @Final private ResourceManager resourceManager;
+
+    @WrapOperation(method = "lambda$load$2", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/resources/RegistryLoadTask$PendingRegistration;loadFromResource(Lcom/mojang/serialization/Decoder;Lnet/minecraft/resources/RegistryOps;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/server/packs/resources/Resource;)Lcom/mojang/datafixers/util/Either;"))
+    private <T> Either<T, Exception> netheragriculture$patchVegetation(Decoder<T> decoder, RegistryOps<JsonElement> ops,
+            ResourceKey<T> key, Resource resource, Operation<Either<T, Exception>> original) {
+        var decoded = original.call(decoder, ops, key, resource);
+        if (!key.registry().equals(Registries.CONFIGURED_FEATURE.identifier()) || decoded.left().isEmpty()) return decoded;
+        try {
+            var patch = VegetationPatch.load(resourceManager, key.identifier());
+            NAConfiguredFeatures.modify(patch, (ConfiguredFeature<?, ?>)decoded.left().get());
+            return decoded;
+        } catch (RuntimeException failure) {
+            return Either.right(failure);
         }
     }
 }

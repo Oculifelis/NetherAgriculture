@@ -1,0 +1,13 @@
+{
+  "rules": [
+    {
+      "gate": "crimson_bonemeal",
+      "add": [
+        {
+          "block": "netheragriculture:glowing_fungus",
+          "weight": 4
+        }
+      ]
+    }
+  ]
+}

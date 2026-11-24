@@ -4,13 +4,11 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.VegetationBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -41,8 +39,7 @@ public class NetherRootsBlock extends VegetationBlock implements BonemealableBlo
     protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos)
     {
         return state.is(NATags.Blocks.NETHERRACKS)
-            || state.is(BlockTags.NYLIUM)
-            || state.is(Blocks.SOUL_SOIL)
+            || state.is(NATags.Blocks.WILD_PLANT_SOILS)
             || super.mayPlaceOn(state, level, pos);
     }
 

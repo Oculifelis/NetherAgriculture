@@ -22,7 +22,7 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
-import ru.netherdon.netheragriculture.registries.NABlocks;
+import ru.netherdon.netheragriculture.data.CropConversions;
 
 public class DeadVinesBlock extends Block implements BonemealableBlock
 {
@@ -64,11 +64,25 @@ public class DeadVinesBlock extends Block implements BonemealableBlock
         return this.defaultBlockState().setValue(AGE, age).setValue(ATTACHED, attached);
     }
 
+    @Nullable
+    public BlockState fruitState()
+    {
+        Block fruit = CropConversions.VINE_FRUITS.get(this);
+        if (fruit instanceof MortofructBlock crop) return crop.getWildState();
+        return fruit == null ? null : fruit.defaultBlockState();
+    }
+
+    private void growFruit(ServerLevel level, BlockPos pos)
+    {
+        BlockState fruit = this.fruitState();
+        if (fruit != null) level.setBlockAndUpdate(pos, fruit);
+    }
+
     private boolean checkAttachmentForPlace(Level level, BlockPos pos)
     {
         BlockPos posBelow = pos.below();
         BlockState stateBelow = level.getBlockState(posBelow);
-        return stateBelow.is(this) || stateBelow.is(NABlocks.MORTOFRUCT.value());
+        return stateBelow.is(this) || stateBelow.getBlock() == CropConversions.VINE_FRUITS.get(this);
     }
 
     @Override
@@ -81,7 +95,7 @@ public class DeadVinesBlock extends Block implements BonemealableBlock
 
         if (direction == Direction.DOWN)
         {
-            boolean attached = neighborState.is(this) || neighborState.is(NABlocks.MORTOFRUCT.value());
+            boolean attached = neighborState.is(this) || neighborState.getBlock() == CropConversions.VINE_FRUITS.get(this);
             return state.setValue(ATTACHED, attached);
         }
 
@@ -108,7 +122,7 @@ public class DeadVinesBlock extends Block implements BonemealableBlock
             {
                 if (stateBelow.isAir())
                 {
-                    level.setBlockAndUpdate(posBelow, NABlocks.MORTOFRUCT.value().getWildState());
+                    this.growFruit(level, posBelow);
                 }
             }
             else
@@ -143,9 +157,9 @@ public class DeadVinesBlock extends Block implements BonemealableBlock
 
         BlockPos posBelow = pos.below();
         BlockState stateBelow = level.getBlockState(posBelow);
-        if (stateBelow.is(NABlocks.MORTOFRUCT.value()))
+        if (stateBelow.getBlock() instanceof MortofructBlock fruit && fruit == CropConversions.VINE_FRUITS.get(this))
         {
-            NABlocks.MORTOFRUCT.value().onVineBroken(level, posBelow, stateBelow);
+            fruit.onVineBroken(level, posBelow, stateBelow);
         }
     }
 
@@ -187,7 +201,7 @@ public class DeadVinesBlock extends Block implements BonemealableBlock
             {
                 if (state2.getValue(SHOOTS))
                 {
-                    level.setBlockAndUpdate(mutablePos.below(), NABlocks.MORTOFRUCT.value().getWildState());
+                    this.growFruit(level, mutablePos.below());
                     return;
                 }
 

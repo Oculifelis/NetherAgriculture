@@ -8,7 +8,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import ru.netherdon.netheragriculture.blocks.DeadVinesBlock;
-import ru.netherdon.netheragriculture.blocks.MortofructBlock;
 import ru.netherdon.netheragriculture.registries.NABlocks;
 import ru.netherdon.netheragriculture.registries.NATags;
 
@@ -77,6 +76,8 @@ public class MortofructFeature extends Feature<MortofructFeatureConfiguration>
 
     private boolean placeMortofruct(WorldGenLevel level, BlockPos pos, int startAge, HeadType headType)
     {
+        BlockState fruit = headType == HeadType.CROP ? NABlocks.DEAD_VINES.value().fruitState() : null;
+        if (headType == HeadType.CROP && fruit == null) return false;
         int height = DeadVinesBlock.MAX_AGE - startAge + 2;
         for (int i = 0; i < height; i++)
         {
@@ -102,11 +103,9 @@ public class MortofructFeature extends Feature<MortofructFeatureConfiguration>
                 .setValue(DeadVinesBlock.ATTACHED, true)
                 .setValue(DeadVinesBlock.SHOOTS, true)
                 .setValue(DeadVinesBlock.AGE, DeadVinesBlock.MAX_AGE);
-            BlockState cropState = NABlocks.MORTOFRUCT.value().defaultBlockState()
-                .setValue(MortofructBlock.WILD, true);
 
             level.setBlock(pos.below(i), vineState, 2);
-            level.setBlock(pos.below(i+1), cropState, 2);
+            level.setBlock(pos.below(i+1), fruit, 2);
         }
         else
         {
