@@ -5,7 +5,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.alchemy.PotionBrewing;
-import net.minecraft.world.item.alchemy.Potions;
+import ru.netherdon.netheragriculture.data.BrewingRule;
 import ru.netherdon.netheragriculture.services.RegistryManager;
 
 public final class NAPotions
@@ -22,8 +22,8 @@ public final class NAPotions
 
     public static void registerRecipes(PotionBrewing.Builder builder)
     {
-        builder.addMix(Potions.SLOW_FALLING, NAItems.BLAZING_GOLDEN_LOTHUN.value(), BLAZE_FLIGHT);
-        builder.addMix(Potions.AWKWARD, NAItems.WARPED_BERRY.value(), WARP);
+        BrewingRule.addBundled(builder, "blaze_flight");
+        BrewingRule.addBundled(builder, "warp");
     }
 
     public static void initialize() {}

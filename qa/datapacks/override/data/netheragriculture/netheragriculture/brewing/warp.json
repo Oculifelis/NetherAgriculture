@@ -1,0 +1,7 @@
+{
+  "input": "minecraft:mundane",
+  "ingredients": [
+    "minecraft:stick"
+  ],
+  "result": "netheragriculture:warp"
+}

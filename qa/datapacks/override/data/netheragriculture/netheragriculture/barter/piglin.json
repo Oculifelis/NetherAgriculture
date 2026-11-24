@@ -1,0 +1,10 @@
+{
+  "entries": [
+    {
+      "item": "minecraft:emerald_block",
+      "min": 4,
+      "max": 4,
+      "weight": 10000
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "gate": "hoglin",
+  "replacements": {
+    "minecraft:porkchop": {
+      "result": "minecraft:amethyst_shard",
+      "remove_smelting": true
+    }
+  }
+}

@@ -1,6 +1,7 @@
 package ru.netherdon.netheragriculture.blocks;
 
 import com.mojang.serialization.MapCodec;
+import ru.netherdon.netheragriculture.data.CropHarvest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -43,8 +44,8 @@ public class WarpedBerryRootsBlock extends NetherCropBlock
         int age = this.getAge(state);
         if (age >= this.getMaxAge())
         {
-            int count = 1 + level.getRandom().nextInt(2);
-            popResource(level, pos, new ItemStack(NAItems.WARPED_BERRY.value(), count));
+            if (level instanceof net.minecraft.server.level.ServerLevel server)
+                CropHarvest.drop(server, state, pos, player, CropHarvest.WARPED);
             level.playSound(
                 null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1.0F, 0.8F + level.getRandom().nextFloat() * 0.4F
             );

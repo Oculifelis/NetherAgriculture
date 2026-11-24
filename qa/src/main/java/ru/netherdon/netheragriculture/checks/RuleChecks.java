@@ -5,6 +5,22 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.UUID;
+import java.util.HashSet;
+import java.util.List;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.alchemy.Potion;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.core.Holder;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.phys.AABB;
+import ru.netherdon.netheragriculture.registries.NAPotions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -33,7 +49,7 @@ import ru.netherdon.netheragriculture.registries.NAItems;
 import ru.netherdon.netheragriculture.registries.NAMobEffects;
 
 public final class RuleChecks {
-    public static void run(MinecraftServer server) {
+    public static void run(MinecraftServer server, boolean fabric) {
         String mode = System.getProperty("netheragriculture.ruleTest");
         if (mode == null) return;
         boolean override = mode.equals("override");
@@ -50,6 +66,8 @@ public final class RuleChecks {
             level.setBlockAndUpdate(pos, compost);
             var result = ComposterBlock.insertItem(strider, compost, level, new ItemStack(NAItems.CRIMSON_BERRY), pos);
             require(result.getValue(ComposterBlock.LEVEL) == (override ? 0 : 1), "Berry composting");
+            checkLoot(level, player, pos.above(5), override, fabric);
+            checkBrewing(server, override);
             Files.writeString(Path.of("agriculture-rules.passed"), mode);
         } catch (IOException e) {
             throw new IllegalStateException(e);
@@ -110,6 +128,89 @@ public final class RuleChecks {
         require(level.isEmptyBlock(pos) && player.getMainHandItem().is(NAItems.GLOWING_SPORES_IN_A_BOTTLE.value()), "Spore collection");
         player.getMainHandItem().useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, hit(pos.below())));
         require(level.getBlockState(pos).is(spores) && player.getMainHandItem().is(override ? Items.BOWL : Items.GLASS_BOTTLE), "Spore placement container");
+    }
+
+    private static void checkLoot(ServerLevel level, ServerPlayer player, BlockPos pos, boolean override, boolean fabric) {
+        int offset = 0;
+        for (var crop : List.of(NABlocks.CRIMSON_BERRY_ROOTS.value(), NABlocks.WARPED_BERRY_ROOTS.value())) {
+            var at = pos.offset(offset++ * 4, 0, 0);
+            boolean crimson = crop == NABlocks.CRIMSON_BERRY_ROOTS.value();
+            level.setBlockAndUpdate(at.below(), (crimson ? NABlocks.CRIMSON_FARMLAND : NABlocks.WARPED_FARMLAND).value().defaultBlockState());
+            level.setBlockAndUpdate(at, crop.getStateForAge(crop.getMaxAge()));
+            player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+            require(level.getBlockState(at).useWithoutItem(level, player, hit(at)).consumesAction(), "Picking ripe berries");
+            var drops = level.getEntitiesOfClass(ItemEntity.class, new AABB(at).inflate(1));
+            require(drops.size() == 1 && crop.getAge(level.getBlockState(at)) == crop.getMaxAge() - 1, "Berry drop and regrowth");
+            var stack = drops.get(0).getItem();
+            Item expected = override ? (crimson ? Items.DIAMOND : Items.EMERALD) : (crimson ? NAItems.CRIMSON_BERRY : NAItems.WARPED_BERRY).value();
+            require(stack.is(expected) && (override ? stack.getCount() == 3 : stack.getCount() >= 1 && stack.getCount() <= 2), "Harvest table");
+            drops.get(0).discard();
+        }
+
+        var piglin = EntityTypes.PIGLIN.create(level, EntitySpawnReason.COMMAND);
+        var barter = loot(level, "gameplay/piglin_bartering");
+        var params = new LootParams.Builder(level).withParameter(LootContextParams.THIS_ENTITY, piglin).create(LootContextParamSets.PIGLIN_BARTER);
+        var originals = List.of(NAItems.CRIMSON_BERRY_SEEDS.value(), NAItems.CRIMSON_BERRY.value(), NAItems.SINFUL_EYES.value(),
+                NAItems.MORTOFRUCT_HALF.value(), NAItems.DEAD_VINES.value());
+        var found = new HashSet<Item>();
+        boolean emerald = false;
+        for (int i = 1; i <= 800; i++) {
+            for (var stack : barter.getRandomItems(params, (long) i * 1013904223)) {
+                if (originals.contains(stack.getItem())) {
+                    int index = originals.indexOf(stack.getItem());
+                    require(stack.getCount() >= List.of(3, 3, 3, 2, 1).get(index)
+                            && stack.getCount() <= List.of(8, 10, 8, 9, 5).get(index), "Barter quantity");
+                    found.add(stack.getItem());
+                }
+                if (stack.is(Items.EMERALD_BLOCK)) {
+                    require(stack.getCount() == 4, "Replacement barter count");
+                    emerald = true;
+                }
+            }
+        }
+        require((override ? found.isEmpty() : found.size() == 5) && emerald == override, "Piglin barter table");
+
+        if (fabric) {
+            var chest = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos)).create(LootContextParamSets.CHEST);
+            var fortress = loot(level, "chests/nether_bridge").getRandomItems(chest, 29L);
+            require(fortress.stream().anyMatch(stack -> stack.is(Items.EMERALD_BLOCK)) == override, "Fortress extra pool");
+            var hoglin = EntityTypes.HOGLIN.create(level, EntitySpawnReason.COMMAND);
+            var mob = new LootParams.Builder(level).withParameter(LootContextParams.THIS_ENTITY, hoglin)
+                    .withParameter(LootContextParams.ORIGIN, hoglin.position()).withParameter(LootContextParams.DAMAGE_SOURCE, level.damageSources().generic())
+                    .create(LootContextParamSets.ENTITY);
+            var table = loot(level, "entities/hoglin");
+            boolean hasMeat = false;
+            boolean hasShard = false;
+            for (int i = 1; i <= 64; i++) for (var stack : table.getRandomItems(mob, (long) i * 1664525)) {
+                hasMeat |= stack.is(NAItems.HOGLIN_MEAT);
+                hasShard |= stack.is(Items.AMETHYST_SHARD);
+            }
+            require(hasMeat == !override && hasShard == override, "Hoglin replacement item");
+        }
+    }
+
+    private static LootTable loot(ServerLevel level, String name) {
+        return level.getServer().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, Identifier.withDefaultNamespace(name)));
+    }
+
+    private static void checkBrewing(MinecraftServer server, boolean override) {
+        for (Item container : List.of(Items.POTION, Items.SPLASH_POTION, Items.LINGERING_POTION)) {
+            require(isPotion(brew(server, container, Potions.SLOW_FALLING, NAItems.BLAZING_GOLDEN_LOTHUN.value()), container, NAPotions.BLAZE_FLIGHT), "Blaze flight brewing");
+            var warp = brew(server, container, Potions.AWKWARD, NAItems.WARPED_BERRY.value());
+            require(override ? warp.isEmpty() : isPotion(warp, container, NAPotions.WARP), "Warp brewing");
+            var swapped = brew(server, container, Potions.MUNDANE, Items.STICK);
+            require(override ? isPotion(swapped, container, NAPotions.WARP) : swapped.isEmpty(), "Replacement warp brewing");
+        }
+    }
+
+    private static boolean isPotion(ItemStack stack, Item container, Holder<Potion> potion) {
+        return stack.is(container) && stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY).potion().filter(potion::equals).isPresent();
+    }
+
+    private static ItemStack brew(MinecraftServer server, Item container, Holder<Potion> potion, Item ingredient) {
+        var input = PotionContents.createItemStack(container, potion);
+        var added = new ItemStack(ingredient);
+        return server.potionBrewing().hasMix(input, added) ? server.potionBrewing().mix(added, input) : ItemStack.EMPTY;
     }
 
     private static void use(ServerPlayer player, BlockPos pos, Item item) {

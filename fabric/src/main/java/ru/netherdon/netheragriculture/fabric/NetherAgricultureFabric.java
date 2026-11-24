@@ -7,6 +7,8 @@ import ru.netherdon.netheragriculture.data.CropConversions;
 import net.fabricmc.fabric.api.event.registry.DynamicRegistries;
 import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
 import ru.netherdon.netheragriculture.data.ItemProfile;
+import ru.netherdon.netheragriculture.data.BrewingRule;
+import ru.netherdon.netheragriculture.registries.NAPiglinBartering;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.fabricmc.fabric.api.registry.FabricPotionBrewingBuilder;
 import net.minecraft.world.item.ItemStack;
@@ -30,6 +32,8 @@ public final class NetherAgricultureFabric implements ModInitializer
         NetherAgriculture.initialize();
         CommonLifecycleEvents.TAGS_LOADED.register((registries, client) -> CropConversions.reload());
         DynamicRegistries.registerSynced(ItemProfile.REGISTRY, ItemProfile.CODEC);
+        DynamicRegistries.register(NAPiglinBartering.REGISTRY, NAPiglinBartering.CODEC);
+        DynamicRegistries.registerSynced(BrewingRule.REGISTRY, BrewingRule.CODEC);
         DefaultItemComponentEvents.MODIFY.register(context -> context.modify(item -> true, ItemProfile::apply));
         NABiomeModifiers.initialize();
         NALootTableModifiers.initialize();
@@ -39,7 +43,7 @@ public final class NetherAgricultureFabric implements ModInitializer
         ConfigRegistry.INSTANCE.register(NetherAgriculture.ID, ModConfig.Type.SERVER, NAServerConfig.getSpec(), NAServerConfig.FILE_NAME);
         ConfigRegistry.INSTANCE.register(NetherAgriculture.ID, ModConfig.Type.COMMON, NACommonConfig.getSpec(), NACommonConfig.FILE_NAME);
 
-        FabricPotionBrewingBuilder.BUILD.register(NAPotions::registerRecipes);
+        FabricPotionBrewingBuilder.BUILD.register(NetherBrewing::addMixes);
 
         UseEntityCallback.EVENT.register((player, level, hand, entity, hit) ->
         {

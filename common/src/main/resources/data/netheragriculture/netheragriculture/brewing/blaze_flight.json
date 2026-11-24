@@ -1,0 +1,7 @@
+{
+  "input": "minecraft:slow_falling",
+  "ingredients": [
+    "netheragriculture:blazing_golden_lothun"
+  ],
+  "result": "netheragriculture:blaze_flight"
+}
