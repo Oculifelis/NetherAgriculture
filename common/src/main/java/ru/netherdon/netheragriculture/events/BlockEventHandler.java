@@ -1,5 +1,6 @@
 package ru.netherdon.netheragriculture.events;
 
+import com.google.common.base.Suppliers;
 import com.google.common.collect.ImmutableMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
@@ -7,21 +8,21 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import org.apache.logging.log4j.util.Lazy;
 import org.jetbrains.annotations.Nullable;
 import ru.netherdon.netheragriculture.blocks.NetherFarmlandBlock;
 import ru.netherdon.netheragriculture.registries.NABlocks;
 
 import java.util.Map;
+import java.util.function.Supplier;
 
 public final class BlockEventHandler
 {
-    private static final Lazy<Map<Block, NetherFarmlandBlock>> FARMLANDS = Lazy.lazy(() -> ImmutableMap.of(
+    private static final Supplier<Map<Block, NetherFarmlandBlock>> FARMLANDS = Suppliers.memoize(() -> ImmutableMap.of(
         Blocks.CRIMSON_NYLIUM, NABlocks.CRIMSON_FARMLAND.value(),
         Blocks.WARPED_NYLIUM, NABlocks.WARPED_FARMLAND.value()
     ));
 
-    private static final Lazy<Map<Block, DoublePlantBlock>> DOUBLE_PLANTS = Lazy.lazy(() -> ImmutableMap.of(
+    private static final Supplier<Map<Block, DoublePlantBlock>> DOUBLE_PLANTS = Suppliers.memoize(() -> ImmutableMap.of(
         Blocks.CRIMSON_ROOTS, NABlocks.TALL_CRIMSON_ROOTS.value(),
         Blocks.WARPED_ROOTS, NABlocks.TALL_WARPED_ROOTS.value()
     ));

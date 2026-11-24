@@ -1,5 +1,6 @@
 package ru.netherdon.netheragriculture.items;
 
+import com.google.common.base.Suppliers;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
@@ -13,15 +14,15 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
-import org.apache.logging.log4j.util.Lazy;
 import ru.netherdon.netheragriculture.items.properties.FoodHelper;
 import ru.netherdon.netheragriculture.registries.NAMobEffects;
 
 import java.util.List;
+import java.util.function.Supplier;
 
 public class StriderTreatItem extends Item
 {
-    private static final Lazy<List<MobEffectInstance>> EFFECTS = Lazy.lazy(() -> List.of(
+    private static final Supplier<List<MobEffectInstance>> EFFECTS = Suppliers.memoize(() -> List.of(
         new MobEffectInstance(NAMobEffects.INTERNAL_HEAT.value(), 6000, 0),
         new MobEffectInstance(NAMobEffects.LONG_LEGS.value(), 6000, 0),
         new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 6000, 0),
