@@ -4,6 +4,7 @@
   "compatibilityLevel": "JAVA_21",
   "minVersion": "0.8",
   "client": [
+    "ClientBrewingMixin"
   ],
   "mixins": [
     "BoneMealItemMixin",
@@ -11,6 +12,7 @@
     "GlowingAxeMixin",
     "PersistentEntitySectionManagerMixin",
     "RegistryDataLoaderMixin",
-    "ServerPlayerMixin"
+    "ServerPlayerMixin",
+    "ServerBrewingMixin"
   ]
 }

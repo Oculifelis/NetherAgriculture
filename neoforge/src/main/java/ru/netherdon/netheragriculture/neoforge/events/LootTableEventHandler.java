@@ -18,7 +18,8 @@ public class LootTableEventHandler
     {
         if (event.getName().equals(PIGLIN_BARTERING) && NACommonConfig.get().overrides.lootModifier().isPiglinBarteringEnabled())
         {
-            LootTableHelper.extendLootPool(event.getTable().pools.getFirst(), NAPiglinBartering.getAdditionalEntries());
+            if (!event.getTable().pools.isEmpty())
+                LootTableHelper.extendLootPool(event.getTable().pools.getFirst(), NAPiglinBartering.getAdditionalEntries(event.getRegistries()));
         }
     }
 }

@@ -1,0 +1,7 @@
+{
+  "input": "minecraft:awkward",
+  "ingredients": [
+    "netheragriculture:warped_berry"
+  ],
+  "result": "netheragriculture:warp"
+}

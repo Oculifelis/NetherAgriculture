@@ -1,0 +1,12 @@
+{
+  "gate": "bastion_stable",
+  "without_mod": "mynethersdelight",
+  "replacements": {
+    "minecraft:porkchop": {
+      "result": "netheragriculture:hoglin_meat"
+    },
+    "minecraft:cooked_porkchop": {
+      "result": "netheragriculture:cooked_hoglin_meat"
+    }
+  }
+}

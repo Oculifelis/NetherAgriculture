@@ -1,0 +1,10 @@
+{
+  "gate": "hoglin",
+  "without_mod": "mynethersdelight",
+  "replacements": {
+    "minecraft:porkchop": {
+      "result": "netheragriculture:hoglin_meat",
+      "remove_smelting": true
+    }
+  }
+}

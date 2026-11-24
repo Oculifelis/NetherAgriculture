@@ -1,0 +1,34 @@
+{
+  "entries": [
+    {
+      "item": "netheragriculture:crimson_berry_seeds",
+      "min": 3,
+      "max": 8,
+      "weight": 40
+    },
+    {
+      "item": "netheragriculture:crimson_berry",
+      "min": 3,
+      "max": 10,
+      "weight": 30
+    },
+    {
+      "item": "netheragriculture:sinful_eyes",
+      "min": 3,
+      "max": 8,
+      "weight": 40
+    },
+    {
+      "item": "netheragriculture:mortofruct_half",
+      "min": 2,
+      "max": 9,
+      "weight": 40
+    },
+    {
+      "item": "netheragriculture:dead_vines",
+      "min": 1,
+      "max": 5,
+      "weight": 35
+    }
+  ]
+}
