@@ -1,0 +1,13 @@
+{
+  "rules": [
+    {
+      "gate": "warped_forest",
+      "add": [
+        {
+          "block": "netheragriculture:glowing_fungus",
+          "weight": 2
+        }
+      ]
+    }
+  ]
+}

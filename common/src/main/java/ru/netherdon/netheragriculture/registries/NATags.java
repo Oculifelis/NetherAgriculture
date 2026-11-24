@@ -3,6 +3,8 @@ package ru.netherdon.netheragriculture.registries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.block.Block;
@@ -10,8 +12,14 @@ import ru.netherdon.netheragriculture.NetherAgriculture;
 
 public final class NATags
 {
+    public static final TagKey<EntityType<?>> WARP_HUNTERS =
+            TagKey.create(Registries.ENTITY_TYPE, NetherAgriculture.location("warp_hunters"));
+    public static final TagKey<MobEffect> PROVOKING_EFFECTS =
+            TagKey.create(Registries.MOB_EFFECT, NetherAgriculture.location("provoking_effects"));
+
     public static class Blocks
     {
+        public static final TagKey<Block> WILD_PLANT_SOILS = na("wild_plant_soils");
         public static TagKey<Block> NETHERRACKS = c("netherracks");
         public static TagKey<Block> SINFUL_EYES_FERTILE_SOILS = fertileSoils("sinful_eyes");
         public static TagKey<Block> CRIMSON_BERRY_FERTILE_SOILS = fertileSoils("crimson_berry");

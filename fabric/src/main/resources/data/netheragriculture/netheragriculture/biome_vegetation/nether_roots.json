@@ -1,0 +1,7 @@
+{
+  "biomes": [
+    "minecraft:nether_wastes"
+  ],
+  "step": "vegetal_decoration",
+  "feature": "netheragriculture:nether_roots"
+}
