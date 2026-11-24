@@ -1,0 +1,9 @@
+{
+  "food": {
+    "nutrition": 4,
+    "saturation_modifier": 0.1,
+    "always_edible": true,
+    "drink_sound": "minecraft:item.honey_bottle.drink"
+  },
+  "container": "minecraft:bowl"
+}

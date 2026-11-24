@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.ItemAbilities;
-import net.neoforged.neoforge.common.util.Lazy;
+import ru.netherdon.netheragriculture.data.CropConversions;
 import net.neoforged.neoforge.event.entity.player.BonemealEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import ru.netherdon.netheragriculture.NetherAgriculture;
@@ -20,11 +20,6 @@ import java.util.Map;
 @EventBusSubscriber(modid = NetherAgriculture.ID)
 public final class BlockEventHandlerImpl
 {
-    private static final Lazy<Map<Block, Block>> MY_STRIPPABLES = Lazy.of(() -> Map.of(
-        NABlocks.GLOWING_STEM.value(), NABlocks.STRIPPED_GLOWING_STEM.value(),
-        NABlocks.GLOWING_HYPHAE.value(), NABlocks.STRIPPED_GLOWING_HYPHAE.value()
-    ));
-
     @SubscribeEvent
     private static void hoeTillModification(BlockEvent.BlockToolModificationEvent event)
     {
@@ -39,15 +34,13 @@ public final class BlockEventHandlerImpl
         else if (event.getItemAbility() == ItemAbilities.AXE_STRIP)
         {
             BlockState originalState = event.getState();
-            if (MY_STRIPPABLES.get().containsKey(originalState.getBlock()))
+            Block strippedBlock = CropConversions.STRIPPED_LOGS.get(originalState.getBlock());
+            if (strippedBlock != null)
             {
-                Block strippedBlock = MY_STRIPPABLES.get().get(originalState.getBlock());
-                BlockState newState = strippedBlock
-                    .defaultBlockState()
-                    .setValue(
-                        RotatedPillarBlock.AXIS,
-                        event.getState().getValue(RotatedPillarBlock.AXIS)
-                    );
+                var newState = strippedBlock.defaultBlockState();
+                var axis = RotatedPillarBlock.AXIS;
+                if (newState.hasProperty(axis) && originalState.hasProperty(axis))
+                    newState = newState.setValue(axis, originalState.getValue(axis));
                 event.setFinalState(newState);
             }
         }

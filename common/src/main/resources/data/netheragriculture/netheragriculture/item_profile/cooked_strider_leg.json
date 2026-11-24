@@ -1,0 +1,6 @@
+{
+  "food": {
+    "nutrition": 7,
+    "saturation_modifier": 0.6
+  }
+}

@@ -2,9 +2,13 @@ package ru.netherdon.netheragriculture.fabric;
 
 import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.event.lifecycle.v1.CommonLifecycleEvents;
+import ru.netherdon.netheragriculture.data.CropConversions;
+import net.fabricmc.fabric.api.event.registry.DynamicRegistries;
+import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
+import ru.netherdon.netheragriculture.data.ItemProfile;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.fabricmc.fabric.api.registry.FabricPotionBrewingBuilder;
-import net.fabricmc.fabric.api.registry.StrippableBlockRegistry;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.fml.config.ModConfig;
 import ru.netherdon.netheragriculture.NetherAgriculture;
@@ -24,6 +28,9 @@ public final class NetherAgricultureFabric implements ModInitializer
     public void onInitialize()
     {
         NetherAgriculture.initialize();
+        CommonLifecycleEvents.TAGS_LOADED.register((registries, client) -> CropConversions.reload());
+        DynamicRegistries.registerSynced(ItemProfile.REGISTRY, ItemProfile.CODEC);
+        DefaultItemComponentEvents.MODIFY.register(context -> context.modify(item -> true, ItemProfile::apply));
         NABiomeModifiers.initialize();
         NALootTableModifiers.initialize();
         NACompostables.initialize();
@@ -40,7 +47,5 @@ public final class NetherAgricultureFabric implements ModInitializer
             return StriderTreatItem.mobInteract(stack, level, entity, player);
         });
 
-        StrippableBlockRegistry.register(NABlocks.GLOWING_STEM.value(), NABlocks.STRIPPED_GLOWING_STEM.value());
-        StrippableBlockRegistry.register(NABlocks.GLOWING_HYPHAE.value(), NABlocks.STRIPPED_GLOWING_HYPHAE.value());
     }
 }

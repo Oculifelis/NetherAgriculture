@@ -1,5 +1,6 @@
 package ru.netherdon.netheragriculture.items;
 
+import ru.netherdon.netheragriculture.data.ItemProfile;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -30,7 +31,9 @@ public class BurningItem extends Item
             && NAServerConfig.get().entity.isBurningFromItemEnabled()
         )
         {
-            entity.igniteForTicks(this.getFireTicks());
+            int duration = ItemProfile.find(level.registryAccess(), this)
+                .map(profile -> profile.burningTicks().orElse(0)).orElseGet(this::getFireTicks);
+            if (duration > 0) entity.igniteForTicks(duration);
         }
     }
 

@@ -1,0 +1,7 @@
+{
+  "food": {
+    "nutrition": 1,
+    "saturation_modifier": 0.05
+  },
+  "burning_ticks": 60
+}

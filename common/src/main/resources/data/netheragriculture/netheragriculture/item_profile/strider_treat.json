@@ -1,0 +1,20 @@
+{
+  "strider_effects": [
+    {
+      "id": "netheragriculture:internal_heat",
+      "ticks": 6000
+    },
+    {
+      "id": "netheragriculture:long_legs",
+      "ticks": 6000
+    },
+    {
+      "id": "minecraft:speed",
+      "ticks": 6000
+    },
+    {
+      "id": "minecraft:resistance",
+      "ticks": 6000
+    }
+  ]
+}

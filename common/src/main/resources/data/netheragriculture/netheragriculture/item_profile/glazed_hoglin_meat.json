@@ -1,0 +1,15 @@
+{
+  "food": {
+    "nutrition": 12,
+    "saturation_modifier": 1.05,
+    "always_edible": true,
+    "effects": [
+      {
+        "id": "minecraft:strength",
+        "ticks": 300,
+        "chance": 0.9
+      }
+    ],
+    "remainder": "minecraft:bowl"
+  }
+}

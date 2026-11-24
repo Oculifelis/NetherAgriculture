@@ -1,0 +1,8 @@
+{
+  "food": {
+    "nutrition": 8,
+    "saturation_modifier": 0.4,
+    "always_edible": true,
+    "remainder": "minecraft:bowl"
+  }
+}

@@ -24,9 +24,10 @@ public final class EntityEventHandlerImpl
     private static void entityInteraction(PlayerInteractEvent.EntityInteract event)
     {
         ItemStack stack = event.getItemStack();
-        if (stack.getItem() instanceof StriderTreatItem treat && event.getTarget() instanceof Strider strider)
+        if (event.getTarget() instanceof Strider strider)
         {
             InteractionResult result = StriderTreatItem.mobInteract(stack, event.getLevel(), strider, event.getEntity());
+            if (result == InteractionResult.PASS) return;
             event.setCancellationResult(result);
             event.setCanceled(true);
         }
