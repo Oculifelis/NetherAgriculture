@@ -1,15 +1,8 @@
 package ru.netherdon.netheragriculture.fabric.registries;
 
-import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
-
-public final class NACompostables
-{
-    public static void initialize()
-    {
-        DefaultItemComponentEvents.MODIFY.register(context ->
-            ru.netherdon.netheragriculture.registries.NACompostables.forEach((item, compostable) ->
-                context.modify(item, builder -> ru.netherdon.netheragriculture.registries.NACompostables.apply(builder, compostable))
-            )
-        );
-    }
+/** Item component registration is shared with the food and treat profiles. */
+public final class NACompostables {
+    @Deprecated
+    public static void initialize() {}
+    private NACompostables() {}
 }

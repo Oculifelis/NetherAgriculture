@@ -1,0 +1,14 @@
+{
+  "food": {
+    "nutrition": 6,
+    "saturation_modifier": 0.6,
+    "effects": [
+      {
+        "id": "minecraft:glowing",
+        "ticks": 100,
+        "chance": 1
+      }
+    ],
+    "remainder": "minecraft:bowl"
+  }
+}

@@ -25,10 +25,15 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import ru.netherdon.netheragriculture.client.particles.options.GlowingSporeAirParticleOptions;
 
 import java.util.List;
+import java.util.LinkedHashSet;
+import net.minecraft.tags.TagKey;
+import ru.netherdon.netheragriculture.NetherAgriculture;
 
 public class GlowingSporesBlock extends Block
 {
 
+    private static final TagKey<Item> CONTAINERS = TagKey.create(Registries.ITEM, NetherAgriculture.location("spore_containers"));
+    private static final TagKey<Item> INSPECTION_ITEMS = TagKey.create(Registries.ITEM, NetherAgriculture.location("spore_inspection_items"));
     private final ResourceKey<Item> containerKey;
     private Item container;
 
@@ -41,7 +46,7 @@ public class GlowingSporesBlock extends Block
     @Override
     protected InteractionResult useItemOn(ItemStack itemStack, BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult)
     {
-        if (itemStack.is(this.getContainer()))
+        if (isContainer(itemStack))
         {
             level.setBlock(blockPos, Blocks.AIR.defaultBlockState(), 11);
             ItemStack glowingSporesStack = new ItemStack(this.asItem());
@@ -99,7 +104,11 @@ public class GlowingSporesBlock extends Block
 
     public List<Item> getInteractableItems()
     {
-        return List.of(this.asItem(), Items.GLASS_BOTTLE);
+        var items = new LinkedHashSet<Item>();
+        for (var tag : List.of(INSPECTION_ITEMS, CONTAINERS))
+            BuiltInRegistries.ITEM.get(tag).ifPresent(holders -> holders.forEach(holder -> items.add(holder.value())));
+        if (getContainer() != Items.GLASS_BOTTLE) items.add(getContainer());
+        return List.copyOf(items);
     }
 
     protected Item getContainer()
@@ -112,8 +121,13 @@ public class GlowingSporesBlock extends Block
         return this.container;
     }
 
+    private boolean isContainer(ItemStack stack)
+    {
+        return stack.is(CONTAINERS) || (getContainer() != Items.GLASS_BOTTLE && stack.is(getContainer()));
+    }
+
     public boolean canInteractWith(ItemStack stack)
     {
-        return stack.is(this.asItem()) || stack.is(this.getContainer());
+        return stack.is(INSPECTION_ITEMS) || isContainer(stack);
     }
 }

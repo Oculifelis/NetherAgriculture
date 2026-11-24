@@ -1,5 +1,6 @@
 package ru.netherdon.netheragriculture.items;
 
+import ru.netherdon.netheragriculture.data.ItemProfile;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
@@ -24,7 +25,8 @@ public class GlowingSporesInBottleItem extends BlockItem
         Player player = context.getPlayer();
         if (interactionResult.consumesAction() && player != null && !player.hasInfiniteMaterials())
         {
-            ItemStack emptyStack = new ItemStack(this.container);
+            ItemStack emptyStack = new ItemStack(ItemProfile.find(context.getLevel().registryAccess(), this)
+                .flatMap(ItemProfile::container).map(ItemProfile::item).orElse(this.container));
             if (player.getItemInHand(context.getHand()).isEmpty())
             {
                 player.setItemInHand(context.getHand(), emptyStack);

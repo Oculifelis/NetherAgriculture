@@ -1,0 +1,71 @@
+def checks = sourceSets.create('ruleTest') {
+    java.srcDirs rootProject.file('qa/src/main/java'), rootProject.file("qa/src/${project.name}/java")
+    resources.srcDir rootProject.file("qa/src/${project.name}/resources")
+    compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+    runtimeClasspath += sourceSets.main.runtimeClasspath
+}
+
+if (project.name == 'fabric') {
+    loom.mods {
+        netheragriculture { sourceSet sourceSets.main }
+        netheragriculture_rules { sourceSet checks }
+    }
+} else {
+    def loader = neoForge
+    loader.mods.create('netheragriculture_rules') { sourceSet checks }
+}
+
+['defaults', 'override'].each { mode ->
+    def runName = 'rule' + mode.capitalize()
+    def path = 'build/rule-tests/' + mode
+    def dir = file(path)
+    if (project.name == 'fabric') {
+        loom.runs.create(runName) {
+            server()
+            runDir(path)
+            source(checks)
+            programArg 'nogui'
+            vmArg '-Djava.awt.headless=true'
+            vmArg "-Dnetheragriculture.ruleTest=${mode}"
+        }
+    } else {
+        def loader = neoForge
+        loader.runs.create(runName) {
+            server()
+            loadedMods = [loader.mods.getByName('netheragriculture'), loader.mods.getByName('netheragriculture_rules')]
+            gameDirectory = dir
+            programArgument '--nogui'
+            jvmArgument '-Djava.awt.headless=true'
+            systemProperty 'netheragriculture.ruleTest', mode
+        }
+    }
+
+    tasks.named('run' + runName.capitalize()) {
+        dependsOn tasks.named('ruleTestClasses')
+        doFirst {
+            dir.mkdirs()
+            java.nio.file.Files.deleteIfExists(new File(dir, 'agriculture-rules.passed').toPath())
+            new File(dir, 'eula.txt').text = 'eula=true\n'
+            def properties = new Properties()
+            properties.setProperty('server-ip', '127.0.0.1')
+            properties.setProperty('server-port', '0')
+            properties.setProperty('initial-enabled-packs', mode == 'override' ? 'vanilla,file/agriculture_rules' : 'vanilla')
+            properties.setProperty('online-mode', 'false')
+            properties.setProperty('level-type', 'minecraft:flat')
+            properties.setProperty('level-seed', '0')
+            properties.setProperty('generate-structures', 'false')
+            properties.setProperty('generator-settings', '{"biome":"minecraft:plains","layers":[{"height":1,"block":"minecraft:bedrock"},{"height":3,"block":"minecraft:dirt"},{"height":1,"block":"minecraft:grass_block"}]}')
+            new File(dir, 'server.properties').withOutputStream { properties.store(it, null) }
+            if (mode == 'override') {
+                project.sync {
+                    from rootProject.file('qa/datapacks/override')
+                    into new File(dir, 'world/datapacks/agriculture_rules')
+                }
+            }
+        }
+        doLast {
+            def marker = new File(dir, 'agriculture-rules.passed')
+            if (!marker.isFile() || marker.text != mode) throw new GradleException("Nether Agriculture rule checks failed for ${project.name} ${mode}")
+        }
+    }
+}

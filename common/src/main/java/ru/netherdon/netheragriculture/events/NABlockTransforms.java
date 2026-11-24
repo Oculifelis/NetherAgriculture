@@ -8,8 +8,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.stateproviders.CopyPropertiesProvider;
 import net.minecraft.world.level.levelgen.feature.stateproviders.RuleBasedStateProvider;
-import org.apache.logging.log4j.util.Lazy;
-import ru.netherdon.netheragriculture.registries.NABlocks;
+import ru.netherdon.netheragriculture.data.CropConversions;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,26 +20,21 @@ import java.util.Map;
  */
 public final class NABlockTransforms
 {
-    private static final Lazy<List<BlockTransformer.BlockTransformData>> HOE = Lazy.lazy(() ->
-    {
-        RuleBasedStateProvider.Builder rules = RuleBasedStateProvider.builder();
-        for (Map.Entry<Block, ? extends Block> entry : BlockEventHandler.farmlands().entrySet())
-        {
-            rules.ifTrueThenProvide(BlockPredicate.matchesBlocks(entry.getKey()), entry.getValue());
-        }
-        return List.of(BlockTransformer.BlockTransformData.builder(rules.build())
-            .sound(SoundEvents.HOE_TILL)
-            .build());
-    });
+    private static volatile List<BlockTransformer.BlockTransformData> hoe = List.of();
+    private static volatile List<BlockTransformer.BlockTransformData> axe = List.of();
 
-    private static final Lazy<List<BlockTransformer.BlockTransformData>> AXE = Lazy.lazy(() -> List.of(
-        BlockTransformer.BlockTransformData.builder(RuleBasedStateProvider.builder()
-                .ifTrueThenProvide(BlockPredicate.matchesBlocks(NABlocks.GLOWING_STEM.value()), new CopyPropertiesProvider(NABlocks.STRIPPED_GLOWING_STEM.value()))
-                .ifTrueThenProvide(BlockPredicate.matchesBlocks(NABlocks.GLOWING_HYPHAE.value()), new CopyPropertiesProvider(NABlocks.STRIPPED_GLOWING_HYPHAE.value()))
-                .build())
-            .sound(SoundEvents.AXE_STRIP)
-            .build()
-    ));
+    public static void reload()
+    {
+        var tillRules = RuleBasedStateProvider.builder();
+        CropConversions.FARMLANDS.forEach((from, to) -> tillRules.ifTrueThenProvide(BlockPredicate.matchesBlocks(from), to));
+        hoe = CropConversions.FARMLANDS.isEmpty() ? List.of() : List.of(BlockTransformer.BlockTransformData.builder(tillRules.build())
+            .sound(SoundEvents.HOE_TILL).build());
+
+        var stripRules = RuleBasedStateProvider.builder();
+        CropConversions.STRIPPED_LOGS.forEach((from, to) -> stripRules.ifTrueThenProvide(BlockPredicate.matchesBlocks(from), new CopyPropertiesProvider(to)));
+        axe = CropConversions.STRIPPED_LOGS.isEmpty() ? List.of() : List.of(BlockTransformer.BlockTransformData.builder(stripRules.build())
+            .sound(SoundEvents.AXE_STRIP).build());
+    }
 
     private NABlockTransforms()
     {
@@ -55,11 +49,11 @@ public final class NABlockTransforms
         }
         else if (transformer.is(BlockTransformers.HOE))
         {
-            extra = HOE.get();
+            extra = hoe;
         }
         else if (transformer.is(BlockTransformers.AXE))
         {
-            extra = AXE.get();
+            extra = axe;
         }
         else
         {

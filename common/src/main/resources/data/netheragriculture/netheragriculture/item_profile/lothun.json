@@ -1,0 +1,14 @@
+{
+  "food": {
+    "nutrition": 4,
+    "saturation_modifier": 0.7,
+    "effects": [
+      {
+        "id": "minecraft:nausea",
+        "ticks": 300,
+        "chance": 0.2
+      }
+    ]
+  },
+  "compost_provider": "netheragriculture:compostable/chance_70"
+}

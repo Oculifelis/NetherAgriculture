@@ -1,0 +1,9 @@
+{
+  "strider_effects": [
+    {
+      "id": "minecraft:luck",
+      "ticks": 93,
+      "amplifier": 1
+    }
+  ]
+}

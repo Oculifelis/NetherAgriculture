@@ -1,0 +1,7 @@
+{
+  "food": {
+    "nutrition": 2,
+    "saturation_modifier": 0.4
+  },
+  "compost_provider": "netheragriculture:compostable/chance_70"
+}

@@ -1,6 +1,8 @@
 package ru.netherdon.netheragriculture.registries;
 
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
+import ru.netherdon.netheragriculture.data.ItemProfile;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
@@ -21,32 +23,15 @@ public final class NACompostables
     {
         Map<Holder<? extends Item>, Integer> map = new LinkedHashMap<>();
 
-        map.put(NAItems.NETHER_ROOTS, 65);
-        map.put(NAItems.TALL_CRIMSON_ROOTS, 75);
-        map.put(NAItems.TALL_WARPED_ROOTS, 75);
-
-        map.put(NAItems.CRIMSON_BERRY_SEEDS, 35);
-        map.put(NAItems.WARPED_BERRY_SEEDS, 35);
-        map.put(NAItems.AZURE_MELON_SEEDS, 35);
-        map.put(NAItems.BLAZE_FRUIT_SEED, 25);
-
-        map.put(NAItems.CRIMSON_BERRY, 40);
-        map.put(NAItems.WARPED_BERRY, 40);
-
-        map.put(NAItems.LOTHUN, 70);
-        map.put(NAItems.SINFUL_EYES, 70);
-        map.put(NAItems.AZURE_MELON, 70);
-        map.put(NAItems.BLAZE_FRUIT, 70);
-        map.put(NAItems.AZURE_MELON_SLICE, 55);
-        map.put(NAItems.MORTOFRUCT, 70);
-        map.put(NAItems.MORTOFRUCT_HALF, 60);
-
-        map.put(NAItems.DEAD_VINES, 55);
-        map.put(NAItems.WILD_LOTHUN, 55);
-        map.put(NAItems.WILD_SINFUL_EYES, 55);
-        map.put(NAItems.CRIMSON_BERRY_SPROUTS, 55);
-        map.put(NAItems.WARPED_BERRY_SPROUTS, 55);
-
+        for (var item : BuiltInRegistries.ITEM) {
+            var id = BuiltInRegistries.ITEM.getKey(item);
+            if (!id.getNamespace().equals(NetherAgriculture.ID)) continue;
+            ItemProfile.bundledIfPresent(id.getPath()).flatMap(ItemProfile::compostProvider).ifPresent(provider -> {
+                String prefix = "compostable/chance_";
+                if (provider.getNamespace().equals(NetherAgriculture.ID) && provider.getPath().startsWith(prefix))
+                    map.put(item.builtInRegistryHolder(), Integer.parseInt(provider.getPath().substring(prefix.length())));
+            });
+        }
         return map;
     }
 

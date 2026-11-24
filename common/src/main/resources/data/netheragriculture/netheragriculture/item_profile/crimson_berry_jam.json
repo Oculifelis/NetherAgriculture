@@ -1,0 +1,10 @@
+{
+  "food": {
+    "nutrition": 5,
+    "saturation_modifier": 0.5,
+    "always_edible": true,
+    "drink_sound": "minecraft:item.honey_bottle.drink",
+    "consume_ticks": 40
+  },
+  "container": "minecraft:glass_bottle"
+}

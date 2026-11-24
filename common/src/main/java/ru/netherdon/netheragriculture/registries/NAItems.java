@@ -1,5 +1,6 @@
 package ru.netherdon.netheragriculture.registries;
 
+import ru.netherdon.netheragriculture.data.ItemProfile;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -22,76 +23,76 @@ public final class NAItems
     public static final Holder<Item> CRUSHED_WARPED_ROOTS = registerSimpleItem("crushed_warped_roots");
 
     public static final Holder<Item> BLAZING_GOLD_INGOT = REGISTER.register("blazing_gold_ingot", (id) -> new BurningItem(
-        60, props(id).fireResistant()
+        ItemProfile.bundled("blazing_gold_ingot").burningTicks().orElseThrow(), props(id).fireResistant()
     ));
     public static final Holder<Item> BLAZING_GOLD_NUGGET = REGISTER.register("blazing_gold_nugget", (id) -> new BurningItem(
-        20, props(id).fireResistant()
+        ItemProfile.bundled("blazing_gold_nugget").burningTicks().orElseThrow(), props(id).fireResistant()
     ));
     public static final Holder<Item> BLAZING_GOLDEN_LOTHUN = REGISTER.register("blazing_golden_lothun", (id) -> new BurningFoodItem(
-        60, NAFoods.BLAZING_GOLDEN_LOTHUN.apply(props(id)).fireResistant()
+        ItemProfile.bundled("blazing_golden_lothun").burningTicks().orElseThrow(), props(id).fireResistant()
     ));
 
-    public static final Holder<Item> CRIMSON_BERRY = registerSimpleItem("crimson_berry", NAFoods.CRIMSON_BERRY.apply(new Item.Properties()));
-    public static final Holder<Item> WARPED_BERRY = registerSimpleItem("warped_berry", NAFoods.WARPED_BERRY.apply(new Item.Properties()));
-    public static final Holder<Item> LOTHUN = REGISTER.register("lothun", (id) -> new BlockItem(NABlocks.LOTHUNS.value(), NAFoods.LOTHUN.apply(props(id))));
-    public static final Holder<Item> SINFUL_EYES = REGISTER.register("sinful_eyes", (id) -> new BlockItem(NABlocks.SINFUL_EYES.value(), NAFoods.SINFUL_EYES.apply(props(id))));
-    public static final Holder<Item> MORTOFRUCT_HALF = REGISTER.register("mortofruct_half", (id) -> new FoodItem(NAFoods.MORTOFRUCT.apply(props(id))));
+    public static final Holder<Item> CRIMSON_BERRY = registerSimpleItem("crimson_berry", new Item.Properties());
+    public static final Holder<Item> WARPED_BERRY = registerSimpleItem("warped_berry", new Item.Properties());
+    public static final Holder<Item> LOTHUN = REGISTER.register("lothun", (id) -> new BlockItem(NABlocks.LOTHUNS.value(), props(id)));
+    public static final Holder<Item> SINFUL_EYES = REGISTER.register("sinful_eyes", (id) -> new BlockItem(NABlocks.SINFUL_EYES.value(), props(id)));
+    public static final Holder<Item> MORTOFRUCT_HALF = REGISTER.register("mortofruct_half", (id) -> new FoodItem(props(id)));
     public static final Holder<BlockItem> AZURE_MELON = registerSimpleBlockItem(NABlocks.AZURE_MELON);
-    public static final Holder<Item> AZURE_MELON_SLICE = registerSimpleItem("azure_melon_slice", NAFoods.AZURE_MELON_SLICE.apply(new Item.Properties()));
+    public static final Holder<Item> AZURE_MELON_SLICE = registerSimpleItem("azure_melon_slice", new Item.Properties());
 
     public static final Holder<Item> BLAZE_FRUIT = REGISTER.register("blaze_fruit", (id) -> new BurningItem(
-        60, NAFoods.BLAZE_FRUIT.apply(props(id)).fireResistant()
+        ItemProfile.bundled("blaze_fruit").burningTicks().orElseThrow(), props(id).fireResistant()
     ));
 
-    public static final Holder<Item> HOGLIN_MEAT = registerItem("hoglin_meat", FoodItem::new, NAFoods.HOGLIN_MEAT.apply(new Item.Properties()));
-    public static final Holder<Item> COOKED_HOGLIN_MEAT = registerItem("cooked_hoglin_meat", FoodItem::new, NAFoods.COOKED_HOGLIN_MEAT.apply(new Item.Properties()));
-    public static final Holder<Item> STRIDER_LEG = registerItem("strider_leg", FoodItem::new, NAFoods.STRIDER_LEG.apply(new Item.Properties()).fireResistant());
-    public static final Holder<Item> COOKED_STRIDER_LEG = registerItem("cooked_strider_leg", FoodItem::new, NAFoods.COOKED_STRIDER_LEG.apply(new Item.Properties()).fireResistant());
+    public static final Holder<Item> HOGLIN_MEAT = registerItem("hoglin_meat", FoodItem::new, new Item.Properties());
+    public static final Holder<Item> COOKED_HOGLIN_MEAT = registerItem("cooked_hoglin_meat", FoodItem::new, new Item.Properties());
+    public static final Holder<Item> STRIDER_LEG = registerItem("strider_leg", FoodItem::new, new Item.Properties().fireResistant());
+    public static final Holder<Item> COOKED_STRIDER_LEG = registerItem("cooked_strider_leg", FoodItem::new, new Item.Properties().fireResistant());
 
     public static final Holder<Item> NETHER_BARBECUE_ON_A_STICK = REGISTER.register("nether_barbecue_on_a_stick", (id) -> new FoodItem(
-        NAFoods.NETHER_BARBECUE_ON_A_STICK.apply(props(id).stacksTo(16))
+        props(id).stacksTo(16)
     ));
 
     public static final Holder<Item> BLAZE_CREAM_SOUP = REGISTER.register("blaze_cream_soup", (id) -> new BurningFoodItem(
-        100,
-        NAFoods.BLAZE_CREAM_SOUP.apply(props(id).stacksTo(16)).fireResistant()
+        ItemProfile.bundled("blaze_cream_soup").burningTicks().orElseThrow(),
+        props(id).stacksTo(16).fireResistant()
     ));
     public static final Holder<Item> NETHER_MUSHROOM_STEW = REGISTER.register("nether_mushroom_stew", (id) -> new FoodItem(
-        NAFoods.NETHER_MUSHROOM_STEW.apply(props(id).stacksTo(16))
+        props(id).stacksTo(16)
     ));
     public static final Holder<Item> GLOWING_MUSHROOM_STEW = REGISTER.register("glowing_mushroom_stew", (id) -> new FoodItem(
-        NAFoods.GLOWING_MUSHROOM_STEW.apply(props(id).stacksTo(16))
+        props(id).stacksTo(16)
     ));
     public static final Holder<Item> NETHER_FRUIT_SALAD = REGISTER.register("nether_fruit_salad", (id) -> new FoodItem(
-        NAFoods.NETHER_FRUIT_SALAD.apply(props(id).stacksTo(16))
+        props(id).stacksTo(16)
     ));
     public static final Holder<Item> GLAZED_HOGLIN_MEAT = REGISTER.register("glazed_hoglin_meat", (id) -> new FoodItem(
-        NAFoods.GLAZED_HOGLIN_MEAT.apply(props(id).stacksTo(16))
+        props(id).stacksTo(16)
     ));
     public static final Holder<Item> NETHER_PORK_ROAST = REGISTER.register("nether_pork_roast", (id) -> new FoodItem(
-        NAFoods.NETHER_PORK_ROAST.apply(props(id).stacksTo(16))
+        props(id).stacksTo(16)
     ));
     public static final Holder<Item> STRIDER_WITH_VEGETABLES = REGISTER.register("strider_with_vegetables", (id) -> new FoodItem(
-        NAFoods.STRIDER_WITH_VEGETABLES.apply(props(id).stacksTo(16))
+        props(id).stacksTo(16)
     ));
     public static final Holder<Item> AZURE_MELON_PUREE = REGISTER.register("azure_melon_puree", (id) -> new FoodItem(
-        NAFoods.AZURE_MELON_PUREE.apply(props(id).stacksTo(16))
+        props(id).stacksTo(16)
     ));
     public static final Holder<Item> AZURE_MELON_JELLY = REGISTER.register("azure_melon_jelly", (id) -> new FoodItem(
-        NAFoods.AZURE_MELON_JELLY.apply(props(id).stacksTo(16))
+        props(id).stacksTo(16)
     ));
     public static final Holder<Item> NETHER_BERRY_JELLY = REGISTER.register("nether_berry_jelly", (id) -> new FoodItem(
-        NAFoods.NETHER_BERRY_JELLY.apply(props(id).stacksTo(16))
+        props(id).stacksTo(16)
     ));
 
     public static final Holder<Item> CRIMSON_BERRY_JAM = REGISTER.register("crimson_berry_jam", (id) -> new JamItem(
-        NAFoods.CRIMSON_BERRY_JAM.apply(props(id).stacksTo(16)).craftRemainder(Items.GLASS_BOTTLE)
+        props(id).stacksTo(16).craftRemainder(Items.GLASS_BOTTLE)
     ));
     public static final Holder<Item> WARPED_BERRY_JAM = REGISTER.register("warped_berry_jam", (id) -> new JamItem(
-        NAFoods.WARPED_BERRY_JAM.apply(props(id).stacksTo(16)).craftRemainder(Items.GLASS_BOTTLE)
+        props(id).stacksTo(16).craftRemainder(Items.GLASS_BOTTLE)
     ));
     public static final Holder<Item> BLAZING_BLEND = REGISTER.register("blazing_blend", (id) -> new JamItem(
-        NAFoods.BLAZING_BLEND.apply(props(id).stacksTo(16)).craftRemainder(Items.GLASS_BOTTLE)
+        props(id).stacksTo(16).craftRemainder(Items.GLASS_BOTTLE)
     ));
     public static final Holder<StriderTreatItem> STRIDER_TREAT = REGISTER.register("strider_treat", (id) -> new StriderTreatItem(
         props(id).stacksTo(16)
