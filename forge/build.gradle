@@ -27,6 +27,9 @@ legacyForge {
         mappingsVersion = '2023.09.03'
     }
     runs {
+        client {
+            client()
+        }
         server {
             server()
             programArgument '--nogui'
