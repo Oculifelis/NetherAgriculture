@@ -26,7 +26,7 @@ public final class BlockEventHandlerImpl
     ));
 
     @SubscribeEvent
-    private static void hoeTillModification(BlockEvent.BlockToolModificationEvent event)
+    public static void hoeTillModification(BlockEvent.BlockToolModificationEvent event)
     {
         if (event.getToolAction() == ToolActions.HOE_TILL)
         {
@@ -54,7 +54,7 @@ public final class BlockEventHandlerImpl
     }
 
     @SubscribeEvent
-    private static void applyBoneMeal(BonemealEvent event)
+    public static void applyBoneMeal(BonemealEvent event)
     {
         if (BlockEventHandler.applyBoneMeal(event.getBlock(), event.getLevel(), event.getPos()))
         {

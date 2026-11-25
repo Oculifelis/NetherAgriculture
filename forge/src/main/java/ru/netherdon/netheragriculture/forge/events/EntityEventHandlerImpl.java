@@ -15,13 +15,13 @@ import ru.netherdon.netheragriculture.items.StriderTreatItem;
 public final class EntityEventHandlerImpl
 {
     @SubscribeEvent
-    private static void spawn(EntityJoinLevelEvent event)
+    public static void spawn(EntityJoinLevelEvent event)
     {
         EntityEventHandler.spawn(event.getEntity());
     }
 
     @SubscribeEvent
-    private static void entityInteraction(PlayerInteractEvent.EntityInteract event)
+    public static void entityInteraction(PlayerInteractEvent.EntityInteract event)
     {
         ItemStack stack = event.getItemStack();
         if (stack.getItem() instanceof StriderTreatItem treat && event.getTarget() instanceof Strider strider)
