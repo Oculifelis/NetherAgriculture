@@ -1,0 +1,1616 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "values": {
+    "netheragriculture:azure_melon": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:aqua",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 2
+      }
+    ],
+    "netheragriculture:azure_melon_jelly": [
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:aqua",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:azure_melon_puree": [
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:aqua",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:azure_melon_seeds": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:aqua",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:azure_melon_slice": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:aqua",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:black_furnace": [
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 2
+      }
+    ],
+    "netheragriculture:blaze_cream_soup": [
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 3
+      }
+    ],
+    "netheragriculture:blaze_fruit": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:blaze_fruit_seed": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 2
+      }
+    ],
+    "netheragriculture:blazing_blend": [
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:blazing_gold_ingot": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 4
+      }
+    ],
+    "netheragriculture:blazing_gold_nugget": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:blazing_golden_lothun": [
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 2
+      }
+    ],
+    "netheragriculture:cooked_hoglin_meat": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:cooked_strider_leg": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 2
+      }
+    ],
+    "netheragriculture:crimson_berry": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:crimson_berry_jam": [
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:crimson_berry_seeds": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:crimson_berry_sprouts": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 2
+      }
+    ],
+    "netheragriculture:crimson_crate": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:crimson_crate_of_blaze_fruit": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 20
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 36
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 9
+      }
+    ],
+    "netheragriculture:crimson_crate_of_blazing_golden_lothun": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 54
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 54
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 36
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 18
+      }
+    ],
+    "netheragriculture:crimson_crate_of_crimson_berries": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 11
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 9
+      }
+    ],
+    "netheragriculture:crimson_crate_of_lothun": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 20
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 18
+      }
+    ],
+    "netheragriculture:crimson_crate_of_sinful_eyes": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 11
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:sensus",
+        "amount": 18
+      },
+      {
+        "aspect": "thaumaturge:vitium",
+        "amount": 9
+      }
+    ],
+    "netheragriculture:crimson_crate_of_warped_berries": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 11
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 9
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 9
+      }
+    ],
+    "netheragriculture:crimson_farmland": [
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:crushed_crimson_roots": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:perditio",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:crushed_nether_roots": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:perditio",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:crushed_warped_roots": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:perditio",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:dead_vines": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:mortuus",
+        "amount": 2
+      }
+    ],
+    "netheragriculture:glazed_hoglin_meat": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:glowing_button": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:machina",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:glowing_crate": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:glowing_crate_of_blaze_fruit": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 20
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 36
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 9
+      }
+    ],
+    "netheragriculture:glowing_crate_of_blazing_golden_lothun": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 54
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 54
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 36
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 18
+      }
+    ],
+    "netheragriculture:glowing_crate_of_crimson_berries": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 11
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 9
+      }
+    ],
+    "netheragriculture:glowing_crate_of_lothun": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 20
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 18
+      }
+    ],
+    "netheragriculture:glowing_crate_of_sinful_eyes": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 11
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:sensus",
+        "amount": 18
+      },
+      {
+        "aspect": "thaumaturge:vitium",
+        "amount": 9
+      }
+    ],
+    "netheragriculture:glowing_crate_of_warped_berries": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 11
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 9
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 9
+      }
+    ],
+    "netheragriculture:glowing_door": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:machina",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:glowing_fence": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:glowing_fence_gate": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:glowing_fungus": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 2
+      }
+    ],
+    "netheragriculture:glowing_hanging_sign": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:cognitio",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:glowing_hyphae": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:glowing_mushroom_stew": [
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:glowing_planks": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:glowing_pressure_plate": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:machina",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:sensus",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:glowing_sign": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:cognitio",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:glowing_slab": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:glowing_spores_in_a_bottle": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:glowing_stairs": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:glowing_stem": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:glowing_trapdoor": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:machina",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:glowing_wart_block": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 2
+      }
+    ],
+    "netheragriculture:hoglin_meat": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 3
+      }
+    ],
+    "netheragriculture:lothun": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 2
+      }
+    ],
+    "netheragriculture:mortofruct": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:mortuus",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:mortofruct_half": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:mortuus",
+        "amount": 2
+      }
+    ],
+    "netheragriculture:nether_barbecue_on_a_stick": [
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 2
+      }
+    ],
+    "netheragriculture:nether_berry_jelly": [
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:nether_fruit_salad": [
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 2
+      }
+    ],
+    "netheragriculture:nether_mushroom_stew": [
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 2
+      }
+    ],
+    "netheragriculture:nether_pork_roast": [
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:nether_roots": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:sinful_eyes": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:sensus",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:vitium",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:small_crimson_crate": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:small_crimson_crate_of_blaze_fruit": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 4
+      }
+    ],
+    "netheragriculture:small_crimson_crate_of_blazing_golden_lothun": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 8
+      }
+    ],
+    "netheragriculture:small_crimson_crate_of_crimson_berries": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 4
+      }
+    ],
+    "netheragriculture:small_crimson_crate_of_lothun": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 8
+      }
+    ],
+    "netheragriculture:small_crimson_crate_of_sinful_eyes": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:sensus",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:vitium",
+        "amount": 4
+      }
+    ],
+    "netheragriculture:small_crimson_crate_of_warped_berries": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 4
+      }
+    ],
+    "netheragriculture:small_glowing_crate": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:small_glowing_crate_of_blaze_fruit": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 4
+      }
+    ],
+    "netheragriculture:small_glowing_crate_of_blazing_golden_lothun": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 8
+      }
+    ],
+    "netheragriculture:small_glowing_crate_of_crimson_berries": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 4
+      }
+    ],
+    "netheragriculture:small_glowing_crate_of_lothun": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 8
+      }
+    ],
+    "netheragriculture:small_glowing_crate_of_sinful_eyes": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:sensus",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:vitium",
+        "amount": 4
+      }
+    ],
+    "netheragriculture:small_glowing_crate_of_warped_berries": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 4
+      }
+    ],
+    "netheragriculture:small_warped_crate": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:small_warped_crate_of_blaze_fruit": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 4
+      }
+    ],
+    "netheragriculture:small_warped_crate_of_blazing_golden_lothun": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 8
+      }
+    ],
+    "netheragriculture:small_warped_crate_of_crimson_berries": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 4
+      }
+    ],
+    "netheragriculture:small_warped_crate_of_lothun": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 8
+      }
+    ],
+    "netheragriculture:small_warped_crate_of_sinful_eyes": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:sensus",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:vitium",
+        "amount": 4
+      }
+    ],
+    "netheragriculture:small_warped_crate_of_warped_berries": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 4
+      }
+    ],
+    "netheragriculture:strider_leg": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:strider_treat": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 2
+      }
+    ],
+    "netheragriculture:strider_with_vegetables": [
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 2
+      }
+    ],
+    "netheragriculture:stripped_glowing_hyphae": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:stripped_glowing_stem": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:tall_crimson_roots": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 3
+      }
+    ],
+    "netheragriculture:tall_warped_roots": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:warped_berry": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:warped_berry_jam": [
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:warped_berry_seeds": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:warped_berry_sprouts": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:warped_crate": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:warped_crate_of_blaze_fruit": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 20
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 36
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 9
+      }
+    ],
+    "netheragriculture:warped_crate_of_blazing_golden_lothun": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 54
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 54
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 36
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 18
+      }
+    ],
+    "netheragriculture:warped_crate_of_crimson_berries": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 11
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 9
+      }
+    ],
+    "netheragriculture:warped_crate_of_lothun": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 20
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 18
+      }
+    ],
+    "netheragriculture:warped_crate_of_sinful_eyes": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 11
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:sensus",
+        "amount": 18
+      },
+      {
+        "aspect": "thaumaturge:vitium",
+        "amount": 9
+      }
+    ],
+    "netheragriculture:warped_crate_of_warped_berries": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 11
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 9
+      }
+    ],
+    "netheragriculture:warped_farmland": [
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:wild_lothun": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 1
+      }
+    ],
+    "netheragriculture:wild_sinful_eyes": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:sensus",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:vitium",
+        "amount": 1
+      }
+    ]
+  }
+}
