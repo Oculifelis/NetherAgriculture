@@ -35,3 +35,11 @@ file="META-INF/accesstransformer.cfg"
     versionRange = "${minecraft_version_range}"
     ordering = "NONE"
     side = "BOTH"
+
+# Load after Thaumaturge so this mod's aspect values win over its tag defaults.
+[[dependencies.${mod_id}]]
+    modId = "thaumaturge"
+    type = "optional"
+    versionRange = "*"
+    ordering = "AFTER"
+    side = "BOTH"
