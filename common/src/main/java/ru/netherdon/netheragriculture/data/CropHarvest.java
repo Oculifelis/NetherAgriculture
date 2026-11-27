@@ -11,6 +11,7 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.phys.Vec3;
 import ru.netherdon.netheragriculture.NetherAgriculture;
 
 public final class CropHarvest {
@@ -18,7 +19,8 @@ public final class CropHarvest {
     public static final ResourceKey<LootTable> WARPED = ResourceKey.create(Registries.LOOT_TABLE, NetherAgriculture.location("harvest/warped_berry"));
 
     public static void drop(ServerLevel level, BlockState state, BlockPos pos, Player player, ResourceKey<LootTable> key) {
-        var params = new LootParams.Builder(level).withParameter(LootContextParams.BLOCK_STATE, state)
+        var params = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))
+                .withParameter(LootContextParams.BLOCK_STATE, state)
                 .withParameter(LootContextParams.INTERACTING_ENTITY, player).withParameter(LootContextParams.TOOL, player.getMainHandItem())
                 .create(LootContextParamSets.BLOCK_INTERACT);
         for (var stack : level.getServer().reloadableRegistries().getLootTable(key).getRandomItems(params, level.getRandom()))
