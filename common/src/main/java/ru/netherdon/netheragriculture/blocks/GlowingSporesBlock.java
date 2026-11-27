@@ -9,6 +9,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -22,6 +23,7 @@ import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.EntityCollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import ru.netherdon.netheragriculture.client.particles.options.GlowingSporeAirParticleOptions;
@@ -83,12 +85,12 @@ public class GlowingSporesBlock extends Block
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context)
     {
-        for (Item item : this.getInteractableItems())
+        // Shapes are cached before tags load, so only check a real holder here.
+        if (context instanceof EntityCollisionContext entityContext
+            && entityContext.getEntity() instanceof LivingEntity living
+            && this.canInteractWith(living.getMainHandItem()))
         {
-            if (context.isHoldingItem(item))
-            {
-                return super.getShape(state, level, pos, context);
-            }
+            return super.getShape(state, level, pos, context);
         }
 
         return Shapes.empty();
