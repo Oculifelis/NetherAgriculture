@@ -43,6 +43,7 @@ if (project.name == 'fabric') {
     tasks.named('run' + runName.capitalize()) {
         dependsOn tasks.named('ruleTestClasses')
         doFirst {
+            project.delete(new File(dir, 'world'))
             dir.mkdirs()
             java.nio.file.Files.deleteIfExists(new File(dir, 'agriculture-rules.passed').toPath())
             new File(dir, 'eula.txt').text = 'eula=true\n'

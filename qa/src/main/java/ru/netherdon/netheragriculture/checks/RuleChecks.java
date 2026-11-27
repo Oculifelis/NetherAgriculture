@@ -60,6 +60,12 @@ public final class RuleChecks {
             var level = server.overworld();
             var player = new ServerPlayer(server, level, new GameProfile(new UUID(0, 96), "CropCheck"), ClientInformation.createDefault());
             var pos = new BlockPos(8, 106, 8);
+            // No spawn chunks any more: force the test chunk and wait until its entities are visible, or drops go unseen.
+            level.setChunkForced(0, 0, true);
+            for (int i = 0; i < 20000 && !level.isPositionEntityTicking(pos); i++) {
+                if (!level.getChunkSource().pollTask()) java.util.concurrent.locks.LockSupport.parkNanos(1_000_000L);
+            }
+            require(level.isPositionEntityTicking(pos), "Test chunk loaded");
             var strider = EntityTypes.STRIDER.create(level, EntitySpawnReason.COMMAND);
             require(strider != null, "Strider creation");
             foodAndTreats(level, player, strider, override);
@@ -109,7 +115,8 @@ public final class RuleChecks {
         level.setBlockAndUpdate(pos, Blocks.CRIMSON_NYLIUM.defaultBlockState());
         use(player, pos, Items.IRON_HOE);
         require(level.getBlockState(pos).is(override ? NABlocks.WARPED_FARMLAND.value() : NABlocks.CRIMSON_FARMLAND.value()), "Hoe tilling");
-        level.setBlockAndUpdate(pos.below(), Blocks.CRIMSON_NYLIUM.defaultBlockState());
+        // The override pack swaps wild plant soils for iron blocks, so the tall roots need that to survive.
+        level.setBlockAndUpdate(pos.below(), (override ? Blocks.IRON_BLOCK : Blocks.CRIMSON_NYLIUM).defaultBlockState());
         level.setBlockAndUpdate(pos, Blocks.CRIMSON_ROOTS.defaultBlockState());
         use(player, pos, Items.BONE_MEAL);
         require(level.getBlockState(pos).is(override ? NABlocks.TALL_WARPED_ROOTS.value() : NABlocks.TALL_CRIMSON_ROOTS.value())
@@ -143,7 +150,7 @@ public final class RuleChecks {
             player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
             require(level.getBlockState(at).useWithoutItem(level, player, hit(at)).consumesAction(), "Picking ripe berries");
             var drops = level.getEntitiesOfClass(ItemEntity.class, new AABB(at).inflate(1));
-            require(drops.size() == 1 && crop.getAge(level.getBlockState(at)) == crop.getMaxAge() - 1, "Berry drop and regrowth");
+            require(drops.size() == 1 && crop.getAge(level.getBlockState(at)) == crop.getMaxAge() - 1, "Berry drop and regrowth: " + drops.size() + " drops " + drops.stream().map(e -> e.getItem().toString()).toList() + ", age " + crop.getAge(level.getBlockState(at)) + " block " + level.getBlockState(at));
             var stack = drops.get(0).getItem();
             Item expected = override ? (crimson ? Items.DIAMOND : Items.EMERALD) : (crimson ? NAItems.CRIMSON_BERRY : NAItems.WARPED_BERRY).value();
             require(stack.is(expected) && (override ? stack.getCount() == 3 : stack.getCount() >= 1 && stack.getCount() <= 2), "Harvest table");
