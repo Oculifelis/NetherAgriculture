@@ -3,12 +3,15 @@
   "package": "ru.netherdon.netheragriculture.fabric.mixin",
   "compatibilityLevel": "JAVA_21",
   "minVersion": "0.8",
-  "client": [
-  ],
+  "client": [],
   "mixins": [
     "BoneMealItemMixin",
     "PersistentEntitySectionManagerMixin",
     "RegistryDataLoaderMixin",
-    "ServerPlayerMixin"
+    "ServerPlayerMixin",
+    "AbilitiesMixin",
+    "ClientboundPlayerAbilitiesPacketFlightMixin",
+    "PlayerFlightMixin",
+    "ServerGamePacketListenerImplFlightMixin"
   ]
 }

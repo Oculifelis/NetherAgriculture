@@ -59,6 +59,14 @@ public final class RuleChecks {
         try {
             var level = server.overworld();
             var player = new ServerPlayer(server, level, new GameProfile(new UUID(0, 96), "CropCheck"), ClientInformation.createDefault());
+            if (fabric) {
+                var flightPlayer = new ServerPlayer(server, level, new GameProfile(new UUID(0, 97), "FlightCheck"),
+                        ClientInformation.createDefault());
+                new net.minecraft.server.network.ServerGamePacketListenerImpl(server,
+                        new net.minecraft.network.Connection(net.minecraft.network.protocol.PacketFlow.SERVERBOUND), flightPlayer,
+                        net.minecraft.server.network.CommonListenerCookie.createInitial(flightPlayer.getGameProfile(), false));
+                BlazeFlightChecks.run(flightPlayer);
+            }
             var pos = new BlockPos(8, 106, 8);
             // No spawn chunks any more: force the test chunk and wait until its entities are visible, or drops go unseen.
             level.setChunkForced(0, 0, true);
