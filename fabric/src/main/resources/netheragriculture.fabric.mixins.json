@@ -13,6 +13,10 @@
     "PersistentEntitySectionManagerMixin",
     "RegistryDataLoaderMixin",
     "ServerPlayerMixin",
-    "ServerBrewingMixin"
+    "ServerBrewingMixin",
+    "AbilitiesMixin",
+    "ClientboundPlayerAbilitiesPacketFlightMixin",
+    "PlayerFlightMixin",
+    "ServerGamePacketListenerImplFlightMixin"
   ]
 }
