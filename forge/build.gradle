@@ -55,6 +55,13 @@ dependencies {
     modCompileOnly("me.shedaniel.cloth:cloth-config-forge:${cloth_version}") { transitive = false }
 }
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.named('processResources') {
+    inputs.property 'mod_version', project.version.toString()
+    filesMatching('META-INF/mods.toml') {
+        expand(mod_version: project.version.toString())
+    }
+}
+
 tasks.named('jar') {
     from(rootProject.file('LICENSE.txt')) { into 'META-INF' }
     manifest.attributes('MixinConfigs': 'netheragriculture.mixins.json,netheragriculture.forge.mixins.json')
