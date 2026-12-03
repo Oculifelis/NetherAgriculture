@@ -5,7 +5,12 @@
   "minVersion": "0.8",
   "mixins": [
     "LootPoolAccess",
-    "WeightedStateAccess"
+    "WeightedStateAccess",
+    "AbilitiesMixin",
+    "ClientboundPlayerAbilitiesPacketFlightMixin",
+    "PlayerFlightMixin",
+    "ServerGamePacketListenerImplFlightMixin",
+    "ServerPlayerMixin"
   ],
   "refmap": "netheragriculture.refmap.json"
 }

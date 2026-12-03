@@ -57,6 +57,17 @@ public final class NetherSurvivalChecks
     }
 
     @GameTest(template = ROOM)
+    public static void blazeFlightPreservesIndependentGrants(GameTestHelper h) {
+        var level = h.getLevel();
+        var player = new net.minecraft.server.level.ServerPlayer(level.getServer(), level,
+                new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "FlightCheck"));
+        new net.minecraft.server.network.ServerGamePacketListenerImpl(level.getServer(),
+                new net.minecraft.network.Connection(net.minecraft.network.protocol.PacketFlow.SERVERBOUND), player);
+        BlazeFlightChecks.run(player);
+        h.succeed();
+    }
+
+    @GameTest(template = ROOM)
     public static void tillAndGrowOnBothSoils(GameTestHelper h)
     {
         var level = h.getLevel();

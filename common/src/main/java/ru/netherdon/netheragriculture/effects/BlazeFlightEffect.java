@@ -35,20 +35,6 @@ public class BlazeFlightEffect extends MobEffect
     }
 
     @Override
-    public void removeAttributeModifiers(LivingEntity entity, net.minecraft.world.entity.ai.attributes.AttributeMap attributes, int amplifier) {
-        super.removeAttributeModifiers(entity, attributes, amplifier);
-        if (entity instanceof net.minecraft.server.level.ServerPlayer player
-                && player.getPersistentData().getBoolean("netheragriculture:blaze_flight_grant")) {
-            player.getPersistentData().remove("netheragriculture:blaze_flight_grant");
-            if (!player.isCreative() && !player.isSpectator()) {
-                player.getAbilities().mayfly = false;
-                player.getAbilities().flying = false;
-                player.onUpdateAbilities();
-            }
-        }
-    }
-
-    @Override
     public boolean isDurationEffectTick(int i, int j)
     {
         return true;
