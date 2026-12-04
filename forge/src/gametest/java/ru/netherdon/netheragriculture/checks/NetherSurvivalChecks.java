@@ -57,6 +57,36 @@ public final class NetherSurvivalChecks
     }
 
     @GameTest(template = ROOM)
+    public static void warpTargetsFollowPackTags(GameTestHelper h)
+    {
+        boolean override = h.getLevel().getServer().getPackRepository().getSelectedIds().contains("file/warp-target-override");
+        var enderman = h.spawn(EntityType.ENDERMAN, new BlockPos(1, 1, 1));
+        var zombie = h.spawn(EntityType.ZOMBIE, new BlockPos(3, 1, 1));
+        var cow = h.spawn(EntityType.COW, new BlockPos(2, 1, 3));
+        var warp = override ? net.minecraft.world.effect.MobEffects.GLOWING : NAMobEffects.WARP.value();
+        cow.addEffect(new net.minecraft.world.effect.MobEffectInstance(warp, 200));
+        h.assertTrue(selectsWarpTarget(enderman, cow) == !override, "Endermen hunt only when the entity tag includes them");
+        h.assertTrue(selectsWarpTarget(zombie, cow) == override, "The configured hunter follows the configured provoking effect");
+        h.succeed();
+    }
+
+    private static boolean selectsWarpTarget(net.minecraft.world.entity.Mob mob, net.minecraft.world.entity.LivingEntity victim)
+    {
+        var goal = mob.targetSelector.getAvailableGoals().stream().map(net.minecraft.world.entity.ai.goal.WrappedGoal::getGoal)
+                .filter(ru.netherdon.netheragriculture.events.EntityEventHandler.WarpTargetGoal.class::isInstance).findFirst().orElseThrow();
+        mob.getRandom().setSeed(42L);
+        for (int i = 0; i < 64; i++)
+        {
+            if (goal.canUse())
+            {
+                goal.start();
+                return mob.getTarget() == victim;
+            }
+        }
+        return false;
+    }
+
+    @GameTest(template = ROOM)
     public static void blazeFlightPreservesIndependentGrants(GameTestHelper h) {
         var level = h.getLevel();
         var player = new net.minecraft.server.level.ServerPlayer(level.getServer(), level,
