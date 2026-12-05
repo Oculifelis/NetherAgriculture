@@ -59,7 +59,11 @@ public final class NetherSurvivalChecks
     @GameTest(template = ROOM)
     public static void warpTargetsFollowPackTags(GameTestHelper h)
     {
-        boolean override = h.getLevel().getServer().getPackRepository().getSelectedIds().contains("file/warp-target-override");
+        boolean override = Boolean.getBoolean("netheragriculture.warpOverride");
+        var packs = java.util.List.copyOf(h.getLevel().getServer().getPackRepository().getSelectedIds());
+        int overridePack = packs.indexOf("file/warp-target-override");
+        h.assertTrue((overridePack >= 0) == override, "The Warp override pack is enabled only for the override run");
+        h.assertTrue(!override || overridePack > packs.indexOf("mod_resources"), "The Warp override pack loads above mod data");
         var enderman = h.spawn(EntityType.ENDERMAN, new BlockPos(1, 1, 1));
         var zombie = h.spawn(EntityType.ZOMBIE, new BlockPos(3, 1, 1));
         var cow = h.spawn(EntityType.COW, new BlockPos(2, 1, 3));

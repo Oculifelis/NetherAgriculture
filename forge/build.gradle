@@ -80,8 +80,23 @@ if (providers.gradleProperty('portChecks').isPresent()) {
         }
     }
     legacyForge.mods { netheragriculture_checks { sourceSet(sourceSets.gametest) } }
+    // -PwarpOverride runs the same checks in a fresh world with qa/warp-target-override enabled above mod data.
+    def warpOverride = providers.gradleProperty('warpOverride').isPresent()
+    def checksDir = file(warpOverride ? 'build/survival-world-warp-override' : 'build/survival-world')
     legacyForge.runs.gameTestServer {
-        gameDirectory = file('build/survival-world')
+        gameDirectory = checksDir
         jvmArgument '-Xmx2G'
+        systemProperty 'netheragriculture.warpOverride', warpOverride.toString()
+    }
+    if (warpOverride) {
+        tasks.matching { it.name == 'runGameTestServer' }.configureEach {
+            doFirst {
+                project.delete(new File(checksDir, 'world'))
+                project.sync {
+                    from rootProject.file('qa/warp-target-override')
+                    into new File(checksDir, 'world/datapacks/warp-target-override')
+                }
+            }
+        }
     }
 }
