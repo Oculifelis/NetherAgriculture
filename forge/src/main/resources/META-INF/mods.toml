@@ -4,7 +4,7 @@ license="LGPL-3.0"
 [[mods]]
 modId="netheragriculture"
 version="${mod_version}"
-displayName="Nether Agriculture (Unofficial)"
+displayName="Nether Agriculture"
 authors="NetherDon, Oculifelis"
 displayURL="https://www.curseforge.com/minecraft/mc-mods/nether-agriculture-unofficial"
 logoFile="logo.png"
