@@ -1,0 +1,1280 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :buildSrc:extractPluginRequests UP-TO-DATE
+> Task :buildSrc:generatePluginAdapters UP-TO-DATE
+> Task :buildSrc:compileJava UP-TO-DATE
+> Task :buildSrc:compileGroovy NO-SOURCE
+> Task :buildSrc:compileGroovyPlugins UP-TO-DATE
+> Task :buildSrc:pluginDescriptors UP-TO-DATE
+> Task :buildSrc:processResources UP-TO-DATE
+> Task :buildSrc:classes UP-TO-DATE
+> Task :buildSrc:jar UP-TO-DATE
+
+> Configure project :fabric
+Fabric Loom: 1.16.3
+
+> Task :common:createMinecraftArtifacts UP-TO-DATE
+> Task :common:compileJava UP-TO-DATE
+> Task :neoforge:createMinecraftArtifacts UP-TO-DATE
+> Task :neoforge:compileJava UP-TO-DATE
+> Task :neoforge:processResources UP-TO-DATE
+> Task :neoforge:classes UP-TO-DATE
+> Task :neoforge:downloadAssets UP-TO-DATE
+> Task :neoforge:prepareClientRun
+
+> Task :neoforge:runClient
+2026-12-05T12:51:26.785676800Z main WARN Advanced terminal features are not available in this environment
+[07:51:26] [main/INFO] [ne.ne.fm.st.Entrypoint/]: JVM Uptime at startup: 250ms
+[07:51:27] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Starting FancyModLoader version 11.0.16 (CLIENT in DEV)
+[07:51:27] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Game directory: ..\NetherAgriculture_26.2\neoforge\runs\client
+[07:51:27] [main/WARN] [ne.ne.fm.lo.FMLConfig/CORE]: Configuration file ..\NetherAgriculture_26.2\neoforge\runs\client\config\fml.toml is not correct. Correcting
+[07:51:27] [main/INFO] [ne.ne.fm.lo.EarlyServiceDiscovery/]: Found 2 early service jars (out of 121) in 37ms
+[07:51:27] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Loading FML Early Services:
+[07:51:27] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - C:/Users/MIles/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/11.0.16/42d3bfead0ba3aa89c7d45ac29115defc9967219/loader-11.0.16.jar
+[07:51:27] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - C:/Users/MIles/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/earlydisplay/11.0.16/2d357375a7ea94a1ca86042d48fa4f719a552894/earlydisplay-11.0.16.jar
+[07:51:27] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because splash screen is disabled
+[07:51:27] [ForkJoinPool.commonPool-worker-10/INFO] [ne.ne.fm.lo.mo.lo.GameLocator/]: Detected a joined NeoForge and Minecraft configuration. Applying filtering...
+[07:51:27] [ForkJoinPool.commonPool-worker-10/INFO] [ne.ne.fm.lo.mo.lo.InDevFolderLocator/CORE]: Got mod coordinates netheragriculture%%..\NetherAgriculture_26.2\neoforge\build\classes\java\main;netheragriculture%%..\NetherAgriculture_26.2\neoforge\build\resources\main from env
+[07:51:27] [ForkJoinPool.commonPool-worker-10/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[07:51:27] [ForkJoinPool.commonPool-worker-10/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Hidden Test Kit (dev only) 1.0.0 (hiddentest)
+		Minecraft 26.2 (minecraft)
+		NeoForge 26.2.0.93 (neoforge)
+		Nether Agriculture (Unofficial) 2.1.3 (netheragriculture)
+[07:51:27] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/C:/Users/MIles/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.4+mixin.0.8.7/5f66cc9f59b8efaa942155a3d5a30599bf6640dd/sponge-mixin-0.17.4+mixin.0.8.7.jar Service=FML Env=CLIENT
+[07:51:27] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Loading FML Plugins:
+[07:51:27] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - C:/Users/MIles/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.2.0.93/6c86cacae3e5cd52f4f2307d980f468ad8869126/neoforge-26.2.0.93-universal.jar > net.neoforged.neoforge-coremods-26.2.0.93.jar
+[07:51:28] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Building game content classloader:
+ - hiddentest (jar(mods/hiddentest-26.2-1.0.0.jar))
+ - minecraft (composite(filtered(jar(../NetherAgriculture_26.2/neoforge/build/moddev/artifacts/minecraft-patched-26.2.0.93.jar)), filtered(jar(../NetherAgriculture_26.2/neoforge/build/moddev/artifacts/minecraft-patched-26.2.0.93.jar))))
+ - mixinextras.neoforge (jar(C:/Users/MIles/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.2.0.93/6c86cacae3e5cd52f4f2307d980f468ad8869126/neoforge-26.2.0.93-universal.jar > mixinextras-neoforge-0.5.5.jar))
+ - neoforge (composite(filtered(jar(C:/Users/MIles/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.2.0.93/6c86cacae3e5cd52f4f2307d980f468ad8869126/neoforge-26.2.0.93-universal.jar))))
+ - net.neoforged.fml.generated (empty(VirtualJar/net.neoforged.fml.generated))
+ - netheragriculture (composite(folder(../NetherAgriculture_26.2/neoforge/build/classes/java/main), folder(../NetherAgriculture_26.2/neoforge/build/resources/main)))
+[07:51:28] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Built game content classloader in 49ms
+[07:51:30] [main/WARN] [os.dr.wi.pe.PerfmonDisabled/]: Invalid registry value type detected for PerfOS counters. Should be REG_DWORD. Ignoring: HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\PerfOS\Performance\Disable Performance Counters.
+[07:51:30] [main/WARN] [os.ut.pl.wi.PerfDataUtil/]: Failed to add PDH Counter: \Paging File(_Total)\% Usage, Error code: 0xC0000BB8
+[07:51:30] [main/WARN] [os.ut.pl.wi.PerfCounterQueryHandler/]: Failed to add counter for PDH counter: \Paging File(_Total)\% Usage
+[07:51:30] [main/INFO] [os.ut.pl.wi.PerfCounterQuery/]: Disabling further attempts to query Paging File.
+[07:51:30] [Datafixer Bootstrap #0/INFO] [mojang/DataFixerBuilder]: 298 Datafixer optimizations took 968 milliseconds
+[07:51:34] [main/WARN] [os.ut.pl.wi.WmiQueryHandler/]: COM exception: Invalid Query: SELECT PERCENTUSAGE FROM Win32_PerfRawData_PerfOS_PagingFile
+[07:51:34] [main/ERROR] [os.dr.wi.re.HkeyPerformanceDataUtil/]: Unable to locate English counter names in registry Perflib 009. Counters may need to be rebuilt: 
+com.sun.jna.platform.win32.Win32Exception: The parameter is incorrect.
+	at com.sun.jna.platform.win32.Advapi32Util.registryGetStringArray(Advapi32Util.java:921) ~[jna-platform-5.17.0.jar:5.17.0 (b0)] {}
+	at com.sun.jna.platform.win32.Advapi32Util.registryGetStringArray(Advapi32Util.java:898) ~[jna-platform-5.17.0.jar:5.17.0 (b0)] {}
+	at oshi.driver.windows.registry.HkeyPerformanceDataUtil.mapCounterIndicesFromRegistry(HkeyPerformanceDataUtil.java:274) [oshi-core-6.9.0.jar:6.9.0] {}
+	at oshi.driver.windows.registry.HkeyPerformanceDataUtil.<clinit>(HkeyPerformanceDataUtil.java:51) [oshi-core-6.9.0.jar:6.9.0] {}
+	at oshi.driver.windows.registry.ProcessPerformanceData.buildProcessMapFromRegistry(ProcessPerformanceData.java:45) [oshi-core-6.9.0.jar:6.9.0] {}
+	at oshi.software.os.windows.WindowsOperatingSystem.queryProcessMapFromRegistry(WindowsOperatingSystem.java:328) [oshi-core-6.9.0.jar:6.9.0] {}
+	at oshi.util.Memoizer$1.get(Memoizer.java:65) [oshi-core-6.9.0.jar:6.9.0] {}
+	at oshi.software.os.windows.WindowsOperatingSystem.processMapToList(WindowsOperatingSystem.java:298) [oshi-core-6.9.0.jar:6.9.0] {}
+	at oshi.software.os.windows.WindowsOperatingSystem.getProcess(WindowsOperatingSystem.java:292) [oshi-core-6.9.0.jar:6.9.0] {}
+	at oshi.software.os.OperatingSystem.getCurrentProcess(OperatingSystem.java:246) [oshi-core-6.9.0.jar:6.9.0] {}
+	at TRANSFORMER/minecraft@26.2/net.minecraft.SystemReport.lambda$putSoftware$0(SystemReport.java:115) [minecraft-patched-26.2.0.93.jar:?] {}
+	at TRANSFORMER/minecraft@26.2/net.minecraft.SystemReport.ignoreErrors(SystemReport.java:120) [minecraft-patched-26.2.0.93.jar:?] {}
+	at TRANSFORMER/minecraft@26.2/net.minecraft.SystemReport.putSoftware(SystemReport.java:115) [minecraft-patched-26.2.0.93.jar:?] {}
+	at TRANSFORMER/minecraft@26.2/net.minecraft.SystemReport.lambda$new$7(SystemReport.java:68) [minecraft-patched-26.2.0.93.jar:?] {}
+	at TRANSFORMER/minecraft@26.2/net.minecraft.SystemReport.ignoreErrors(SystemReport.java:120) [minecraft-patched-26.2.0.93.jar:?] {}
+	at TRANSFORMER/minecraft@26.2/net.minecraft.SystemReport.<init>(SystemReport.java:68) [minecraft-patched-26.2.0.93.jar:?] {}
+	at TRANSFORMER/minecraft@26.2/net.minecraft.CrashReport.<init>(CrashReport.java:32) [minecraft-patched-26.2.0.93.jar:?] {}
+	at TRANSFORMER/minecraft@26.2/net.minecraft.CrashReport.preload(CrashReport.java:226) [minecraft-patched-26.2.0.93.jar:?] {}
+	at TRANSFORMER/minecraft@26.2/net.minecraft.client.main.Main.main(Main.java:160) [minecraft-patched-26.2.0.93.jar:?] {}
+	at net.neoforged.fml.startup.Client.main(Client.java:19) [loader-11.0.16.jar:11.0] {}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?] {}
+	at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?] {}
+[07:51:35] [main/WARN] [os.ut.pl.wi.PerfCounterQuery/]: Unable to locate English counter names in registry Perflib 009. Assuming English counters. Error 0x80070057. See https://support.microsoft.com/en-us/help/300956/how-to-manually-rebuild-performance-counter-library-values
+[07:51:35] [main/WARN] [os.ut.pl.wi.PerfCounterWildcardQuery/]: Failed to locate performance object for Process in the registry. Performance counters may be corrupt. Pdh call failed with error code 0xC0000BB8
+[07:51:35] [main/INFO] [os.ut.pl.wi.PerfCounterWildcardQuery/]: Disabling further attempts to query Process.
+[07:51:40] [main/WARN] [os.ut.pl.wi.WmiQueryHandler/]: COM exception: Invalid Query: SELECT NAME,PRIORITYBASE,ELAPSEDTIME,IDPROCESS,CREATINGPROCESSID,IOREADBYTESPERSEC,IOWRITEBYTESPERSEC,PRIVATEBYTES,PAGEFAULTSPERSEC FROM Win32_PerfRawData_PerfProc_Process WHERE NOT Name LIKE "%_Total"
+[07:51:41] [main/WARN] [minecraft/SystemReport]: Failed to get system info for Process Loads
+java.lang.NullPointerException: Cannot invoke "oshi.software.os.OSProcess.getUserTime()" because "process" is null
+	at TRANSFORMER/minecraft@26.2/net.minecraft.SystemReport.lambda$putProcessDetails$0(SystemReport.java:191) ~[minecraft-patched-26.2.0.93.jar:?] {}
+	at TRANSFORMER/minecraft@26.2/net.minecraft.SystemReport.setDetail(SystemReport.java:96) [minecraft-patched-26.2.0.93.jar:?] {}
+	at TRANSFORMER/minecraft@26.2/net.minecraft.SystemReport.putProcessDetails(SystemReport.java:188) [minecraft-patched-26.2.0.93.jar:?] {}
+	at TRANSFORMER/minecraft@26.2/net.minecraft.SystemReport.lambda$putSoftware$0(SystemReport.java:115) [minecraft-patched-26.2.0.93.jar:?] {}
+	at TRANSFORMER/minecraft@26.2/net.minecraft.SystemReport.ignoreErrors(SystemReport.java:120) [minecraft-patched-26.2.0.93.jar:?] {}
+	at TRANSFORMER/minecraft@26.2/net.minecraft.SystemReport.putSoftware(SystemReport.java:115) [minecraft-patched-26.2.0.93.jar:?] {}
+	at TRANSFORMER/minecraft@26.2/net.minecraft.SystemReport.lambda$new$7(SystemReport.java:68) [minecraft-patched-26.2.0.93.jar:?] {}
+	at TRANSFORMER/minecraft@26.2/net.minecraft.SystemReport.ignoreErrors(SystemReport.java:120) [minecraft-patched-26.2.0.93.jar:?] {}
+	at TRANSFORMER/minecraft@26.2/net.minecraft.SystemReport.<init>(SystemReport.java:68) [minecraft-patched-26.2.0.93.jar:?] {}
+	at TRANSFORMER/minecraft@26.2/net.minecraft.CrashReport.<init>(CrashReport.java:32) [minecraft-patched-26.2.0.93.jar:?] {}
+	at TRANSFORMER/minecraft@26.2/net.minecraft.CrashReport.preload(CrashReport.java:226) [minecraft-patched-26.2.0.93.jar:?] {}
+	at TRANSFORMER/minecraft@26.2/net.minecraft.client.main.Main.main(Main.java:160) [minecraft-patched-26.2.0.93.jar:?] {}
+	at net.neoforged.fml.startup.Client.main(Client.java:19) [loader-11.0.16.jar:11.0] {}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?] {}
+	at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?] {}
+[07:51:41] [main/WARN] [minecraft/SystemReport]: Failed to get system info for Process Virtual Size (MiB)
+java.lang.NullPointerException: Cannot invoke "oshi.software.os.OSProcess.getVirtualSize()" because "process" is null
+	at TRANSFORMER/minecraft@26.2/net.minecraft.SystemReport.lambda$putProcessDetails$1(SystemReport.java:208) ~[minecraft-patched-26.2.0.93.jar:?] {}
+	at TRANSFORMER/minecraft@26.2/net.minecraft.SystemReport.setDetail(SystemReport.java:96) [minecraft-patched-26.2.0.93.jar:?] {}
+	at TRANSFORMER/minecraft@26.2/net.minecraft.SystemReport.putProcessDetails(SystemReport.java:208) [minecraft-patched-26.2.0.93.jar:?] {}
+	at TRANSFORMER/minecraft@26.2/net.minecraft.SystemReport.lambda$putSoftware$0(SystemReport.java:115) [minecraft-patched-26.2.0.93.jar:?] {}
+	at TRANSFORMER/minecraft@26.2/net.minecraft.SystemReport.ignoreErrors(SystemReport.java:120) [minecraft-patched-26.2.0.93.jar:?] {}
+	at TRANSFORMER/minecraft@26.2/net.minecraft.SystemReport.putSoftware(SystemReport.java:115) [minecraft-patched-26.2.0.93.jar:?] {}
+	at TRANSFORMER/minecraft@26.2/net.minecraft.SystemReport.lambda$new$7(SystemReport.java:68) [minecraft-patched-26.2.0.93.jar:?] {}
+	at TRANSFORMER/minecraft@26.2/net.minecraft.SystemReport.ignoreErrors(SystemReport.java:120) [minecraft-patched-26.2.0.93.jar:?] {}
+	at TRANSFORMER/minecraft@26.2/net.minecraft.SystemReport.<init>(SystemReport.java:68) [minecraft-patched-26.2.0.93.jar:?] {}
+	at TRANSFORMER/minecraft@26.2/net.minecraft.CrashReport.<init>(CrashReport.java:32) [minecraft-patched-26.2.0.93.jar:?] {}
+	at TRANSFORMER/minecraft@26.2/net.minecraft.CrashReport.preload(CrashReport.java:226) [minecraft-patched-26.2.0.93.jar:?] {}
+	at TRANSFORMER/minecraft@26.2/net.minecraft.client.main.Main.main(Main.java:160) [minecraft-patched-26.2.0.93.jar:?] {}
+	at net.neoforged.fml.startup.Client.main(Client.java:19) [loader-11.0.16.jar:11.0] {}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?] {}
+	at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?] {}
+[07:51:41] [main/WARN] [minecraft/SystemReport]: Failed to get system info for Process Resident Size (MiB)
+java.lang.NullPointerException: Cannot invoke "oshi.software.os.OSProcess.getResidentSetSize()" because "process" is null
+	at TRANSFORMER/minecraft@26.2/net.minecraft.SystemReport.lambda$putProcessDetails$2(SystemReport.java:209) ~[minecraft-patched-26.2.0.93.jar:?] {}
+	at TRANSFORMER/minecraft@26.2/net.minecraft.SystemReport.setDetail(SystemReport.java:96) [minecraft-patched-26.2.0.93.jar:?] {}
+	at TRANSFORMER/minecraft@26.2/net.minecraft.SystemReport.putProcessDetails(SystemReport.java:209) [minecraft-patched-26.2.0.93.jar:?] {}
+	at TRANSFORMER/minecraft@26.2/net.minecraft.SystemReport.lambda$putSoftware$0(SystemReport.java:115) [minecraft-patched-26.2.0.93.jar:?] {}
+	at TRANSFORMER/minecraft@26.2/net.minecraft.SystemReport.ignoreErrors(SystemReport.java:120) [minecraft-patched-26.2.0.93.jar:?] {}
+	at TRANSFORMER/minecraft@26.2/net.minecraft.SystemReport.putSoftware(SystemReport.java:115) [minecraft-patched-26.2.0.93.jar:?] {}
+	at TRANSFORMER/minecraft@26.2/net.minecraft.SystemReport.lambda$new$7(SystemReport.java:68) [minecraft-patched-26.2.0.93.jar:?] {}
+	at TRANSFORMER/minecraft@26.2/net.minecraft.SystemReport.ignoreErrors(SystemReport.java:120) [minecraft-patched-26.2.0.93.jar:?] {}
+	at TRANSFORMER/minecraft@26.2/net.minecraft.SystemReport.<init>(SystemReport.java:68) [minecraft-patched-26.2.0.93.jar:?] {}
+	at TRANSFORMER/minecraft@26.2/net.minecraft.CrashReport.<init>(CrashReport.java:32) [minecraft-patched-26.2.0.93.jar:?] {}
+	at TRANSFORMER/minecraft@26.2/net.minecraft.CrashReport.preload(CrashReport.java:226) [minecraft-patched-26.2.0.93.jar:?] {}
+	at TRANSFORMER/minecraft@26.2/net.minecraft.client.main.Main.main(Main.java:160) [minecraft-patched-26.2.0.93.jar:?] {}
+	at net.neoforged.fml.startup.Client.main(Client.java:19) [loader-11.0.16.jar:11.0] {}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?] {}
+	at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?] {}
+[07:51:41] [pool-9-thread-1/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[07:51:46] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[07:51:46] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[07:51:46] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[07:51:46] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[07:51:46] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[07:51:46] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [time, set, time] and [time, set, timemarker] with inputs: [0, 0s, 0d, 0t]
+[07:51:46] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [time, set, timemarker] and [time, set, time] with inputs: [012]
+[07:51:46] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [time, of, clock, set, time] and [time, of, clock, set, timemarker] with inputs: [0, 0s, 0d, 0t]
+[07:51:46] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [time, of, clock, set, timemarker] and [time, of, clock, set, time] with inputs: [012]
+[07:51:46] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 26.2.0.93, for MC 26.2
+[07:51:46] [modloading-worker-0/INFO] [hi.PlayerScript/]: HIDDENTEST script ..\NetherAgriculture_26.2\build\playtest\playtest_26.2.txt with 1230 steps
+[07:51:46] [modloading-worker-0/INFO] [hi.HiddenTest/]: HIDDENTEST armed for netheragriculture
+[07:51:47] [Render thread/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[07:51:47] [Render thread/INFO] [minecraft/Minecraft]: Setting user: Dev
+[07:51:47] [Render thread/INFO] [minecraft/Minecraft]: Backend library: LWJGL version 3.4.1+2
+[07:51:48] [Render thread/INFO] [minecraft/Minecraft]: Using graphics backend OpenGL, using drivers: 3.3.0 Core Profile Context 26.11.2.261112
+[07:51:48] [Render thread/INFO] [minecraft/Minecraft]: Using graphics device: AMD Radeon RX 6700 XT (ATI Technologies Inc.)
+[07:51:48] [Render thread/INFO] [minecraft/Minecraft]: Using graphics device extensions: GL_ARB_multi_draw_indirect, GL_ARB_buffer_storage, GL_ARB_shader_draw_parameters, GL_ARB_base_instance, GL_KHR_debug, GL_ARB_draw_indirect, GL_ARB_clip_control, GL_ARB_vertex_attrib_binding, GL_ARB_direct_state_access, GL_EXT_texture_filter_anisotropic
+[07:51:48] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: vanilla, mod_resources, mod/hiddentest, mod/netheragriculture, mod/neoforge
+[07:51:49] [resourceLoad/INFO] [minecraft/UnihexProvider]: Found unifont_all_no_pua-17.0.01.hex, loading
+[07:51:49] [resourceLoad/INFO] [minecraft/UnihexProvider]: Found unifont_pua-17.0.01.hex, loading
+[07:51:49] [resourceLoad/INFO] [minecraft/UnihexProvider]: Found unifont_jp_patch-17.0.01.hex, loading
+[07:51:50] [Render thread/WARN] [mojang/GlProgram]: neoforge:pipeline/item_cutout_unlit shader program does not use sampler Sampler2 defined in the pipeline. This might be a bug.
+[07:51:50] [Render thread/WARN] [mojang/GlProgram]: neoforge:pipeline/item_translucent_unlit shader program does not use sampler Sampler2 defined in the pipeline. This might be a bug.
+[07:51:50] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[07:51:50] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[07:51:50] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 2048x1024x0 minecraft:textures/atlas/armor_trims.png-atlas
+[07:51:50] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[07:51:50] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[07:51:50] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[07:51:50] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[07:51:50] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[07:51:50] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[07:51:50] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[07:51:50] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[07:51:50] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[07:51:50] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[07:51:51] [Render thread/INFO] [ne.ne.ne.cl.en.an.js.AnimationLoader/]: Loaded 0 entity animations
+[07:51:51] [Render thread/WARN] [minecraft/DeprecatedTranslationsInfo]: Missing translation key for rename: debug.profiling.start.rebindable
+[07:51:51] [Render thread/WARN] [minecraft/DeprecatedTranslationsInfo]: Missing translation key for rename: gamerule.lavaSourceConversion
+[07:51:52] [Render thread/WARN] [ne.ne.ne.cl.lo.ClientModLoader/LOADING]: Mods loaded with 1 warning(s)
+[07:51:52] [Render thread/WARN] [ne.ne.ne.cl.lo.ClientModLoader/LOADING]: Mod netheragriculture (ru_ru, en_us) uses the deprecated `fml.menu.mods.info.description.netheragriculture` translation key; change to `neoforge.screen.mods.info.description.netheragriculture`
+[07:52:03] [Render thread/INFO] [hi.HiddenTest/]: HIDDENTEST dismissing net.neoforged.neoforge.client.gui.LoadingErrorScreen
+[07:52:03] [Render thread/INFO] [minecraft/LevelStorageSource]: Deleting level hiddentest
+[07:52:03] [Render thread/INFO] [minecraft/LevelStorageSource]: Attempt 1...
+[07:52:03] [Render thread/INFO] [hi.HiddenTest/]: HIDDENTEST creating superflat world hiddentest
+[07:52:04] [Worker-Main-6/WARN] [ne.ne.ne.re.DataMapLoader/]: Found data map file for non-existent data map type 'thaumaturge:base_aspects' on registry 'minecraft:item'.
+[07:52:04] [Render thread/INFO] [minecraft/RecipeManager]: Loaded 1710 recipes
+[07:52:04] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 1688 advancements
+[07:52:04] [Render thread/INFO] [ne.ne.ne.co.cr.RecipePriorityManager/]: Loaded 0 recipe priority overrides
+[07:52:04] [Server thread/INFO] [minecraft/IntegratedServer]: Starting integrated minecraft server version 26.2
+[07:52:04] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[07:52:04] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Selecting global world spawn...
+[07:52:04] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Loading 0 persistent chunks...
+[07:52:04] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 16%
+[07:52:04] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[hiddentest]'/minecraft:overworld
+[07:52:04] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[hiddentest]'/minecraft:the_nether
+[07:52:04] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[hiddentest]'/minecraft:the_end
+[07:52:04] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[07:52:04] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[07:52:04] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[07:52:04] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[07:52:04] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[07:52:05] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Loading 47 chunks for player spawn...
+[07:52:05] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 16%
+[07:52:05] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 100%
+[07:52:05] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Time elapsed: 1037 ms
+[07:52:05] [Server thread/INFO] [minecraft/PlayerList]: Dev[local:E:80da6398] logged in with entity id 1 at (-7.5, -60.0, -1.5)
+[07:52:05] [Server thread/INFO] [minecraft/MinecraftServer]: Dev joined the game
+[07:52:06] [Render thread/WARN] [minecraft/ClientPacketListener]: Ignoring chat session from Dev due to missing Services public key
+[07:52:06] [Render thread/INFO] [hi.HiddenTest/]: HIDDENTEST PASS joined superflat world
+[07:52:06] [Server thread/INFO] [minecraft/IntegratedServer]: Changing view distance to 4, from 10
+[07:52:06] [Server thread/INFO] [minecraft/IntegratedServer]: Changing simulation distance to 5, from 0
+[07:52:06] [Render thread/INFO] [minecraft/DynamicUniformStorage]: Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[07:52:06] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 2 advancements
+[07:52:06] [Render thread/INFO] [minecraft/DynamicUniformStorage]: Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[07:52:06] [Render thread/INFO] [minecraft/DynamicUniformStorage]: Resizing Dynamic Transforms UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[07:52:06] [Render thread/INFO] [minecraft/DynamicUniformStorage]: Resizing Chunk Sections UBO, capacity limit of 2 reached during a single frame. New capacity will be 8.
+[07:52:06] [Render thread/INFO] [minecraft/DynamicUniformStorage]: Resizing Chunk Sections UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[07:52:06] [Render thread/INFO] [minecraft/DynamicUniformStorage]: Resizing Chunk Sections UBO, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[07:52:06] [Render thread/INFO] [minecraft/DynamicUniformStorage]: Resizing Chunk Sections UBO, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[07:52:07] [Render thread/INFO] [hi.HiddenTest/]: HIDDENTEST registries netheragriculture: items=109 blocks=84 blockEntities=3 entities=0 fluids=0 menus=1
+[07:52:07] [Render thread/INFO] [hi.HiddenTest/]: HIDDENTEST PASS registries read (items=109 blocks=84 blockEntities=3 entities=0)
+[07:52:08] [Render thread/INFO] [hi.HiddenTest/]: HIDDENTEST recipes netheragriculture: 125 loaded in RecipeManager, 142 recipe files, 17 skipped by false conditions
+[07:52:08] [Render thread/INFO] [hi.HiddenTest/]: HIDDENTEST PASS recipes 125 loaded, 142 files, 17 skipped by false conditions
+[07:52:08] [Render thread/WARN] [minecraft/ModelManager]: Missing item model for location hiddentest:missing_probe
+[07:52:08] [Render thread/INFO] [hi.HiddenTest/]: HIDDENTEST models netheragriculture: 109 items, 709 block states checked
+[07:52:08] [Render thread/INFO] [hi.HiddenTest/]: HIDDENTEST PASS models (109 items, 709 block states)
+[07:52:08] [Render thread/INFO] [hi.HiddenTest/]: HIDDENTEST PASS textures
+[07:52:09] [Server thread/INFO] [hi.HiddenTest/]: HIDDENTEST /time set noon
+[07:52:09] [Server thread/INFO] [minecraft/MinecraftServer]: Set minecraft:overworld to time marker minecraft:noon
+[07:52:09] [Server thread/INFO] [hi.HiddenTest/]: HIDDENTEST /weather clear
+[07:52:09] [Server thread/INFO] [minecraft/MinecraftServer]: Set the weather to clear
+[07:52:09] [Server thread/INFO] [hi.HiddenTest/]: HIDDENTEST /gamerule advance_time false
+[07:52:09] [Server thread/INFO] [minecraft/MinecraftServer]: Gamerule advance_time is now set to: false
+[07:52:09] [Server thread/INFO] [hi.HiddenTest/]: HIDDENTEST /gamerule spawn_mobs false
+[07:52:09] [Server thread/INFO] [minecraft/MinecraftServer]: Gamerule spawn_mobs is now set to: false
+[07:52:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Server: Set minecraft:overworld to time marker minecraft:noon]
+[07:52:09] [Server thread/INFO] [hi.HiddenTest/]: HIDDENTEST placed 84 of 84 blocks
+[07:52:09] [Server thread/INFO] [hi.HiddenTest/]: HIDDENTEST PASS placed all 84 blocks
+[07:52:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Server: Set the weather to clear]
+[07:52:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Server: Gamerule advance_time is now set to: false]
+[07:52:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Server: Gamerule spawn_mobs is now set to: false]
+[07:52:09] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 7.500000, -57.000000, 0.500000
+[07:52:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Server: Teleported Dev to 7.500000, -57.000000, 0.500000]
+[07:52:15] [Server thread/INFO] [hi.HiddenTest/]: HIDDENTEST after 120 ticks 84 of 84 placed blocks still stand
+[07:52:15] [Server thread/INFO] [hi.HiddenTest/]: HIDDENTEST PASS world ticked and rendered 120 ticks with mod blocks (84/84 still standing)
+[07:52:18] [IO-Worker-5/INFO] [hi.HiddenTest/]: HIDDENTEST screenshot Saved screenshot as hiddentest_netheragriculture.png
+[07:52:19] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /gamerule advance_time false -> 0 Gamerule advance_time is now set to: false
+[07:52:19] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /gamerule spawn_mobs false -> 0 Gamerule spawn_mobs is now set to: false
+[07:52:19] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /gamerule advance_weather false -> 0 Gamerule advance_weather is now set to: false
+[07:52:19] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /time set day -> 25000 Set minecraft:overworld to time marker minecraft:day
+[07:52:19] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /weather clear -> -1 Set the weather to clear
+[07:52:19] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -8 -60 -40 40 -52 -37 minecraft:air -> 0 No blocks were filled
+[07:52:19] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -8 -61 -40 40 -61 -37 minecraft:grass_block -> 0 No blocks were filled
+[07:52:19] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -8 -60 -36 40 -52 -33 minecraft:air -> 0 No blocks were filled
+[07:52:19] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -8 -61 -36 40 -61 -33 minecraft:grass_block -> 0 No blocks were filled
+[07:52:19] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -8 -60 -32 40 -52 -29 minecraft:air -> 0 No blocks were filled
+[07:52:19] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -8 -61 -32 40 -61 -29 minecraft:grass_block -> 0 No blocks were filled
+[07:52:19] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -8 -60 -28 40 -52 -25 minecraft:air -> 0 No blocks were filled
+[07:52:19] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -8 -61 -28 40 -61 -25 minecraft:grass_block -> 0 No blocks were filled
+[07:52:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -8 -60 -24 40 -52 -21 minecraft:air -> 0 No blocks were filled
+[07:52:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -8 -61 -24 40 -61 -21 minecraft:grass_block -> 0 No blocks were filled
+[07:52:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -8 -60 -20 40 -52 -17 minecraft:air -> 0 No blocks were filled
+[07:52:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -8 -61 -20 40 -61 -17 minecraft:grass_block -> 0 No blocks were filled
+[07:52:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -8 -60 -16 40 -52 -13 minecraft:air -> 0 No blocks were filled
+[07:52:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -8 -61 -16 40 -61 -13 minecraft:grass_block -> 0 No blocks were filled
+[07:52:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -8 -60 -12 40 -52 -9 minecraft:air -> 0 No blocks were filled
+[07:52:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -8 -61 -12 40 -61 -9 minecraft:grass_block -> 0 No blocks were filled
+[07:52:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -8 -60 -8 40 -52 -5 minecraft:air -> 0 No blocks were filled
+[07:52:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -8 -61 -8 40 -61 -5 minecraft:grass_block -> 0 No blocks were filled
+[07:52:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -8 -60 -4 40 -52 -1 minecraft:air -> 0 No blocks were filled
+[07:52:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -8 -61 -4 40 -61 -1 minecraft:grass_block -> 0 No blocks were filled
+[07:52:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -8 -60 0 40 -52 3 minecraft:air -> 0 No blocks were filled
+[07:52:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -8 -61 0 40 -61 3 minecraft:grass_block -> 0 No blocks were filled
+[07:52:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -8 -60 4 40 -52 7 minecraft:air -> 16 Successfully filled 16 block(s)
+[07:52:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -8 -61 4 40 -61 7 minecraft:grass_block -> 1 Successfully filled 1 block(s)
+[07:52:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -8 -60 8 40 -52 11 minecraft:air -> 16 Successfully filled 16 block(s)
+[07:52:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -8 -61 8 40 -61 11 minecraft:grass_block -> 1 Successfully filled 1 block(s)
+[07:52:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -8 -60 12 40 -52 15 minecraft:air -> 16 Successfully filled 16 block(s)
+[07:52:21] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -8 -61 12 40 -61 15 minecraft:grass_block -> 2 Successfully filled 2 block(s)
+[07:52:21] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -8 -60 16 40 -52 19 minecraft:air -> 16 Successfully filled 16 block(s)
+[07:52:21] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -8 -61 16 40 -61 19 minecraft:grass_block -> 3 Successfully filled 3 block(s)
+[07:52:21] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -8 -60 20 40 -52 23 minecraft:air -> 16 Successfully filled 16 block(s)
+[07:52:21] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -8 -61 20 40 -61 23 minecraft:grass_block -> 2 Successfully filled 2 block(s)
+[07:52:21] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -8 -60 24 40 -52 27 minecraft:air -> 4 Successfully filled 4 block(s)
+[07:52:21] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -8 -61 24 40 -61 27 minecraft:grass_block -> 0 No blocks were filled
+[07:52:21] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /setblock 0 -60 0 minecraft:crafting_table -> 1 Changed the block at 0, -60, 0
+[07:52:21] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /gamemode survival @a -> 1 Set Dev's game mode to Survival Mode
+[07:52:21] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Survival Mode
+[07:52:21] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /effect give @a minecraft:saturation infinite 10 true -> 1 Applied effect Saturation to Dev
+[07:52:21] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /effect give @a minecraft:resistance infinite 10 true -> 1 Applied effect Resistance to Dev
+[07:52:21] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 0.5 -60 2.5 180 30 -> 1 Teleported Dev to 0.500000, -60.000000, 2.500000
+[07:52:22] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST --- --- setup
+[07:52:22] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=!minecraft:player] -> 12 Killed 12 entities
+[07:52:24] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=!minecraft:player] -> 30 Killed 30 entities
+[07:52:25] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=!minecraft:player] -> 67 Killed 67 entities
+[07:52:27] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST --- --- sample of 22 of 80 crafting recipes through a crafting table (all are checked headless)
+[07:52:27] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /recipe give @a * -> 1692 Unlocked 1710 recipe(s) for Dev
+[07:52:27] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 1562 advancements
+[07:52:29] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 0.5 -60 2.5 180 30 -> 1 Teleported Dev to 0.500000, -60.000000, 2.500000
+[07:52:29] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 0, -60, 0 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:52:31] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS craft netheragriculture:crafting_table/azure_melon (netheragriculture:crafting_table/azure_melon made 1xnetheragriculture:azure_melon)
+[07:52:31] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 0.5 -60 2.5 180 30 -> 1 Teleported Dev to 0.500000, -60.000000, 2.500000
+[07:52:31] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 0, -60, 0 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:52:32] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has made the advancement [Stone Age]
+[07:52:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has made the advancement [Stone Age]
+[07:52:32] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 1566 advancements
+[07:52:32] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS craft netheragriculture:crafting_table/black_furnace (netheragriculture:crafting_table/black_furnace made 1xnetheragriculture:black_furnace)
+[07:52:33] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 0.5 -60 2.5 180 30 -> 1 Teleported Dev to 0.500000, -60.000000, 2.500000
+[07:52:33] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 0, -60, 0 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:52:34] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS craft netheragriculture:crafting_table/crates/crimson/blaze_fruit (netheragriculture:crafting_table/crates/crimson/blaze_fruit made 1xnetheragriculture:crimson_crate_of_blaze_fruit)
+[07:52:35] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 0.5 -60 2.5 180 30 -> 1 Teleported Dev to 0.500000, -60.000000, 2.500000
+[07:52:35] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 0, -60, 0 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:52:36] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS craft netheragriculture:crafting_table/crates/crimson/common (netheragriculture:crafting_table/crates/crimson/common made 2xnetheragriculture:crimson_crate)
+[07:52:37] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 0.5 -60 2.5 180 30 -> 1 Teleported Dev to 0.500000, -60.000000, 2.500000
+[07:52:37] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 0, -60, 0 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:52:38] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS craft netheragriculture:crafting_table/crates/crimson/small/blaze_fruit (netheragriculture:crafting_table/crates/crimson/small/blaze_fruit made 1xnetheragriculture:small_crimson_crate_of_blaze_fruit)
+[07:52:38] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 0.5 -60 2.5 180 30 -> 1 Teleported Dev to 0.500000, -60.000000, 2.500000
+[07:52:38] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 0, -60, 0 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:52:40] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS craft netheragriculture:crafting_table/crates/crimson/small/common (netheragriculture:crafting_table/crates/crimson/small/common made 6xnetheragriculture:small_crimson_crate)
+[07:52:40] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 0.5 -60 2.5 180 30 -> 1 Teleported Dev to 0.500000, -60.000000, 2.500000
+[07:52:40] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 0, -60, 0 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:52:42] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS craft netheragriculture:crafting_table/crates/crimson/small/warped_berries (netheragriculture:crafting_table/crates/crimson/small/warped_berries made 1xnetheragriculture:small_crimson_crate_of_warped_berries)
+[07:52:42] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 0.5 -60 2.5 180 30 -> 1 Teleported Dev to 0.500000, -60.000000, 2.500000
+[07:52:42] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 0, -60, 0 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:52:44] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS craft netheragriculture:crafting_table/crates/crimson/warped_berries (netheragriculture:crafting_table/crates/crimson/warped_berries made 1xnetheragriculture:crimson_crate_of_warped_berries)
+[07:52:44] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 0.5 -60 2.5 180 30 -> 1 Teleported Dev to 0.500000, -60.000000, 2.500000
+[07:52:44] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 0, -60, 0 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:52:45] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS craft netheragriculture:crafting_table/crates/glowing/blaze_fruit (netheragriculture:crafting_table/crates/glowing/blaze_fruit made 1xnetheragriculture:glowing_crate_of_blaze_fruit)
+[07:52:46] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 0.5 -60 2.5 180 30 -> 1 Teleported Dev to 0.500000, -60.000000, 2.500000
+[07:52:46] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 0, -60, 0 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:52:47] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS craft netheragriculture:crafting_table/crates/glowing/common (netheragriculture:crafting_table/crates/glowing/common made 2xnetheragriculture:glowing_crate)
+[07:52:48] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 0.5 -60 2.5 180 30 -> 1 Teleported Dev to 0.500000, -60.000000, 2.500000
+[07:52:48] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 0, -60, 0 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:52:49] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS craft netheragriculture:crafting_table/crates/glowing/small/blaze_fruit (netheragriculture:crafting_table/crates/glowing/small/blaze_fruit made 1xnetheragriculture:small_glowing_crate_of_blaze_fruit)
+[07:52:50] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 0.5 -60 2.5 180 30 -> 1 Teleported Dev to 0.500000, -60.000000, 2.500000
+[07:52:50] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 0, -60, 0 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:52:51] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS craft netheragriculture:crafting_table/crates/glowing/small/common (netheragriculture:crafting_table/crates/glowing/small/common made 6xnetheragriculture:small_glowing_crate)
+[07:52:51] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 0.5 -60 2.5 180 30 -> 1 Teleported Dev to 0.500000, -60.000000, 2.500000
+[07:52:51] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 0, -60, 0 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:52:53] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS craft netheragriculture:crafting_table/crates/glowing/small/warped_berries (netheragriculture:crafting_table/crates/glowing/small/warped_berries made 1xnetheragriculture:small_glowing_crate_of_warped_berries)
+[07:52:53] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 0.5 -60 2.5 180 30 -> 1 Teleported Dev to 0.500000, -60.000000, 2.500000
+[07:52:53] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 0, -60, 0 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:52:55] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS craft netheragriculture:crafting_table/crates/glowing/warped_berries (netheragriculture:crafting_table/crates/glowing/warped_berries made 1xnetheragriculture:glowing_crate_of_warped_berries)
+[07:52:55] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 0.5 -60 2.5 180 30 -> 1 Teleported Dev to 0.500000, -60.000000, 2.500000
+[07:52:55] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 0, -60, 0 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:52:57] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS craft netheragriculture:crafting_table/crates/warped/blaze_fruit (netheragriculture:crafting_table/crates/warped/blaze_fruit made 1xnetheragriculture:warped_crate_of_blaze_fruit)
+[07:52:57] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 0.5 -60 2.5 180 30 -> 1 Teleported Dev to 0.500000, -60.000000, 2.500000
+[07:52:57] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 0, -60, 0 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:52:58] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS craft netheragriculture:crafting_table/crates/warped/common (netheragriculture:crafting_table/crates/warped/common made 2xnetheragriculture:warped_crate)
+[07:52:59] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 0.5 -60 2.5 180 30 -> 1 Teleported Dev to 0.500000, -60.000000, 2.500000
+[07:52:59] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 0, -60, 0 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:53:00] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS craft netheragriculture:crafting_table/crates/warped/small/blaze_fruit (netheragriculture:crafting_table/crates/warped/small/blaze_fruit made 1xnetheragriculture:small_warped_crate_of_blaze_fruit)
+[07:53:01] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 0.5 -60 2.5 180 30 -> 1 Teleported Dev to 0.500000, -60.000000, 2.500000
+[07:53:01] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 0, -60, 0 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:53:02] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS craft netheragriculture:crafting_table/crates/warped/small/common (netheragriculture:crafting_table/crates/warped/small/common made 6xnetheragriculture:small_warped_crate)
+[07:53:02] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 0.5 -60 2.5 180 30 -> 1 Teleported Dev to 0.500000, -60.000000, 2.500000
+[07:53:03] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 0, -60, 0 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:53:04] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS craft netheragriculture:crafting_table/crates/warped/small/warped_berries (netheragriculture:crafting_table/crates/warped/small/warped_berries made 1xnetheragriculture:small_warped_crate_of_warped_berries)
+[07:53:04] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 0.5 -60 2.5 180 30 -> 1 Teleported Dev to 0.500000, -60.000000, 2.500000
+[07:53:04] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 0, -60, 0 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:53:06] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS craft netheragriculture:crafting_table/crates/warped/warped_berries (netheragriculture:crafting_table/crates/warped/warped_berries made 1xnetheragriculture:warped_crate_of_warped_berries)
+[07:53:06] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 0.5 -60 2.5 180 30 -> 1 Teleported Dev to 0.500000, -60.000000, 2.500000
+[07:53:06] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 0, -60, 0 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:53:08] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS craft netheragriculture:crafting_table/stripped_glowing_hyphae (netheragriculture:crafting_table/stripped_glowing_hyphae made 3xnetheragriculture:stripped_glowing_hyphae)
+[07:53:08] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 0.5 -60 2.5 180 30 -> 1 Teleported Dev to 0.500000, -60.000000, 2.500000
+[07:53:08] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 0, -60, 0 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:53:09] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS craft netheragriculture:crafting_table/warped_berry_seeds (netheragriculture:crafting_table/warped_berry_seeds made 1xnetheragriculture:warped_berry_seeds)
+[07:53:10] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:53:10] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST --- --- every block placed by the player and kept (58)
+[07:53:10] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 0.5 -60 8.5 180 60 -> 1 Teleported Dev to 0.500000, -60.000000, 8.500000
+[07:53:11] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -8 -60 6 40 -52 9 minecraft:air -> 0 No blocks were filled
+[07:53:11] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -8 -61 6 40 -61 9 minecraft:grass_block -> 0 No blocks were filled
+[07:53:11] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 0.5 -60 8.5 180 60 -> 1 Teleported Dev to 0.500000, -60.000000, 8.500000
+[07:53:11] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 26 Killed 26 entities
+[07:53:11] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:53:11] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:azure_melon
+[07:53:12] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 0, -61, 6 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:53:12] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 0, -61, 6 up: server placed netheragriculture:azure_melon (held 1 -> 0)
+[07:53:12] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 0, -61, 6 up holding minecraft:air -> Pass[]
+[07:53:13] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 2.5 -60 8.5 180 60 -> 1 Teleported Dev to 2.500000, -60.000000, 8.500000
+[07:53:13] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:53:13] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:53:13] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:black_furnace
+[07:53:14] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 2, -61, 6 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:53:14] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 2, -61, 6 up: server placed netheragriculture:black_furnace (held 1 -> 0)
+[07:53:14] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 2, -61, 6 up holding minecraft:air -> Pass[]
+[07:53:14] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 4.5 -60 8.5 180 60 -> 1 Teleported Dev to 4.500000, -60.000000, 8.500000
+[07:53:15] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:53:15] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:53:15] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:crimson_crate
+[07:53:15] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 4, -61, 6 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:53:16] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 4, -61, 6 up: server placed netheragriculture:crimson_crate (held 1 -> 0)
+[07:53:16] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 4, -61, 6 up holding minecraft:air -> Pass[]
+[07:53:16] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 6.5 -60 8.5 180 60 -> 1 Teleported Dev to 6.500000, -60.000000, 8.500000
+[07:53:16] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:53:16] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:53:17] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:crimson_crate_of_blaze_fruit
+[07:53:17] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 6, -61, 6 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:53:18] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 6, -61, 6 up: server placed netheragriculture:crimson_crate_of_blaze_fruit (held 1 -> 0)
+[07:53:18] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 6, -61, 6 up holding minecraft:air -> Pass[]
+[07:53:18] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 8.5 -60 8.5 180 60 -> 1 Teleported Dev to 8.500000, -60.000000, 8.500000
+[07:53:18] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:53:18] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:53:18] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:crimson_crate_of_blazing_golden_lothun
+[07:53:19] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 8, -61, 6 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:53:19] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 8, -61, 6 up: server placed netheragriculture:crimson_crate_of_blazing_golden_lothun (held 1 -> 0)
+[07:53:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 8, -61, 6 up holding minecraft:air -> Pass[]
+[07:53:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 10.5 -60 8.5 180 60 -> 1 Teleported Dev to 10.500000, -60.000000, 8.500000
+[07:53:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:53:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:53:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:crimson_crate_of_crimson_berries
+[07:53:21] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 10, -61, 6 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:53:21] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 10, -61, 6 up: server placed netheragriculture:crimson_crate_of_crimson_berries (held 1 -> 0)
+[07:53:22] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 10, -61, 6 up holding minecraft:air -> Pass[]
+[07:53:22] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 12.5 -60 8.5 180 60 -> 1 Teleported Dev to 12.500000, -60.000000, 8.500000
+[07:53:22] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:53:22] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:53:22] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:crimson_crate_of_lothun
+[07:53:23] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 12, -61, 6 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:53:23] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 12, -61, 6 up: server placed netheragriculture:crimson_crate_of_lothun (held 1 -> 0)
+[07:53:24] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 12, -61, 6 up holding minecraft:air -> Pass[]
+[07:53:24] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 14.5 -60 8.5 180 60 -> 1 Teleported Dev to 14.500000, -60.000000, 8.500000
+[07:53:24] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:53:24] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:53:24] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:crimson_crate_of_sinful_eyes
+[07:53:25] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 14, -61, 6 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:53:25] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 14, -61, 6 up: server placed netheragriculture:crimson_crate_of_sinful_eyes (held 1 -> 0)
+[07:53:26] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 14, -61, 6 up holding minecraft:air -> Pass[]
+[07:53:26] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 16.5 -60 8.5 180 60 -> 1 Teleported Dev to 16.500000, -60.000000, 8.500000
+[07:53:26] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:53:26] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:53:26] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:crimson_crate_of_warped_berries
+[07:53:27] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 16, -61, 6 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:53:27] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 16, -61, 6 up: server placed netheragriculture:crimson_crate_of_warped_berries (held 1 -> 0)
+[07:53:28] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 16, -61, 6 up holding minecraft:air -> Pass[]
+[07:53:28] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 18.5 -60 8.5 180 60 -> 1 Teleported Dev to 18.500000, -60.000000, 8.500000
+[07:53:28] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:53:28] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:53:28] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:glowing_button
+[07:53:29] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 18, -61, 6 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:53:29] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 18, -61, 6 up: server placed netheragriculture:glowing_button (held 1 -> 0)
+[07:53:29] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 18, -61, 6 up holding minecraft:air -> Pass[]
+[07:53:30] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 20.5 -60 8.5 180 60 -> 1 Teleported Dev to 20.500000, -60.000000, 8.500000
+[07:53:30] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:53:30] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:53:30] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:glowing_crate
+[07:53:31] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 20, -61, 6 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:53:31] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 20, -61, 6 up: server placed netheragriculture:glowing_crate (held 1 -> 0)
+[07:53:31] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 20, -61, 6 up holding minecraft:air -> Pass[]
+[07:53:32] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 22.5 -60 8.5 180 60 -> 1 Teleported Dev to 22.500000, -60.000000, 8.500000
+[07:53:32] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:53:32] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:53:32] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:glowing_crate_of_blaze_fruit
+[07:53:33] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 22, -61, 6 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:53:33] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 22, -61, 6 up: server placed netheragriculture:glowing_crate_of_blaze_fruit (held 1 -> 0)
+[07:53:33] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 22, -61, 6 up holding minecraft:air -> Pass[]
+[07:53:33] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 24.5 -60 8.5 180 60 -> 1 Teleported Dev to 24.500000, -60.000000, 8.500000
+[07:53:33] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:53:34] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:53:34] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:glowing_crate_of_blazing_golden_lothun
+[07:53:34] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 24, -61, 6 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:53:35] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 24, -61, 6 up: server placed netheragriculture:glowing_crate_of_blazing_golden_lothun (held 1 -> 0)
+[07:53:35] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 24, -61, 6 up holding minecraft:air -> Pass[]
+[07:53:35] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 26.5 -60 8.5 180 60 -> 1 Teleported Dev to 26.500000, -60.000000, 8.500000
+[07:53:35] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:53:35] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:53:35] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:glowing_crate_of_crimson_berries
+[07:53:36] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 26, -61, 6 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:53:37] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 26, -61, 6 up: server placed netheragriculture:glowing_crate_of_crimson_berries (held 1 -> 0)
+[07:53:37] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 26, -61, 6 up holding minecraft:air -> Pass[]
+[07:53:37] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 28.5 -60 8.5 180 60 -> 1 Teleported Dev to 28.500000, -60.000000, 8.500000
+[07:53:37] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:53:37] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:53:37] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:glowing_crate_of_lothun
+[07:53:38] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 28, -61, 6 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:53:39] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 28, -61, 6 up: server placed netheragriculture:glowing_crate_of_lothun (held 1 -> 0)
+[07:53:39] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 28, -61, 6 up holding minecraft:air -> Pass[]
+[07:53:39] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 30.5 -60 8.5 180 60 -> 1 Teleported Dev to 30.500000, -60.000000, 8.500000
+[07:53:39] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:53:39] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:53:39] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:glowing_crate_of_sinful_eyes
+[07:53:40] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 30, -61, 6 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:53:40] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 30, -61, 6 up: server placed netheragriculture:glowing_crate_of_sinful_eyes (held 1 -> 0)
+[07:53:41] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 30, -61, 6 up holding minecraft:air -> Pass[]
+[07:53:41] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 0.5 -60 12.5 180 60 -> 1 Teleported Dev to 0.500000, -60.000000, 12.500000
+[07:53:42] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -8 -60 10 40 -52 13 minecraft:air -> 0 No blocks were filled
+[07:53:42] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -8 -61 10 40 -61 13 minecraft:grass_block -> 0 No blocks were filled
+[07:53:42] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 0.5 -60 12.5 180 60 -> 1 Teleported Dev to 0.500000, -60.000000, 12.500000
+[07:53:42] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:53:42] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:53:42] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:glowing_crate_of_warped_berries
+[07:53:43] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 0, -61, 10 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:53:43] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 0, -61, 10 up: server placed netheragriculture:glowing_crate_of_warped_berries (held 1 -> 0)
+[07:53:43] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 0, -61, 10 up holding minecraft:air -> Pass[]
+[07:53:44] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 2.5 -60 12.5 180 60 -> 1 Teleported Dev to 2.500000, -60.000000, 12.500000
+[07:53:44] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:53:44] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:53:44] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:glowing_door
+[07:53:45] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 2, -61, 10 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:53:45] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 2, -61, 10 up: server placed netheragriculture:glowing_door (held 1 -> 0)
+[07:53:45] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 2, -61, 10 up holding minecraft:air -> Pass[]
+[07:53:46] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 4.5 -60 12.5 180 60 -> 1 Teleported Dev to 4.500000, -60.000000, 12.500000
+[07:53:46] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:53:46] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:53:46] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:glowing_fence
+[07:53:47] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 4, -61, 10 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:53:47] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 4, -61, 10 up: server placed netheragriculture:glowing_fence (held 1 -> 0)
+[07:53:47] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 4, -61, 10 up holding minecraft:air -> Pass[]
+[07:53:47] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 6.5 -60 12.5 180 60 -> 1 Teleported Dev to 6.500000, -60.000000, 12.500000
+[07:53:47] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:53:48] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:53:48] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:glowing_fence_gate
+[07:53:48] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 6, -61, 10 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:53:49] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 6, -61, 10 up: server placed netheragriculture:glowing_fence_gate (held 1 -> 0)
+[07:53:49] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 6, -61, 10 up holding minecraft:air -> Pass[]
+[07:53:49] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 8.5 -60 12.5 180 60 -> 1 Teleported Dev to 8.500000, -60.000000, 12.500000
+[07:53:49] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:53:49] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:53:49] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:glowing_hanging_sign
+[07:53:50] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /setblock 8 -59 10 minecraft:stone -> 1 Changed the block at 8, -59, 10
+[07:53:50] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 8, -59, 10 down holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:53:51] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 8, -59, 10 down: server placed netheragriculture:glowing_hanging_sign (held 1 -> 0)
+[07:53:51] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 8, -59, 10 down holding minecraft:air -> Pass[]
+[07:53:51] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 10.5 -60 12.5 180 60 -> 1 Teleported Dev to 10.500000, -60.000000, 12.500000
+[07:53:51] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:53:51] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:53:51] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:glowing_hyphae
+[07:53:52] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 10, -61, 10 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:53:53] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 10, -61, 10 up: server placed netheragriculture:glowing_hyphae (held 1 -> 0)
+[07:53:53] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 10, -61, 10 up holding minecraft:air -> Pass[]
+[07:53:53] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 12.5 -60 12.5 180 60 -> 1 Teleported Dev to 12.500000, -60.000000, 12.500000
+[07:53:53] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:53:53] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:53:53] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:glowing_planks
+[07:53:54] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 12, -61, 10 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:53:54] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 12, -61, 10 up: server placed netheragriculture:glowing_planks (held 1 -> 0)
+[07:53:55] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 12, -61, 10 up holding minecraft:air -> Pass[]
+[07:53:55] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 14.5 -60 12.5 180 60 -> 1 Teleported Dev to 14.500000, -60.000000, 12.500000
+[07:53:55] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:53:55] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:53:55] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:glowing_pressure_plate
+[07:53:56] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 14, -61, 10 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:53:56] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 14, -61, 10 up: server placed netheragriculture:glowing_pressure_plate (held 1 -> 0)
+[07:53:57] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 14, -61, 10 up holding minecraft:air -> Pass[]
+[07:53:57] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 16.5 -60 12.5 180 60 -> 1 Teleported Dev to 16.500000, -60.000000, 12.500000
+[07:53:57] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:53:57] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:53:57] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:glowing_sign
+[07:53:58] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 16, -61, 10 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:53:58] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 16, -61, 10 up: server placed netheragriculture:glowing_sign (held 1 -> 0)
+[07:53:59] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 16, -61, 10 up holding minecraft:air -> Pass[]
+[07:53:59] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 18.5 -60 12.5 180 60 -> 1 Teleported Dev to 18.500000, -60.000000, 12.500000
+[07:53:59] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:53:59] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:53:59] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:glowing_slab
+[07:54:00] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 18, -61, 10 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:54:00] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 18, -61, 10 up: server placed netheragriculture:glowing_slab (held 1 -> 0)
+[07:54:01] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 18, -61, 10 up holding minecraft:air -> Pass[]
+[07:54:01] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 20.5 -60 12.5 180 60 -> 1 Teleported Dev to 20.500000, -60.000000, 12.500000
+[07:54:01] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:54:01] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:54:01] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:glowing_stairs
+[07:54:02] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 20, -61, 10 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:54:02] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 20, -61, 10 up: server placed netheragriculture:glowing_stairs (held 1 -> 0)
+[07:54:02] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 20, -61, 10 up holding minecraft:air -> Pass[]
+[07:54:03] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 22.5 -60 12.5 180 60 -> 1 Teleported Dev to 22.500000, -60.000000, 12.500000
+[07:54:03] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:54:03] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:54:03] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:glowing_trapdoor
+[07:54:04] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 22, -61, 10 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:54:04] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 22, -61, 10 up: server placed netheragriculture:glowing_trapdoor (held 1 -> 0)
+[07:54:04] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 22, -61, 10 up holding minecraft:air -> Pass[]
+[07:54:05] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 24.5 -60 12.5 180 60 -> 1 Teleported Dev to 24.500000, -60.000000, 12.500000
+[07:54:05] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:54:05] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:54:05] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:glowing_wart_block
+[07:54:06] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 24, -61, 10 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:54:06] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 24, -61, 10 up: server placed netheragriculture:glowing_wart_block (held 1 -> 0)
+[07:54:06] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 24, -61, 10 up holding minecraft:air -> Pass[]
+[07:54:07] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 26.5 -60 12.5 180 60 -> 1 Teleported Dev to 26.500000, -60.000000, 12.500000
+[07:54:07] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:54:07] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:54:07] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:small_crimson_crate
+[07:54:07] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 26, -61, 10 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:54:08] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 26, -61, 10 up: server placed netheragriculture:small_crimson_crate (held 1 -> 0)
+[07:54:08] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 26, -61, 10 up holding minecraft:air -> Pass[]
+[07:54:08] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 28.5 -60 12.5 180 60 -> 1 Teleported Dev to 28.500000, -60.000000, 12.500000
+[07:54:08] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:54:08] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:54:09] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:small_crimson_crate_of_blaze_fruit
+[07:54:09] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 28, -61, 10 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:54:10] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 28, -61, 10 up: server placed netheragriculture:small_crimson_crate_of_blaze_fruit (held 1 -> 0)
+[07:54:10] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 28, -61, 10 up holding minecraft:air -> Pass[]
+[07:54:10] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 30.5 -60 12.5 180 60 -> 1 Teleported Dev to 30.500000, -60.000000, 12.500000
+[07:54:10] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:54:10] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:54:10] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:small_crimson_crate_of_blazing_golden_lothun
+[07:54:11] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 30, -61, 10 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:54:12] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 30, -61, 10 up: server placed netheragriculture:small_crimson_crate_of_blazing_golden_lothun (held 1 -> 0)
+[07:54:12] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 30, -61, 10 up holding minecraft:air -> Pass[]
+[07:54:12] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 0.5 -60 16.5 180 60 -> 1 Teleported Dev to 0.500000, -60.000000, 16.500000
+[07:54:13] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -8 -60 14 40 -52 17 minecraft:air -> 0 No blocks were filled
+[07:54:13] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -8 -61 14 40 -61 17 minecraft:grass_block -> 0 No blocks were filled
+[07:54:13] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 0.5 -60 16.5 180 60 -> 1 Teleported Dev to 0.500000, -60.000000, 16.500000
+[07:54:13] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:54:13] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:54:13] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:small_crimson_crate_of_crimson_berries
+[07:54:14] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 0, -61, 14 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:54:14] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 0, -61, 14 up: server placed netheragriculture:small_crimson_crate_of_crimson_berries (held 1 -> 0)
+[07:54:15] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 0, -61, 14 up holding minecraft:air -> Pass[]
+[07:54:15] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 2.5 -60 16.5 180 60 -> 1 Teleported Dev to 2.500000, -60.000000, 16.500000
+[07:54:15] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:54:15] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:54:15] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:small_crimson_crate_of_lothun
+[07:54:16] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 2, -61, 14 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:54:16] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 2, -61, 14 up: server placed netheragriculture:small_crimson_crate_of_lothun (held 1 -> 0)
+[07:54:16] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 2, -61, 14 up holding minecraft:air -> Pass[]
+[07:54:17] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 4.5 -60 16.5 180 60 -> 1 Teleported Dev to 4.500000, -60.000000, 16.500000
+[07:54:17] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:54:17] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:54:17] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:small_crimson_crate_of_sinful_eyes
+[07:54:18] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 4, -61, 14 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:54:18] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 4, -61, 14 up: server placed netheragriculture:small_crimson_crate_of_sinful_eyes (held 1 -> 0)
+[07:54:18] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 4, -61, 14 up holding minecraft:air -> Pass[]
+[07:54:19] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 6.5 -60 16.5 180 60 -> 1 Teleported Dev to 6.500000, -60.000000, 16.500000
+[07:54:19] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:54:19] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:54:19] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:small_crimson_crate_of_warped_berries
+[07:54:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 6, -61, 14 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:54:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 6, -61, 14 up: server placed netheragriculture:small_crimson_crate_of_warped_berries (held 1 -> 0)
+[07:54:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 6, -61, 14 up holding minecraft:air -> Pass[]
+[07:54:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 8.5 -60 16.5 180 60 -> 1 Teleported Dev to 8.500000, -60.000000, 16.500000
+[07:54:21] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:54:21] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:54:21] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:small_glowing_crate
+[07:54:21] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 8, -61, 14 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:54:22] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 8, -61, 14 up: server placed netheragriculture:small_glowing_crate (held 1 -> 0)
+[07:54:22] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 8, -61, 14 up holding minecraft:air -> Pass[]
+[07:54:22] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 10.5 -60 16.5 180 60 -> 1 Teleported Dev to 10.500000, -60.000000, 16.500000
+[07:54:22] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:54:22] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:54:23] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:small_glowing_crate_of_blaze_fruit
+[07:54:23] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 10, -61, 14 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:54:24] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 10, -61, 14 up: server placed netheragriculture:small_glowing_crate_of_blaze_fruit (held 1 -> 0)
+[07:54:24] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 10, -61, 14 up holding minecraft:air -> Pass[]
+[07:54:24] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 12.5 -60 16.5 180 60 -> 1 Teleported Dev to 12.500000, -60.000000, 16.500000
+[07:54:24] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:54:24] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:54:24] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:small_glowing_crate_of_blazing_golden_lothun
+[07:54:25] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 12, -61, 14 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:54:26] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 12, -61, 14 up: server placed netheragriculture:small_glowing_crate_of_blazing_golden_lothun (held 1 -> 0)
+[07:54:26] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 12, -61, 14 up holding minecraft:air -> Pass[]
+[07:54:26] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 14.5 -60 16.5 180 60 -> 1 Teleported Dev to 14.500000, -60.000000, 16.500000
+[07:54:26] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:54:26] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:54:26] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:small_glowing_crate_of_crimson_berries
+[07:54:27] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 14, -61, 14 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:54:27] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 14, -61, 14 up: server placed netheragriculture:small_glowing_crate_of_crimson_berries (held 1 -> 0)
+[07:54:28] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 14, -61, 14 up holding minecraft:air -> Pass[]
+[07:54:28] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 16.5 -60 16.5 180 60 -> 1 Teleported Dev to 16.500000, -60.000000, 16.500000
+[07:54:28] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:54:28] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:54:28] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:small_glowing_crate_of_lothun
+[07:54:29] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 16, -61, 14 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:54:29] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 16, -61, 14 up: server placed netheragriculture:small_glowing_crate_of_lothun (held 1 -> 0)
+[07:54:30] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 16, -61, 14 up holding minecraft:air -> Pass[]
+[07:54:30] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 18.5 -60 16.5 180 60 -> 1 Teleported Dev to 18.500000, -60.000000, 16.500000
+[07:54:30] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:54:30] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:54:30] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:small_glowing_crate_of_sinful_eyes
+[07:54:31] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 18, -61, 14 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:54:31] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 18, -61, 14 up: server placed netheragriculture:small_glowing_crate_of_sinful_eyes (held 1 -> 0)
+[07:54:32] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 18, -61, 14 up holding minecraft:air -> Pass[]
+[07:54:32] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 20.5 -60 16.5 180 60 -> 1 Teleported Dev to 20.500000, -60.000000, 16.500000
+[07:54:32] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:54:32] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:54:32] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:small_glowing_crate_of_warped_berries
+[07:54:33] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 20, -61, 14 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:54:33] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 20, -61, 14 up: server placed netheragriculture:small_glowing_crate_of_warped_berries (held 1 -> 0)
+[07:54:34] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 20, -61, 14 up holding minecraft:air -> Pass[]
+[07:54:34] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 22.5 -60 16.5 180 60 -> 1 Teleported Dev to 22.500000, -60.000000, 16.500000
+[07:54:34] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:54:34] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:54:34] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:small_warped_crate
+[07:54:35] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 22, -61, 14 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:54:35] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 22, -61, 14 up: server placed netheragriculture:small_warped_crate (held 1 -> 0)
+[07:54:35] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 22, -61, 14 up holding minecraft:air -> Pass[]
+[07:54:36] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 24.5 -60 16.5 180 60 -> 1 Teleported Dev to 24.500000, -60.000000, 16.500000
+[07:54:36] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:54:36] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:54:36] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:small_warped_crate_of_blaze_fruit
+[07:54:37] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 24, -61, 14 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:54:37] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 24, -61, 14 up: server placed netheragriculture:small_warped_crate_of_blaze_fruit (held 1 -> 0)
+[07:54:37] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 24, -61, 14 up holding minecraft:air -> Pass[]
+[07:54:38] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 26.5 -60 16.5 180 60 -> 1 Teleported Dev to 26.500000, -60.000000, 16.500000
+[07:54:38] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:54:38] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:54:38] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:small_warped_crate_of_blazing_golden_lothun
+[07:54:39] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 26, -61, 14 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:54:39] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 26, -61, 14 up: server placed netheragriculture:small_warped_crate_of_blazing_golden_lothun (held 1 -> 0)
+[07:54:39] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 26, -61, 14 up holding minecraft:air -> Pass[]
+[07:54:40] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 28.5 -60 16.5 180 60 -> 1 Teleported Dev to 28.500000, -60.000000, 16.500000
+[07:54:40] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:54:40] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:54:40] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:small_warped_crate_of_crimson_berries
+[07:54:41] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 28, -61, 14 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:54:41] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 28, -61, 14 up: server placed netheragriculture:small_warped_crate_of_crimson_berries (held 1 -> 0)
+[07:54:41] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 28, -61, 14 up holding minecraft:air -> Pass[]
+[07:54:41] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 30.5 -60 16.5 180 60 -> 1 Teleported Dev to 30.500000, -60.000000, 16.500000
+[07:54:41] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:54:41] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:54:42] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:small_warped_crate_of_lothun
+[07:54:42] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 30, -61, 14 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:54:43] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 30, -61, 14 up: server placed netheragriculture:small_warped_crate_of_lothun (held 1 -> 0)
+[07:54:43] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 30, -61, 14 up holding minecraft:air -> Pass[]
+[07:54:43] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 0.5 -60 20.5 180 60 -> 1 Teleported Dev to 0.500000, -60.000000, 20.500000
+[07:54:44] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -8 -60 18 40 -52 21 minecraft:air -> 0 No blocks were filled
+[07:54:44] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -8 -61 18 40 -61 21 minecraft:grass_block -> 0 No blocks were filled
+[07:54:44] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 0.5 -60 20.5 180 60 -> 1 Teleported Dev to 0.500000, -60.000000, 20.500000
+[07:54:44] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:54:44] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:54:44] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:small_warped_crate_of_sinful_eyes
+[07:54:45] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 0, -61, 18 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:54:45] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 0, -61, 18 up: server placed netheragriculture:small_warped_crate_of_sinful_eyes (held 1 -> 0)
+[07:54:46] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 0, -61, 18 up holding minecraft:air -> Pass[]
+[07:54:46] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 2.5 -60 20.5 180 60 -> 1 Teleported Dev to 2.500000, -60.000000, 20.500000
+[07:54:46] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:54:46] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:54:46] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:small_warped_crate_of_warped_berries
+[07:54:47] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 2, -61, 18 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:54:47] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 2, -61, 18 up: server placed netheragriculture:small_warped_crate_of_warped_berries (held 1 -> 0)
+[07:54:48] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 2, -61, 18 up holding minecraft:air -> Pass[]
+[07:54:48] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 4.5 -60 20.5 180 60 -> 1 Teleported Dev to 4.500000, -60.000000, 20.500000
+[07:54:48] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:54:48] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:54:48] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:stripped_glowing_hyphae
+[07:54:49] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 4, -61, 18 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:54:49] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 4, -61, 18 up: server placed netheragriculture:stripped_glowing_hyphae (held 1 -> 0)
+[07:54:49] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 4, -61, 18 up holding minecraft:air -> Pass[]
+[07:54:50] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 6.5 -60 20.5 180 60 -> 1 Teleported Dev to 6.500000, -60.000000, 20.500000
+[07:54:50] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:54:50] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:54:50] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:warped_crate
+[07:54:51] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 6, -61, 18 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:54:51] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 6, -61, 18 up: server placed netheragriculture:warped_crate (held 1 -> 0)
+[07:54:51] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 6, -61, 18 up holding minecraft:air -> Pass[]
+[07:54:52] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 8.5 -60 20.5 180 60 -> 1 Teleported Dev to 8.500000, -60.000000, 20.500000
+[07:54:52] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:54:52] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:54:52] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:warped_crate_of_blaze_fruit
+[07:54:53] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 8, -61, 18 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:54:53] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 8, -61, 18 up: server placed netheragriculture:warped_crate_of_blaze_fruit (held 1 -> 0)
+[07:54:53] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 8, -61, 18 up holding minecraft:air -> Pass[]
+[07:54:53] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 10.5 -60 20.5 180 60 -> 1 Teleported Dev to 10.500000, -60.000000, 20.500000
+[07:54:54] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:54:54] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:54:54] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:warped_crate_of_blazing_golden_lothun
+[07:54:54] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 10, -61, 18 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:54:55] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 10, -61, 18 up: server placed netheragriculture:warped_crate_of_blazing_golden_lothun (held 1 -> 0)
+[07:54:55] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 10, -61, 18 up holding minecraft:air -> Pass[]
+[07:54:55] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 12.5 -60 20.5 180 60 -> 1 Teleported Dev to 12.500000, -60.000000, 20.500000
+[07:54:55] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:54:55] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:54:56] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:warped_crate_of_crimson_berries
+[07:54:56] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 12, -61, 18 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:54:57] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 12, -61, 18 up: server placed netheragriculture:warped_crate_of_crimson_berries (held 1 -> 0)
+[07:54:57] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 12, -61, 18 up holding minecraft:air -> Pass[]
+[07:54:57] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 14.5 -60 20.5 180 60 -> 1 Teleported Dev to 14.500000, -60.000000, 20.500000
+[07:54:57] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:54:57] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:54:57] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:warped_crate_of_lothun
+[07:54:58] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 14, -61, 18 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:54:59] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 14, -61, 18 up: server placed netheragriculture:warped_crate_of_lothun (held 1 -> 0)
+[07:54:59] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 14, -61, 18 up holding minecraft:air -> Pass[]
+[07:54:59] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 16.5 -60 20.5 180 60 -> 1 Teleported Dev to 16.500000, -60.000000, 20.500000
+[07:54:59] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:54:59] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:54:59] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:warped_crate_of_sinful_eyes
+[07:55:00] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 16, -61, 18 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:55:00] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 16, -61, 18 up: server placed netheragriculture:warped_crate_of_sinful_eyes (held 1 -> 0)
+[07:55:01] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 16, -61, 18 up holding minecraft:air -> Pass[]
+[07:55:01] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 18.5 -60 20.5 180 60 -> 1 Teleported Dev to 18.500000, -60.000000, 20.500000
+[07:55:01] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=item] -> 0 No entity was found
+[07:55:01] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:55:01] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:warped_crate_of_warped_berries
+[07:55:02] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 18, -61, 18 up holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:55:02] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 18, -61, 18 up: server placed netheragriculture:warped_crate_of_warped_berries (held 1 -> 0)
+[07:55:03] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 18, -61, 18 up holding minecraft:air -> Pass[]
+[07:55:05] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 16.5 -60 8.5 180 60 -> 1 Teleported Dev to 16.500000, -60.000000, 8.500000
+[07:55:05] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 0 -60 6 netheragriculture:azure_melon -> 1 Test passed
+[07:55:05] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept azure_melon (execute if block 0 -60 6 netheragriculture:azure_melon -> 1 Test passed)
+[07:55:05] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 2 -60 6 netheragriculture:black_furnace -> 1 Test passed
+[07:55:05] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept black_furnace (execute if block 2 -60 6 netheragriculture:black_furnace -> 1 Test passed)
+[07:55:05] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 4 -60 6 netheragriculture:crimson_crate -> 1 Test passed
+[07:55:05] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept crimson_crate (execute if block 4 -60 6 netheragriculture:crimson_crate -> 1 Test passed)
+[07:55:06] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 6 -60 6 netheragriculture:crimson_crate_of_blaze_fruit -> 1 Test passed
+[07:55:06] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept crimson_crate_of_blaze_fruit (execute if block 6 -60 6 netheragriculture:crimson_crate_of_blaze_fruit -> 1 Test passed)
+[07:55:06] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 8 -60 6 netheragriculture:crimson_crate_of_blazing_golden_lothun -> 1 Test passed
+[07:55:06] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept crimson_crate_of_blazing_golden_lothun (execute if block 8 -60 6 netheragriculture:crimson_crate_of_blazing_golden_lothun -> 1 Test passed)
+[07:55:06] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 10 -60 6 netheragriculture:crimson_crate_of_crimson_berries -> 1 Test passed
+[07:55:06] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept crimson_crate_of_crimson_berries (execute if block 10 -60 6 netheragriculture:crimson_crate_of_crimson_berries -> 1 Test passed)
+[07:55:06] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 12 -60 6 netheragriculture:crimson_crate_of_lothun -> 1 Test passed
+[07:55:06] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept crimson_crate_of_lothun (execute if block 12 -60 6 netheragriculture:crimson_crate_of_lothun -> 1 Test passed)
+[07:55:06] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 14 -60 6 netheragriculture:crimson_crate_of_sinful_eyes -> 1 Test passed
+[07:55:06] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept crimson_crate_of_sinful_eyes (execute if block 14 -60 6 netheragriculture:crimson_crate_of_sinful_eyes -> 1 Test passed)
+[07:55:06] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 16 -60 6 netheragriculture:crimson_crate_of_warped_berries -> 1 Test passed
+[07:55:06] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept crimson_crate_of_warped_berries (execute if block 16 -60 6 netheragriculture:crimson_crate_of_warped_berries -> 1 Test passed)
+[07:55:06] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 18 -60 6 netheragriculture:glowing_button -> 1 Test passed
+[07:55:06] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept glowing_button (execute if block 18 -60 6 netheragriculture:glowing_button -> 1 Test passed)
+[07:55:06] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 20 -60 6 netheragriculture:glowing_crate -> 1 Test passed
+[07:55:06] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept glowing_crate (execute if block 20 -60 6 netheragriculture:glowing_crate -> 1 Test passed)
+[07:55:06] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 22 -60 6 netheragriculture:glowing_crate_of_blaze_fruit -> 1 Test passed
+[07:55:06] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept glowing_crate_of_blaze_fruit (execute if block 22 -60 6 netheragriculture:glowing_crate_of_blaze_fruit -> 1 Test passed)
+[07:55:06] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 24 -60 6 netheragriculture:glowing_crate_of_blazing_golden_lothun -> 1 Test passed
+[07:55:06] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept glowing_crate_of_blazing_golden_lothun (execute if block 24 -60 6 netheragriculture:glowing_crate_of_blazing_golden_lothun -> 1 Test passed)
+[07:55:06] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 26 -60 6 netheragriculture:glowing_crate_of_crimson_berries -> 1 Test passed
+[07:55:06] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept glowing_crate_of_crimson_berries (execute if block 26 -60 6 netheragriculture:glowing_crate_of_crimson_berries -> 1 Test passed)
+[07:55:06] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 28 -60 6 netheragriculture:glowing_crate_of_lothun -> 1 Test passed
+[07:55:06] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept glowing_crate_of_lothun (execute if block 28 -60 6 netheragriculture:glowing_crate_of_lothun -> 1 Test passed)
+[07:55:06] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 30 -60 6 netheragriculture:glowing_crate_of_sinful_eyes -> 1 Test passed
+[07:55:06] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept glowing_crate_of_sinful_eyes (execute if block 30 -60 6 netheragriculture:glowing_crate_of_sinful_eyes -> 1 Test passed)
+[07:55:06] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 16.5 -60 12.5 180 60 -> 1 Teleported Dev to 16.500000, -60.000000, 12.500000
+[07:55:07] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 0 -60 10 netheragriculture:glowing_crate_of_warped_berries -> 1 Test passed
+[07:55:07] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept glowing_crate_of_warped_berries (execute if block 0 -60 10 netheragriculture:glowing_crate_of_warped_berries -> 1 Test passed)
+[07:55:07] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 2 -60 10 netheragriculture:glowing_door -> 1 Test passed
+[07:55:07] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept glowing_door (execute if block 2 -60 10 netheragriculture:glowing_door -> 1 Test passed)
+[07:55:07] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 4 -60 10 netheragriculture:glowing_fence -> 1 Test passed
+[07:55:07] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept glowing_fence (execute if block 4 -60 10 netheragriculture:glowing_fence -> 1 Test passed)
+[07:55:07] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 6 -60 10 netheragriculture:glowing_fence_gate -> 1 Test passed
+[07:55:07] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept glowing_fence_gate (execute if block 6 -60 10 netheragriculture:glowing_fence_gate -> 1 Test passed)
+[07:55:07] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 8 -60 10 netheragriculture:glowing_hanging_sign -> 1 Test passed
+[07:55:07] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept glowing_hanging_sign (execute if block 8 -60 10 netheragriculture:glowing_hanging_sign -> 1 Test passed)
+[07:55:07] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 10 -60 10 netheragriculture:glowing_hyphae -> 1 Test passed
+[07:55:07] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept glowing_hyphae (execute if block 10 -60 10 netheragriculture:glowing_hyphae -> 1 Test passed)
+[07:55:07] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 12 -60 10 netheragriculture:glowing_planks -> 1 Test passed
+[07:55:07] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept glowing_planks (execute if block 12 -60 10 netheragriculture:glowing_planks -> 1 Test passed)
+[07:55:07] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 14 -60 10 netheragriculture:glowing_pressure_plate -> 1 Test passed
+[07:55:07] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept glowing_pressure_plate (execute if block 14 -60 10 netheragriculture:glowing_pressure_plate -> 1 Test passed)
+[07:55:07] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 16 -60 10 netheragriculture:glowing_sign -> 1 Test passed
+[07:55:07] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept glowing_sign (execute if block 16 -60 10 netheragriculture:glowing_sign -> 1 Test passed)
+[07:55:07] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 18 -60 10 netheragriculture:glowing_slab -> 1 Test passed
+[07:55:07] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept glowing_slab (execute if block 18 -60 10 netheragriculture:glowing_slab -> 1 Test passed)
+[07:55:07] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 20 -60 10 netheragriculture:glowing_stairs -> 1 Test passed
+[07:55:07] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept glowing_stairs (execute if block 20 -60 10 netheragriculture:glowing_stairs -> 1 Test passed)
+[07:55:07] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 22 -60 10 netheragriculture:glowing_trapdoor -> 1 Test passed
+[07:55:07] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept glowing_trapdoor (execute if block 22 -60 10 netheragriculture:glowing_trapdoor -> 1 Test passed)
+[07:55:07] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 24 -60 10 netheragriculture:glowing_wart_block -> 1 Test passed
+[07:55:07] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept glowing_wart_block (execute if block 24 -60 10 netheragriculture:glowing_wart_block -> 1 Test passed)
+[07:55:07] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 26 -60 10 netheragriculture:small_crimson_crate -> 1 Test passed
+[07:55:07] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept small_crimson_crate (execute if block 26 -60 10 netheragriculture:small_crimson_crate -> 1 Test passed)
+[07:55:07] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 28 -60 10 netheragriculture:small_crimson_crate_of_blaze_fruit -> 1 Test passed
+[07:55:07] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept small_crimson_crate_of_blaze_fruit (execute if block 28 -60 10 netheragriculture:small_crimson_crate_of_blaze_fruit -> 1 Test passed)
+[07:55:07] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 30 -60 10 netheragriculture:small_crimson_crate_of_blazing_golden_lothun -> 1 Test passed
+[07:55:07] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept small_crimson_crate_of_blazing_golden_lothun (execute if block 30 -60 10 netheragriculture:small_crimson_crate_of_blazing_golden_lothun -> 1 Test passed)
+[07:55:07] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 16.5 -60 16.5 180 60 -> 1 Teleported Dev to 16.500000, -60.000000, 16.500000
+[07:55:08] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 0 -60 14 netheragriculture:small_crimson_crate_of_crimson_berries -> 1 Test passed
+[07:55:08] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept small_crimson_crate_of_crimson_berries (execute if block 0 -60 14 netheragriculture:small_crimson_crate_of_crimson_berries -> 1 Test passed)
+[07:55:08] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 2 -60 14 netheragriculture:small_crimson_crate_of_lothun -> 1 Test passed
+[07:55:08] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept small_crimson_crate_of_lothun (execute if block 2 -60 14 netheragriculture:small_crimson_crate_of_lothun -> 1 Test passed)
+[07:55:08] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 4 -60 14 netheragriculture:small_crimson_crate_of_sinful_eyes -> 1 Test passed
+[07:55:08] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept small_crimson_crate_of_sinful_eyes (execute if block 4 -60 14 netheragriculture:small_crimson_crate_of_sinful_eyes -> 1 Test passed)
+[07:55:08] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 6 -60 14 netheragriculture:small_crimson_crate_of_warped_berries -> 1 Test passed
+[07:55:08] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept small_crimson_crate_of_warped_berries (execute if block 6 -60 14 netheragriculture:small_crimson_crate_of_warped_berries -> 1 Test passed)
+[07:55:08] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 8 -60 14 netheragriculture:small_glowing_crate -> 1 Test passed
+[07:55:08] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept small_glowing_crate (execute if block 8 -60 14 netheragriculture:small_glowing_crate -> 1 Test passed)
+[07:55:08] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 10 -60 14 netheragriculture:small_glowing_crate_of_blaze_fruit -> 1 Test passed
+[07:55:08] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept small_glowing_crate_of_blaze_fruit (execute if block 10 -60 14 netheragriculture:small_glowing_crate_of_blaze_fruit -> 1 Test passed)
+[07:55:08] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 12 -60 14 netheragriculture:small_glowing_crate_of_blazing_golden_lothun -> 1 Test passed
+[07:55:08] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept small_glowing_crate_of_blazing_golden_lothun (execute if block 12 -60 14 netheragriculture:small_glowing_crate_of_blazing_golden_lothun -> 1 Test passed)
+[07:55:08] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 14 -60 14 netheragriculture:small_glowing_crate_of_crimson_berries -> 1 Test passed
+[07:55:08] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept small_glowing_crate_of_crimson_berries (execute if block 14 -60 14 netheragriculture:small_glowing_crate_of_crimson_berries -> 1 Test passed)
+[07:55:08] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 16 -60 14 netheragriculture:small_glowing_crate_of_lothun -> 1 Test passed
+[07:55:08] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept small_glowing_crate_of_lothun (execute if block 16 -60 14 netheragriculture:small_glowing_crate_of_lothun -> 1 Test passed)
+[07:55:08] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 18 -60 14 netheragriculture:small_glowing_crate_of_sinful_eyes -> 1 Test passed
+[07:55:08] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept small_glowing_crate_of_sinful_eyes (execute if block 18 -60 14 netheragriculture:small_glowing_crate_of_sinful_eyes -> 1 Test passed)
+[07:55:08] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 20 -60 14 netheragriculture:small_glowing_crate_of_warped_berries -> 1 Test passed
+[07:55:08] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept small_glowing_crate_of_warped_berries (execute if block 20 -60 14 netheragriculture:small_glowing_crate_of_warped_berries -> 1 Test passed)
+[07:55:08] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 22 -60 14 netheragriculture:small_warped_crate -> 1 Test passed
+[07:55:08] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept small_warped_crate (execute if block 22 -60 14 netheragriculture:small_warped_crate -> 1 Test passed)
+[07:55:08] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 24 -60 14 netheragriculture:small_warped_crate_of_blaze_fruit -> 1 Test passed
+[07:55:08] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept small_warped_crate_of_blaze_fruit (execute if block 24 -60 14 netheragriculture:small_warped_crate_of_blaze_fruit -> 1 Test passed)
+[07:55:08] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 26 -60 14 netheragriculture:small_warped_crate_of_blazing_golden_lothun -> 1 Test passed
+[07:55:08] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept small_warped_crate_of_blazing_golden_lothun (execute if block 26 -60 14 netheragriculture:small_warped_crate_of_blazing_golden_lothun -> 1 Test passed)
+[07:55:08] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 28 -60 14 netheragriculture:small_warped_crate_of_crimson_berries -> 1 Test passed
+[07:55:08] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept small_warped_crate_of_crimson_berries (execute if block 28 -60 14 netheragriculture:small_warped_crate_of_crimson_berries -> 1 Test passed)
+[07:55:08] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 30 -60 14 netheragriculture:small_warped_crate_of_lothun -> 1 Test passed
+[07:55:08] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept small_warped_crate_of_lothun (execute if block 30 -60 14 netheragriculture:small_warped_crate_of_lothun -> 1 Test passed)
+[07:55:09] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 16.5 -60 20.5 180 60 -> 1 Teleported Dev to 16.500000, -60.000000, 20.500000
+[07:55:09] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 0 -60 18 netheragriculture:small_warped_crate_of_sinful_eyes -> 1 Test passed
+[07:55:09] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept small_warped_crate_of_sinful_eyes (execute if block 0 -60 18 netheragriculture:small_warped_crate_of_sinful_eyes -> 1 Test passed)
+[07:55:09] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 2 -60 18 netheragriculture:small_warped_crate_of_warped_berries -> 1 Test passed
+[07:55:09] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept small_warped_crate_of_warped_berries (execute if block 2 -60 18 netheragriculture:small_warped_crate_of_warped_berries -> 1 Test passed)
+[07:55:09] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 4 -60 18 netheragriculture:stripped_glowing_hyphae -> 1 Test passed
+[07:55:09] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept stripped_glowing_hyphae (execute if block 4 -60 18 netheragriculture:stripped_glowing_hyphae -> 1 Test passed)
+[07:55:09] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 6 -60 18 netheragriculture:warped_crate -> 1 Test passed
+[07:55:09] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept warped_crate (execute if block 6 -60 18 netheragriculture:warped_crate -> 1 Test passed)
+[07:55:09] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 8 -60 18 netheragriculture:warped_crate_of_blaze_fruit -> 1 Test passed
+[07:55:09] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept warped_crate_of_blaze_fruit (execute if block 8 -60 18 netheragriculture:warped_crate_of_blaze_fruit -> 1 Test passed)
+[07:55:09] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 10 -60 18 netheragriculture:warped_crate_of_blazing_golden_lothun -> 1 Test passed
+[07:55:09] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept warped_crate_of_blazing_golden_lothun (execute if block 10 -60 18 netheragriculture:warped_crate_of_blazing_golden_lothun -> 1 Test passed)
+[07:55:09] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 12 -60 18 netheragriculture:warped_crate_of_crimson_berries -> 1 Test passed
+[07:55:09] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept warped_crate_of_crimson_berries (execute if block 12 -60 18 netheragriculture:warped_crate_of_crimson_berries -> 1 Test passed)
+[07:55:09] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 14 -60 18 netheragriculture:warped_crate_of_lothun -> 1 Test passed
+[07:55:09] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept warped_crate_of_lothun (execute if block 14 -60 18 netheragriculture:warped_crate_of_lothun -> 1 Test passed)
+[07:55:09] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 16 -60 18 netheragriculture:warped_crate_of_sinful_eyes -> 1 Test passed
+[07:55:09] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept warped_crate_of_sinful_eyes (execute if block 16 -60 18 netheragriculture:warped_crate_of_sinful_eyes -> 1 Test passed)
+[07:55:09] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 18 -60 18 netheragriculture:warped_crate_of_warped_berries -> 1 Test passed
+[07:55:09] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS placed and kept warped_crate_of_warped_berries (execute if block 18 -60 18 netheragriculture:warped_crate_of_warped_berries -> 1 Test passed)
+[07:55:09] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:55:09] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST --- --- every menu (1)
+[07:55:09] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /setblock 0 -60 -8 netheragriculture:black_furnace -> 1 Changed the block at 0, -60, -8
+[07:55:10] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 0.5 -60 -6.5 180 40 -> 1 Teleported Dev to 0.500000, -60.000000, -6.500000
+[07:55:10] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:55:10] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 0, -60, -8 south holding minecraft:air -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:55:11] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST --- menu black_furnace (id not checked)
+[07:55:11] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST menu netheragriculture:black_furnace id 23: 0(c0)=0xminecraft:air 1(c1)=0xminecraft:air 2(c2)=0xminecraft:air
+[07:55:11] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST --- --- survival loop
+[07:55:11] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 0.5 -60 2.5 180 30 -> 1 Teleported Dev to 0.500000, -60.000000, 2.500000
+[07:55:11] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:55:11] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /difficulty normal -> 0 The difficulty did not change; it is already set to Normal
+[07:55:11] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /weather clear -> -1 Set the weather to clear
+[07:55:11] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /time set noon -> 30000 Set minecraft:overworld to time marker minecraft:noon
+[07:55:12] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST --- --- till crimson nylium and plant crimson berries
+[07:55:12] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:55:12] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 80 -60 76 0 0 -> 1 Teleported Dev to 80.500000, -60.000000, 76.500000
+[07:55:12] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /setblock 80 -61 80 minecraft:crimson_nylium -> 1 Changed the block at 80, -61, 80
+[07:55:13] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xminecraft:iron_hoe
+[07:55:13] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 80, -61, 80 up holding minecraft:iron_hoe -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:55:14] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if block 80 -61 80 netheragriculture:crimson_farmland -> 1 Test passed
+[07:55:14] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS hoe tills crimson nylium (execute if block 80 -61 80 netheragriculture:crimson_farmland -> 1 Test passed)
+[07:55:14] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:55:14] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 4xnetheragriculture:crimson_berry_seeds
+[07:55:14] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 80, -61, 80 up holding netheragriculture:crimson_berry_seeds -> Success[swingSource=CLIENT, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:55:15] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST use 80, -61, 80 up: server placed netheragriculture:crimson_berry_seeds (held 4 -> 3)
+[07:55:15] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute unless block 80 -60 80 minecraft:air -> 1 Test passed
+[07:55:15] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS berries planted (execute unless block 80 -60 80 minecraft:air -> 1 Test passed)
+[07:55:15] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /data get block 80 -60 80 -> 0 The target block is not a block entity
+[07:55:15] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST --- --- survival basics
+[07:55:16] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /effect give @a minecraft:hunger 3 50 -> 1 Applied effect Hunger to Dev
+[07:55:16] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 8xnetheragriculture:crimson_berry
+[07:55:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST useair holding netheragriculture:crimson_berry_seeds -> Pass[]
+[07:55:22] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST --- --- Blaze Flight on a survival player
+[07:55:22] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /gamemode survival @a -> 0 
+[07:55:22] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 11 Removed 11 item(s) from player Dev
+[07:55:22] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /effect give @a minecraft:fire_resistance 60 0 -> 1 Applied effect Fire Resistance to Dev
+[07:55:22] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /effect give @a netheragriculture:blaze_flight 5 0 -> 1 Applied effect Blaze Flight to Dev
+[07:55:24] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /effect clear @a netheragriculture:blaze_flight -> 1 Removed effect Blaze Flight from Dev
+[07:55:26] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if entity @a[gamemode=survival] -> 1 Test passed. Count: 1
+[07:55:26] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS player still in survival after Blaze Flight (execute if entity @a[gamemode=survival] -> 1 Test passed. Count: 1)
+[07:55:26] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST --- --- Warp draws an enderman
+[07:55:26] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 80 -60 76 0 0 -> 1 Teleported Dev to 80.500000, -60.000000, 76.500000
+[07:55:26] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /effect give @a minecraft:resistance 60 4 -> 1 Applied effect Resistance to Dev
+[07:55:26] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /effect give @a netheragriculture:warp 60 0 -> 1 Applied effect Warp to Dev
+[07:55:26] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /summon minecraft:enderman 80 -60 70 -> 1 Summoned new Enderman
+[07:55:29] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute if entity @e[type=minecraft:enderman] -> 1 Test passed. Count: 1
+[07:55:29] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS enderman there (execute if entity @e[type=minecraft:enderman] -> 1 Test passed. Count: 1)
+[07:55:29] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute as @e[type=minecraft:enderman] on target if entity @s[type=minecraft:player] -> 1 Test passed. Count: 1
+[07:55:29] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST PASS enderman targets the Warp player (execute as @e[type=minecraft:enderman] on target if entity @s[type=minecraft:player] -> 1 Test passed. Count: 1)
+[07:55:29] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /kill @e[type=minecraft:enderman] -> 1 Killed Enderman
+[07:55:29] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /effect clear @a -> 1 Removed every effect from Dev
+[07:55:29] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST --- --- every item used (30)
+[07:55:29] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 0.5 -60 90.5 180 30 -> 1 Teleported Dev to 0.500000, -60.000000, 90.500000
+[07:55:30] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:55:30] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:azure_melon_jelly
+[07:55:31] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST useair holding netheragriculture:azure_melon_jelly -> Success[swingSource=NONE, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:55:31] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:55:32] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:azure_melon_puree
+[07:55:32] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST useair holding netheragriculture:azure_melon_puree -> Success[swingSource=NONE, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:55:33] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:55:33] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:azure_melon_slice
+[07:55:33] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST useair holding netheragriculture:azure_melon_slice -> Fail[]
+[07:55:34] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:55:34] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:blaze_cream_soup
+[07:55:34] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST useair holding netheragriculture:blaze_cream_soup -> Success[swingSource=NONE, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:55:35] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:55:35] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:blaze_fruit
+[07:55:36] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST useair holding netheragriculture:blaze_fruit -> Fail[]
+[07:55:36] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:55:36] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:blazing_blend
+[07:55:37] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST useair holding netheragriculture:blazing_blend -> Success[swingSource=NONE, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:55:37] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:55:38] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:blazing_gold_ingot
+[07:55:38] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST useair holding netheragriculture:blazing_gold_ingot -> Pass[]
+[07:55:39] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:55:39] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:blazing_gold_nugget
+[07:55:39] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST useair holding netheragriculture:blazing_gold_nugget -> Pass[]
+[07:55:40] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:55:40] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:blazing_golden_lothun
+[07:55:40] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST useair holding netheragriculture:blazing_golden_lothun -> Success[swingSource=NONE, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:55:41] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:55:41] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:cooked_hoglin_meat
+[07:55:42] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST useair holding netheragriculture:cooked_hoglin_meat -> Fail[]
+[07:55:42] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:55:42] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:cooked_strider_leg
+[07:55:43] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST useair holding netheragriculture:cooked_strider_leg -> Fail[]
+[07:55:43] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:55:44] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:crimson_berry
+[07:55:44] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST useair holding netheragriculture:crimson_berry -> Fail[]
+[07:55:45] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:55:45] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:crimson_berry_jam
+[07:55:45] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST useair holding netheragriculture:crimson_berry_jam -> Success[swingSource=NONE, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:55:46] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:55:46] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:crushed_crimson_roots
+[07:55:46] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST useair holding netheragriculture:crushed_crimson_roots -> Pass[]
+[07:55:47] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:55:47] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:crushed_nether_roots
+[07:55:48] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST useair holding netheragriculture:crushed_nether_roots -> Pass[]
+[07:55:48] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:55:48] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:crushed_warped_roots
+[07:55:49] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST useair holding netheragriculture:crushed_warped_roots -> Pass[]
+[07:55:49] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:55:49] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:glazed_hoglin_meat
+[07:55:50] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST useair holding netheragriculture:glazed_hoglin_meat -> Success[swingSource=NONE, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:55:51] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:55:51] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:glowing_mushroom_stew
+[07:55:51] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST useair holding netheragriculture:glowing_mushroom_stew -> Fail[]
+[07:55:52] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:55:52] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:hoglin_meat
+[07:55:52] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST useair holding netheragriculture:hoglin_meat -> Fail[]
+[07:55:53] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:55:53] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:mortofruct_half
+[07:55:54] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST useair holding netheragriculture:mortofruct_half -> Fail[]
+[07:55:54] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:55:54] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:nether_barbecue_on_a_stick
+[07:55:55] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST useair holding netheragriculture:nether_barbecue_on_a_stick -> Fail[]
+[07:55:55] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:55:55] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:nether_berry_jelly
+[07:55:56] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST useair holding netheragriculture:nether_berry_jelly -> Success[swingSource=NONE, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:55:57] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:55:57] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:nether_fruit_salad
+[07:55:57] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST useair holding netheragriculture:nether_fruit_salad -> Success[swingSource=NONE, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:55:58] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:55:58] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:nether_mushroom_stew
+[07:55:58] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST useair holding netheragriculture:nether_mushroom_stew -> Fail[]
+[07:55:59] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:55:59] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:nether_pork_roast
+[07:56:00] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST useair holding netheragriculture:nether_pork_roast -> Success[swingSource=NONE, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:56:00] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:00] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:strider_leg
+[07:56:01] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST useair holding netheragriculture:strider_leg -> Fail[]
+[07:56:01] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:02] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:strider_treat
+[07:56:02] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST useair holding netheragriculture:strider_treat -> Pass[]
+[07:56:03] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:03] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:strider_with_vegetables
+[07:56:03] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST useair holding netheragriculture:strider_with_vegetables -> Success[swingSource=NONE, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:56:04] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:04] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:warped_berry
+[07:56:04] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST useair holding netheragriculture:warped_berry -> Fail[]
+[07:56:05] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:05] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST give 1xnetheragriculture:warped_berry_jam
+[07:56:06] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST useair holding netheragriculture:warped_berry_jam -> Success[swingSource=NONE, itemContext=ItemContext[wasItemInteraction=true, heldItemTransformedTo=null]]
+[07:56:06] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:06] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /difficulty normal -> 0 The difficulty did not change; it is already set to Normal
+[07:56:06] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST --- --- every spawn egg used (0)
+[07:56:06] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:56:06] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST --- --- every entity spawned and briefly fought (0)
+[07:56:07] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 0.5 -60 150.5 180 30 -> 1 Teleported Dev to 0.500000, -60.000000, 150.500000
+[07:56:12] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -6 -61 144 6 -61 156 minecraft:stone -> 169 Successfully filled 169 block(s)
+[07:56:12] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /fill -6 -60 144 6 -54 156 minecraft:air -> 0 No blocks were filled
+[07:56:12] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /execute at @p run kill @e[type=!minecraft:player,distance=..30] -> 0 
+[07:56:12] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:56:12] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST --- --- every structure placed (0)
+[07:56:12] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 0.5 -60 210.5 180 30 -> 1 Teleported Dev to 0.500000, -60.000000, 210.500000
+[07:56:14] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST --- --- every loot table rolled (86)
+[07:56:14] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /tp @a 0.5 -60 2.5 180 30 -> 1 Teleported Dev to 0.500000, -60.000000, 2.500000
+[07:56:15] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/attached_azure_melon_stem -> 1 Dropped 1 [Azure Melon Seeds]
+[07:56:15] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:15] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/azure_melon -> 1 Dropped 1 [Azure Melon Slice]
+[07:56:15] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:15] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/azure_melon_crop -> 1 Dropped 1 [Azure Melon Slice]
+[07:56:15] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:15] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/azure_melon_stem -> 1 Dropped 1 [Azure Melon Seeds]
+[07:56:15] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:15] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/black_furnace -> 1 Dropped 1 [Black Furnace]
+[07:56:15] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:15] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/blaze_fruit -> 1 Dropped 1 [Blaze Fruit Seed]
+[07:56:15] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:15] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/crimson_berry_roots -> 1 Dropped 1 [Crimson Berry Seeds]
+[07:56:15] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:15] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/crimson_berry_sprouts -> 1 Dropped 1 [Crimson Berry Seeds]
+[07:56:15] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:15] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/crimson_crate -> 1 Dropped 1 [Crimson Crate]
+[07:56:15] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:16] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/crimson_crate_of_blaze_fruit -> 1 Dropped 1 [Crimson Crate of Blaze Fruit]
+[07:56:16] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:16] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/crimson_crate_of_blazing_golden_lothun -> 1 Dropped 1 [Crimson Crate of Blazing Golden Lothun]
+[07:56:16] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:16] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/crimson_crate_of_crimson_berries -> 1 Dropped 1 [Crimson Crate of Crimson Berries]
+[07:56:16] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:16] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/crimson_crate_of_lothun -> 1 Dropped 1 [Crimson Crate of Lothun]
+[07:56:16] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:16] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/crimson_crate_of_sinful_eyes -> 1 Dropped 1 [Crimson Crate of Sinful Eyes]
+[07:56:16] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:16] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/crimson_crate_of_warped_berries -> 1 Dropped 1 [Crimson Crate of Warped Berries]
+[07:56:16] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:16] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/crimson_farmland -> 1 Dropped 1 [Netherrack]
+[07:56:16] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:16] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/dead_vines -> 0 Dropped 0 items
+[07:56:16] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:56:16] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/glowing_button -> 1 Dropped 1 [Glowing Button]
+[07:56:16] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:16] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/glowing_crate -> 1 Dropped 1 [Glowing Crate]
+[07:56:16] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:17] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/glowing_crate_of_blaze_fruit -> 1 Dropped 1 [Glowing Crate of Blaze Fruit]
+[07:56:17] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:17] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/glowing_crate_of_blazing_golden_lothun -> 1 Dropped 1 [Glowing Crate of Blazing Golden Lothun]
+[07:56:17] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:17] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/glowing_crate_of_crimson_berries -> 1 Dropped 1 [Glowing Crate of Crimson Berries]
+[07:56:17] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:17] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/glowing_crate_of_lothun -> 1 Dropped 1 [Glowing Crate of Lothun]
+[07:56:17] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:17] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/glowing_crate_of_sinful_eyes -> 1 Dropped 1 [Glowing Crate of Sinful Eyes]
+[07:56:17] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:17] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/glowing_crate_of_warped_berries -> 1 Dropped 1 [Glowing Crate of Warped Berries]
+[07:56:17] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:17] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/glowing_door -> 0 Dropped 0 items
+[07:56:17] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:56:17] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/glowing_fence -> 1 Dropped 1 [Glowing Fence]
+[07:56:17] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:17] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/glowing_fence_gate -> 1 Dropped 1 [Glowing Fence Gate]
+[07:56:17] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:17] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/glowing_fungus -> 1 Dropped 1 [Glowing Fungus]
+[07:56:17] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:18] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/glowing_hanging_sign -> 1 Dropped 1 [Glowing Hanging Sign]
+[07:56:18] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:18] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/glowing_hyphae -> 1 Dropped 1 [Glowing Hyphae]
+[07:56:18] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:18] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/glowing_planks -> 1 Dropped 1 [Glowing Planks]
+[07:56:18] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:18] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/glowing_pressure_plate -> 1 Dropped 1 [Glowing Pressure Plate]
+[07:56:18] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:18] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/glowing_sign -> 1 Dropped 1 [Glowing Sign]
+[07:56:18] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:18] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/glowing_slab -> 1 Dropped 1 [Glowing Slab]
+[07:56:18] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:18] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/glowing_spores -> 0 Dropped 0 items
+[07:56:18] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:56:18] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/glowing_stairs -> 1 Dropped 1 [Glowing Stairs]
+[07:56:18] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:18] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/glowing_stem -> 1 Dropped 1 [Glowing Stem]
+[07:56:18] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:18] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/glowing_trapdoor -> 1 Dropped 1 [Glowing Trapdoor]
+[07:56:18] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:18] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/glowing_wart_block -> 1 Dropped 1 [Glowing Wart Block]
+[07:56:19] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:19] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/lothuns -> 1 Dropped 1 [Lothun]
+[07:56:19] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:19] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/mortofruct -> 1 Dropped 1 [Mortofruct Half]
+[07:56:19] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:19] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/nether_roots -> 0 Dropped 0 items
+[07:56:19] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:56:19] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/sinful_eyes -> 1 Dropped 1 [Sinful Eyes]
+[07:56:19] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:19] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/small_crimson_crate -> 1 Dropped 1 [Small Crimson Crate]
+[07:56:19] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:19] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/small_crimson_crate_of_blaze_fruit -> 1 Dropped 1 [Small Crimson Crate of Blaze Fruit]
+[07:56:19] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:19] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/small_crimson_crate_of_blazing_golden_lothun -> 1 Dropped 1 [Small Crimson Crate of Blazing Golden Lothun]
+[07:56:19] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:19] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/small_crimson_crate_of_crimson_berries -> 1 Dropped 1 [Small Crimson Crate of Crimson Berries]
+[07:56:19] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:19] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/small_crimson_crate_of_lothun -> 1 Dropped 1 [Small Crimson Crate of Lothun]
+[07:56:19] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:19] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/small_crimson_crate_of_sinful_eyes -> 1 Dropped 1 [Small Crimson Crate of Sinful Eyes]
+[07:56:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/small_crimson_crate_of_warped_berries -> 1 Dropped 1 [Small Crimson Crate of Warped Berries]
+[07:56:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/small_glowing_crate -> 1 Dropped 1 [Small Glowing Crate]
+[07:56:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/small_glowing_crate_of_blaze_fruit -> 1 Dropped 1 [Small Glowing Crate of Blaze Fruit]
+[07:56:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/small_glowing_crate_of_blazing_golden_lothun -> 1 Dropped 1 [Small Glowing Crate of Blazing Golden Lothun]
+[07:56:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/small_glowing_crate_of_crimson_berries -> 1 Dropped 1 [Small Glowing Crate of Crimson Berries]
+[07:56:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/small_glowing_crate_of_lothun -> 1 Dropped 1 [Small Glowing Crate of Lothun]
+[07:56:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/small_glowing_crate_of_sinful_eyes -> 1 Dropped 1 [Small Glowing Crate of Sinful Eyes]
+[07:56:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/small_glowing_crate_of_warped_berries -> 1 Dropped 1 [Small Glowing Crate of Warped Berries]
+[07:56:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/small_warped_crate -> 1 Dropped 1 [Small Warped Crate]
+[07:56:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:20] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/small_warped_crate_of_blaze_fruit -> 1 Dropped 1 [Small Warped Crate of Blaze Fruit]
+[07:56:21] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:21] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/small_warped_crate_of_blazing_golden_lothun -> 1 Dropped 1 [Small Warped Crate of Blazing Golden Lothun]
+[07:56:21] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:21] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/small_warped_crate_of_crimson_berries -> 1 Dropped 1 [Small Warped Crate of Crimson Berries]
+[07:56:21] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:21] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/small_warped_crate_of_lothun -> 1 Dropped 1 [Small Warped Crate of Lothun]
+[07:56:21] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:21] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/small_warped_crate_of_sinful_eyes -> 1 Dropped 1 [Small Warped Crate of Sinful Eyes]
+[07:56:21] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:21] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/small_warped_crate_of_warped_berries -> 1 Dropped 1 [Small Warped Crate of Warped Berries]
+[07:56:21] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:21] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/stripped_glowing_hyphae -> 1 Dropped 1 [Stripped Glowing Hyphae]
+[07:56:21] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:21] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/stripped_glowing_stem -> 1 Dropped 1 [Stripped Glowing Stem]
+[07:56:21] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:21] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/tall_crimson_roots -> 0 Dropped 0 items
+[07:56:21] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:56:21] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/tall_warped_roots -> 0 Dropped 0 items
+[07:56:21] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 0 No items were found on player Dev
+[07:56:21] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/warped_berry_roots -> 1 Dropped 1 [Warped Berry Seeds]
+[07:56:22] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:22] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/warped_berry_sprouts -> 1 Dropped 1 [Warped Berry Seeds]
+[07:56:22] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:22] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/warped_crate -> 1 Dropped 1 [Warped Crate]
+[07:56:22] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:22] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/warped_crate_of_blaze_fruit -> 1 Dropped 1 [Warped Crate of Blaze Fruit]
+[07:56:22] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:22] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/warped_crate_of_blazing_golden_lothun -> 1 Dropped 1 [Warped Crate of Blazing Golden Lothun]
+[07:56:22] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:22] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/warped_crate_of_crimson_berries -> 1 Dropped 1 [Warped Crate of Crimson Berries]
+[07:56:22] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:22] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/warped_crate_of_lothun -> 1 Dropped 1 [Warped Crate of Lothun]
+[07:56:22] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:22] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/warped_crate_of_sinful_eyes -> 1 Dropped 1 [Warped Crate of Sinful Eyes]
+[07:56:22] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:22] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/warped_crate_of_warped_berries -> 1 Dropped 1 [Warped Crate of Warped Berries]
+[07:56:22] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:22] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/warped_farmland -> 1 Dropped 1 [Netherrack]
+[07:56:22] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:22] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/wild_azure_melon -> 1 Dropped 3 [Azure Melon Slice]
+[07:56:23] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 3 Removed 3 item(s) from player Dev
+[07:56:23] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/wild_lothun -> 1 Dropped 1 [Lothun]
+[07:56:23] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:23] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:blocks/wild_sinful_eyes -> 2 Dropped 2 items
+[07:56:23] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 2 Removed 2 item(s) from player Dev
+[07:56:23] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:harvest/crimson_berry -> 1 Dropped 2 [Crimson Berry]
+[07:56:23] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 2 Removed 2 item(s) from player Dev
+[07:56:23] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:harvest/warped_berry -> 1 Dropped 1 [Warped Berry]
+[07:56:23] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 1 Removed 1 item(s) from player Dev
+[07:56:23] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:modifiers/chests/nether_bridge -> 2 Dropped 2 items
+[07:56:23] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 6 Removed 6 item(s) from player Dev
+[07:56:23] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /loot give @a loot netheragriculture:modifiers/strider_leg -> 1 Dropped 2 [Raw Strider Leg]
+[07:56:23] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST /clear @a -> 2 Removed 2 item(s) from player Dev
+[07:56:23] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST --- --- end
+[07:56:23] [Render thread/INFO] [hi.PlayerScript/]: HIDDENTEST script finished: 85 pass, 0 fail
+[07:56:23] [Render thread/INFO] [hi.HiddenTest/]: HIDDENTEST script result 85 pass, 0 fail
+[07:56:23] [Render thread/INFO] [hi.HiddenTest/]: HIDDENTEST RESULT PASS (0 fail lines)
+[07:56:23] [Render thread/INFO] [hi.HiddenTest/]: HIDDENTEST done
+[07:56:23] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
+[07:56:23] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[07:56:23] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[07:56:23] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Dev lost connection: Disconnected
+[07:56:23] [Server thread/INFO] [minecraft/MinecraftServer]: Dev left the game
+[07:56:23] [Server thread/INFO] [minecraft/ServerCommonPacketListenerImpl]: Stopping singleplayer server as player logged out
+[07:56:23] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[07:56:23] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[hiddentest]'/minecraft:overworld
+[07:56:24] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[hiddentest]'/minecraft:the_nether
+[07:56:24] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[hiddentest]'/minecraft:the_end
+[07:56:24] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[07:56:24] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[07:56:24] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[07:56:24] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[07:56:24] [Render thread/INFO] [ne.ne.fm.lo.FMLLoader/]: Closing FML Loader 49d4a6d9
+[07:56:24] [Render thread/INFO] [ne.ne.fm.ModLoader/]: Clearing ModLoader
+
+[Incubating] Problems report is available at: ../NetherAgriculture_26.2/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 5m 16s
+15 actionable tasks: 2 executed, 13 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.1/userguide/configuration_cache_enabling.html
