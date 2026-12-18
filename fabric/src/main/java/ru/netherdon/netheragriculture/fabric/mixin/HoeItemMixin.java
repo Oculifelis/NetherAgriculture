@@ -24,7 +24,7 @@ public class HoeItemMixin
         Level level = useOnContext.getLevel();
         BlockPos pos = useOnContext.getClickedPos();
         BlockState state = level.getBlockState(pos);
-        BlockState newState = BlockEventHandler.hoeTill(state);
+        BlockState newState = BlockEventHandler.hoeTill(state, useOnContext);
         if (newState != null)
         {
             return Pair.of(

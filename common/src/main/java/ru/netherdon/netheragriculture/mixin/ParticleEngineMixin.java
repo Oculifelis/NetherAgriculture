@@ -24,4 +24,10 @@ public class ParticleEngineMixin
         }
     }
 
+    @Inject(method = "clearParticles", at = @At("HEAD"))
+    public void clearSourcedParticles(CallbackInfo ci)
+    {
+        SourcedParticleManager.clear();
+    }
+
 }

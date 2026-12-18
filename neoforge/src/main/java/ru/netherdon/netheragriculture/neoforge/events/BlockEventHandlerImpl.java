@@ -25,7 +25,7 @@ public final class BlockEventHandlerImpl
     {
         if (event.getItemAbility() == ItemAbilities.HOE_TILL)
         {
-            BlockState state = BlockEventHandler.hoeTill(event.getState());
+            BlockState state = BlockEventHandler.hoeTill(event.getState(), event.getContext());
             if (state != null)
             {
                 event.setFinalState(state);

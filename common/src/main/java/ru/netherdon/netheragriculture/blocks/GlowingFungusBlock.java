@@ -33,6 +33,13 @@ public class GlowingFungusBlock extends NetherFungusBlock
     }
 
     @Override
+    @SuppressWarnings("unchecked")
+    public MapCodec<NetherFungusBlock> codec()
+    {
+        return (MapCodec<NetherFungusBlock>) (MapCodec<?>) CODEC;
+    }
+
+    @Override
     public boolean isValidBonemealTarget(LevelReader levelReader, BlockPos blockPos, BlockState blockState)
     {
         BlockState blockState2 = levelReader.getBlockState(blockPos.below());

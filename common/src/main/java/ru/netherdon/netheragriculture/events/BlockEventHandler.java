@@ -2,6 +2,8 @@ package ru.netherdon.netheragriculture.events;
 
 import ru.netherdon.netheragriculture.data.CropConversions;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.ParticleUtils;
 import net.minecraft.world.item.ItemStack;
@@ -23,11 +25,21 @@ public final class BlockEventHandler
         return result == null ? null : result.defaultBlockState();
     }
 
+    /** Tilling needs a side or top click and room above, or the farmland would turn to netherrack at once. */
+    @Nullable
+    public static BlockState hoeTill(BlockState state, UseOnContext context)
+    {
+        BlockState farmland = hoeTill(state);
+        return farmland != null && context.getClickedFace() != Direction.DOWN
+            && farmland.canSurvive(context.getLevel(), context.getClickedPos()) ? farmland : null;
+    }
+
     public static boolean applyBoneMeal(BlockState state, Level level, BlockPos pos, ItemStack boneMealStack)
     {
         Block originalBlock = state.getBlock();
         DoublePlantBlock doublePlant = CropConversions.TALL_PLANTS.get(originalBlock);
-        if (doublePlant != null)
+        BlockState doublePlantState = doublePlant == null ? null : doublePlant.defaultBlockState();
+        if (doublePlantState != null && doublePlantState.canSurvive(level, pos) && level.isEmptyBlock(pos.above()))
         {
             if (level.isClientSide())
             {
@@ -35,11 +47,7 @@ public final class BlockEventHandler
             }
             else
             {
-                BlockState doublePlantState = doublePlant.defaultBlockState();
-                if (doublePlantState.canSurvive(level, pos) && level.isEmptyBlock(pos.above()))
-                {
-                    DoublePlantBlock.placeAt(level, doublePlantState, pos, 2);
-                }
+                DoublePlantBlock.placeAt(level, doublePlantState, pos, 2);
                 boneMealStack.shrink(1);
             }
 

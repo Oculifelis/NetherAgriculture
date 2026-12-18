@@ -58,6 +58,6 @@ public class ReplaceItemLootModifier extends LootModifier
     @Override
     public MapCodec<? extends IGlobalLootModifier> codec()
     {
-        return null;
+        return CODEC;
     }
 }
