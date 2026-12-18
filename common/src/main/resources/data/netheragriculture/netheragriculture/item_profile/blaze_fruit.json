@@ -4,5 +4,6 @@
     "saturation_modifier": 0.05
   },
   "burning_ticks": 60,
-  "compost_provider": "netheragriculture:compostable/chance_70"
+  "compost_provider": "netheragriculture:compostable/chance_70",
+  "fuel_provider": "netheragriculture:cooking/time_blaze_fruit"
 }

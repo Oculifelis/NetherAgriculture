@@ -141,19 +141,14 @@ public final class NALootTableModifiers
             ImmutableList<LootPoolEntryContainer> oldEntries = poolBuilder.entries.build();
             poolBuilder.entries = ImmutableList.builder();
 
-            // Quirk kept: upstream added every entry twice (the first copy was the same LootItem it then
-            // mutated), so matching entries become two copies of the replacement and the others two copies.
             for (LootPoolEntryContainer container : oldEntries)
             {
                 if (container instanceof LootItem lootItem && modifiers.containsKey(lootItem.item.value()))
                 {
-                    LootItem replaced = modifiers.get(lootItem.item.value()).modify(lootItem);
-                    poolBuilder.add(replaced);
-                    poolBuilder.add(replaced);
+                    poolBuilder.add(modifiers.get(lootItem.item.value()).modify(lootItem));
                 }
                 else
                 {
-                    poolBuilder.add(container);
                     poolBuilder.add(container);
                 }
             }

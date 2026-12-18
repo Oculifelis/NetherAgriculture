@@ -24,18 +24,22 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.component.UseRemainder;
 import net.minecraft.world.item.component.Compostable;
+import net.minecraft.world.item.component.CookingFuel;
+import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders;
 import ru.netherdon.netheragriculture.NetherAgriculture;
 import ru.netherdon.netheragriculture.items.properties.NAFood;
 
 public record ItemProfile(Optional<Meal> food, Optional<Integer> burningTicks, Optional<Identifier> container,
-                          Optional<List<Effect>> striderEffects, Optional<Identifier> compostProvider) {
+                          Optional<List<Effect>> striderEffects, Optional<Identifier> compostProvider,
+                          Optional<Identifier> fuelProvider) {
     public static final ResourceKey<Registry<ItemProfile>> REGISTRY = ResourceKey.createRegistryKey(NetherAgriculture.location("item_profile"));
     public static final Codec<ItemProfile> CODEC = RecordCodecBuilder.create(i -> i.group(
             Meal.CODEC.optionalFieldOf("food").forGetter(ItemProfile::food),
             Codec.intRange(0, Integer.MAX_VALUE).optionalFieldOf("burning_ticks").forGetter(ItemProfile::burningTicks),
             Identifier.CODEC.optionalFieldOf("container").forGetter(ItemProfile::container),
             Effect.CODEC.listOf().optionalFieldOf("strider_effects").forGetter(ItemProfile::striderEffects),
-            Identifier.CODEC.optionalFieldOf("compost_provider").forGetter(ItemProfile::compostProvider)
+            Identifier.CODEC.optionalFieldOf("compost_provider").forGetter(ItemProfile::compostProvider),
+            Identifier.CODEC.optionalFieldOf("fuel_provider").forGetter(ItemProfile::fuelProvider)
     ).apply(i, ItemProfile::new));
     private static final Map<String, ItemProfile> bundled = new ConcurrentHashMap<>();
 
@@ -94,6 +98,8 @@ public record ItemProfile(Optional<Meal> food, Optional<Integer> burningTicks, O
             });
             profile.compostProvider.ifPresent(id -> components.set(DataComponents.COMPOSTABLE,
                     new Compostable(ResourceKey.create(Registries.CONTEXT_INT_PROVIDER, id))));
+            profile.fuelProvider.ifPresent(id -> components.set(DataComponents.COOKING_FUEL,
+                    new CookingFuel(ResourceKey.create(Registries.CONTEXT_INT_PROVIDER, id), ContextFloatProviders.COOKING_DEFAULT_SPEED_MULTIPLIER)));
         });
     }
 
