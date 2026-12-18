@@ -60,6 +60,7 @@
   "block.netheragriculture.azure_melon_crop": "Azure Melon",
   "block.netheragriculture.azure_melon_stem": "Azure Melon Stem",
   "block.netheragriculture.attached_azure_melon_stem": "Azure Melon Stem",
+  "block.netheragriculture.wild_azure_melon": "Wild Azure Melon",
   "block.netheragriculture.dead_vines": "Dead Vines",
   "block.netheragriculture.sinful_eyes": "Sinful Eyes",
   "block.netheragriculture.wild_sinful_eyes": "Wild Sinful Eyes",
@@ -132,13 +133,13 @@
   "block.netheragriculture.glowing_crate_of_sinful_eyes": "Glowing Crate of Sinful Eyes",
   "block.netheragriculture.small_glowing_crate_of_sinful_eyes": "Small Glowing Crate of Sinful Eyes",
   "effect.netheragriculture.warp": "Warp",
-  "effect.netheragriculture.warp.description": "Gives a small chance to spawn an Endermite. Enderman become hostile toward the affected entity.",
-  "effect.netheragriculture.warp.desc": "Gives a small chance to spawn an Endermite.",
+  "effect.netheragriculture.warp.description": "Gives a small chance to spawn an Endermite. Endermen become hostile toward the affected entity.",
+  "effect.netheragriculture.warp.desc": "Gives a small chance to spawn an Endermite. Endermen become hostile toward the affected entity.",
   "effect.netheragriculture.blaze_flight": "Blaze Flight",
   "effect.netheragriculture.blaze_flight.description": "Gives player ability to fly and sets player on fire while flying.",
   "effect.netheragriculture.blaze_flight.desc": "Gives ability to fly and causes ignition while flying.",
   "effect.netheragriculture.internal_heat": "Internal Heat",
-  "effect.netheragriculture.internal_heat.description": "Strider affected by this effect does not suffocate outside heat sources.",
+  "effect.netheragriculture.internal_heat.description": "Striders under this effect stay warm and keep their speed away from lava.",
   "effect.netheragriculture.long_legs": "Long Legs",
   "effect.netheragriculture.long_legs.description": "Slightly increases step height.",
   "death.attack.netheragriculture.falling_mortofruct": "%s lived up to the name of the mortofruct",
@@ -197,5 +198,5 @@
   "tag.block.netheragriculture.fertile_soils.sinful_eyes": "Fertile Soils for Sinful Eyes",
   "tag.block.netheragriculture.fertile_soils.lothun": "Fertile Soils for Lothun",
   "tag.block.netheragriculture.glowing_stems": "Glowing Stems",
-  "jei.netheragriculture.info.loot_modifiers": "The default NeoForge loot modifiers add supplies to Nether Fortress chests and Strider Legs to striders. Without My Nether's Delight, they also replace porkchops from hoglins and Bastion hoglin stable chests with hoglin meat. A pack can change these loot modifiers."
+  "jei.netheragriculture.info.loot_modifiers": "By default, Nether Fortress chests get extra supplies and Striders drop Strider Legs. Without My Nether's Delight, Hoglins and Bastion hoglin stable chests also give Raw Hoglin Meat in place of porkchops. On NeoForge a data pack can change these, and on Fabric the config can turn them off."
 }

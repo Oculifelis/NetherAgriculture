@@ -48,8 +48,7 @@ public class GlowingSporesBlockMarker extends SingleQuadParticle implements ISou
     {
         if (this.isAlive())
         {
-            ItemStack stack = Minecraft.getInstance().player.getMainHandItem();
-            if (!this.sourceBlock.canInteractWith(stack))
+            if (!this.sourceBlock.canBeInspectedBy(Minecraft.getInstance().player))
             {
                 this.remove();
             }

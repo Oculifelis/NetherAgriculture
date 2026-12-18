@@ -95,7 +95,7 @@ public class GlowingSporesBlock extends Block
         // Shapes are cached before tags load, so only check a real holder here.
         if (context instanceof EntityCollisionContext entityContext
             && entityContext.getEntity() instanceof LivingEntity living
-            && this.canInteractWith(living.getMainHandItem()))
+            && this.canBeInspectedBy(living))
         {
             return super.getShape(state, level, pos, context);
         }
@@ -145,5 +145,10 @@ public class GlowingSporesBlock extends Block
     public boolean canInteractWith(ItemStack stack)
     {
         return stack.is(INSPECTION_ITEMS) || isContainer(stack);
+    }
+
+    public boolean canBeInspectedBy(@org.jetbrains.annotations.Nullable LivingEntity entity)
+    {
+        return entity != null && (this.canInteractWith(entity.getMainHandItem()) || this.canInteractWith(entity.getOffhandItem()));
     }
 }

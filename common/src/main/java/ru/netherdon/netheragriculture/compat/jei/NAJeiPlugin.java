@@ -44,6 +44,7 @@ public class NAJeiPlugin implements IModPlugin
     {
         IModPlugin.super.registerRecipeCatalysts(registration);
         registration.addCraftingStation(NetherCookingCategory.TYPE, NAItems.BLACK_FURNACE.value());
+        registration.addCraftingStation(RecipeTypes.SMELTING_FUEL, NAItems.BLACK_FURNACE.value());
     }
 
     @Override

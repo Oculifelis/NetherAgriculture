@@ -76,7 +76,7 @@ public final class ConfigScreenHelper
         } : null);
         t.setRequirement(permission::entryAvailable);
         t.setTooltip(tooltip(configValue, permission));
-        t.requireRestart(configValue.getSpec().restartType() == ModConfigSpec.RestartType.GAME);
+        t.requireRestart(configValue.getSpec().restartType() != ModConfigSpec.RestartType.NONE);
         return t;
     }
 
