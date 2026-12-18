@@ -6,11 +6,11 @@
   "client": [
     "ClientLevelMixin",
     "ClientRecipeBookMixin",
+    "LevelMixin",
     "ParticleEngineMixin",
     "ParticleGroupMixin"
   ],
   "mixins": [
-    "LevelMixin",
     "RecipeManagerMixin",
     "RecipePropertySetAccessor",
     "StriderMixin"

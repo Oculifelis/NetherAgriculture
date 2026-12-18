@@ -6,8 +6,8 @@ import ru.netherdon.netheragriculture.misc.TranslationBuilder;
 public record FabricLootModifierSettings(
     ModConfigSpec.BooleanValue striderEnabled,
     ModConfigSpec.BooleanValue hoglinEnabled,
-    ModConfigSpec.BooleanValue bastionHoglinStableEnabled,
-    ModConfigSpec.BooleanValue netherBridgeEnabled
+    ModConfigSpec.BooleanValue netherBridgeEnabled,
+    ModConfigSpec.BooleanValue bastionHoglinStableEnabled
 )
 {
     public static final boolean DEFAULT_LOOT_MODIFIER_STRIDER_LEG_ENABLED = true;

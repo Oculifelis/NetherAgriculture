@@ -11,6 +11,7 @@ import ru.netherdon.netheragriculture.data.BrewingRule;
 import ru.netherdon.netheragriculture.registries.NAPiglinBartering;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.fabricmc.fabric.api.registry.FabricPotionBrewingBuilder;
+import net.fabricmc.fabric.api.registry.FuelValueEvents;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.fml.config.ModConfig;
 import ru.netherdon.netheragriculture.NetherAgriculture;
@@ -22,6 +23,7 @@ import ru.netherdon.netheragriculture.fabric.registries.NALootTableModifiers;
 import ru.netherdon.netheragriculture.fabric.registries.NAResourceConditions;
 import ru.netherdon.netheragriculture.items.StriderTreatItem;
 import ru.netherdon.netheragriculture.registries.NABlocks;
+import ru.netherdon.netheragriculture.registries.NAItems;
 import ru.netherdon.netheragriculture.registries.NAPotions;
 
 public final class NetherAgricultureFabric implements ModInitializer
@@ -44,6 +46,8 @@ public final class NetherAgricultureFabric implements ModInitializer
         ConfigRegistry.INSTANCE.register(NetherAgriculture.ID, ModConfig.Type.COMMON, NACommonConfig.getSpec(), NACommonConfig.FILE_NAME);
 
         FabricPotionBrewingBuilder.BUILD.register(NetherBrewing::addMixes);
+        // Matches the NeoForge furnace_fuels data map.
+        FuelValueEvents.BUILD.register((builder, context) -> builder.add(NAItems.BLAZE_FRUIT.value(), 2000));
 
         UseEntityCallback.EVENT.register((player, level, hand, entity, hit) ->
         {
