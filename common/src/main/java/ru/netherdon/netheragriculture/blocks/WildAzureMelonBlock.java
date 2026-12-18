@@ -1,5 +1,9 @@
 package ru.netherdon.netheragriculture.blocks;
 
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.util.RandomSource;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.ItemStack;
@@ -33,6 +37,17 @@ public class WildAzureMelonBlock extends Block
     protected ItemStack getCloneItemStack(LevelReader levelReader, BlockPos blockPos, BlockState blockState, boolean includeData)
     {
         return NAItems.AZURE_MELON.value().getDefaultInstance();
+    }
+
+    @Override
+    protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos currentPos, Direction facing, BlockPos facingPos, BlockState facingState, RandomSource random)
+    {
+        if (facing == Direction.DOWN && !state.canSurvive(level, currentPos))
+        {
+            return Blocks.AIR.defaultBlockState();
+        }
+
+        return super.updateShape(state, level, ticks, currentPos, facing, facingPos, facingState, random);
     }
 
     @Override

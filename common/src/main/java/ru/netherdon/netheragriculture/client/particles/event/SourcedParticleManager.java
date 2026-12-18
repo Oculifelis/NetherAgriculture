@@ -26,10 +26,20 @@ public class SourcedParticleManager
     public static void remove(ISourcedParticle particle)
     {
         BlockPos pos = particle.getSourcePos();
-        if (LISTENERS.containsKey(pos))
+        List<ISourcedParticle> particles = LISTENERS.get(pos);
+        if (particles != null)
         {
-            LISTENERS.get(pos).remove(particle);
+            particles.remove(particle);
+            if (particles.isEmpty())
+            {
+                LISTENERS.remove(pos);
+            }
         }
+    }
+
+    public static void clear()
+    {
+        LISTENERS.clear();
     }
 
     public static void fireBlockChange(BlockPos pos, BlockState newState)

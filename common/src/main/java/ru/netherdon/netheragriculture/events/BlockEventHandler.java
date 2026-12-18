@@ -36,7 +36,8 @@ public final class BlockEventHandler
     {
         Block originalBlock = state.getBlock();
         DoublePlantBlock doublePlant = CropConversions.TALL_PLANTS.get(originalBlock);
-        if (doublePlant != null)
+        BlockState doublePlantState = doublePlant == null ? null : doublePlant.defaultBlockState();
+        if (doublePlantState != null && doublePlantState.canSurvive(level, pos) && level.isEmptyBlock(pos.above()))
         {
             if (level.isClientSide())
             {
@@ -44,11 +45,7 @@ public final class BlockEventHandler
             }
             else
             {
-                BlockState doublePlantState = doublePlant.defaultBlockState();
-                if (doublePlantState.canSurvive(level, pos) && level.isEmptyBlock(pos.above()))
-                {
-                    DoublePlantBlock.placeAt(level, doublePlantState, pos, 2);
-                }
+                DoublePlantBlock.placeAt(level, doublePlantState, pos, 2);
                 boneMealStack.shrink(1);
             }
 
