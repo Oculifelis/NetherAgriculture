@@ -8,7 +8,7 @@ displayName="Nether Agriculture"
 authors="NetherDon, Oculifelis"
 displayURL="https://www.curseforge.com/minecraft/mc-mods/nether-agriculture-unofficial"
 logoFile="logo.png"
-description='''Nether crops, food and a black furnace for cooking with Nether ingredients.'''
+description='''Unofficial port. A mod that adds new crops to the Nether.'''
 [[dependencies.netheragriculture]]
 modId="forge"
 mandatory=true
