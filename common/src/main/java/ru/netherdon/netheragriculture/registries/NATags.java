@@ -20,6 +20,7 @@ public final class NATags
     public static class Blocks
     {
         public static final TagKey<Block> WILD_PLANT_SOILS = na("wild_plant_soils");
+        public static final TagKey<Block> NETHER_CROPS = na("nether_crops");
         public static TagKey<Block> NETHERRACKS = c("netherracks");
         public static TagKey<Block> SINFUL_EYES_FERTILE_SOILS = fertileSoils("sinful_eyes");
         public static TagKey<Block> CRIMSON_BERRY_FERTILE_SOILS = fertileSoils("crimson_berry");

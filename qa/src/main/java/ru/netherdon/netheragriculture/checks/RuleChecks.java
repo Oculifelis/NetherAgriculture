@@ -83,6 +83,7 @@ public final class RuleChecks {
             checkLoot(level, player, pos.above(5), override, fabric);
             checkBrewing(server, override);
             WorldRuleChecks.run(level, pos.above(10), override, fabric);
+            BeeChecks.run(level, pos.above(20));
             Files.writeString(Path.of("agriculture-rules.passed"), mode);
         } catch (IOException e) {
             throw new IllegalStateException(e);
