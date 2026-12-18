@@ -33,8 +33,7 @@ public class ClientLevelMixin
     {
         if (blockState.getBlock() instanceof GlowingSporesBlock spores)
         {
-            ItemStack stack = Minecraft.getInstance().player.getMainHandItem();
-            if (spores.canInteractWith(stack))
+            if (spores.canBeInspectedBy(Minecraft.getInstance().player))
             {
                 ((ClientLevel) (Object) this).addParticle(NAParticleTypes.GLOWING_SPORES_MARKER.value(), m + 0.5d, n + 0.5d, o + 0.5d, 0d, 0d, 0d);
             }

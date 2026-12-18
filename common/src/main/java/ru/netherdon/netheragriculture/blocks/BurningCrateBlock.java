@@ -74,7 +74,7 @@ public class BurningCrateBlock extends Block
     private static boolean canBurnAt(Level level, BlockPos pos)
     {
         BlockState stateAbove = level.getBlockState(pos.above());
-        return !stateAbove.isFaceSturdy(level, pos, Direction.DOWN)
+        return !stateAbove.isFaceSturdy(level, pos.above(), Direction.DOWN)
             && stateAbove.getFluidState().isEmpty();
     }
 }
