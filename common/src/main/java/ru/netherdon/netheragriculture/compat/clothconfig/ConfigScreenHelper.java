@@ -69,7 +69,7 @@ public final class ConfigScreenHelper
     public static <V, T extends AbstractFieldBuilder<V, ?, ?>> T init(T t, ModConfigSpec.ConfigValue<V> configValue, ConfigPermission permission)
     {
         t.setDefaultValue(configValue.getDefault());
-        t.setSaveConsumer(permission.levelLoaded() ? (value) ->
+        t.setSaveConsumer(permission.entryAvailable() ? (value) ->
         {
             configValue.set(value);
             configValue.save();

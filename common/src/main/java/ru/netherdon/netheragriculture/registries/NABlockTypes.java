@@ -90,6 +90,17 @@ public final class NABlockTypes
         REGISTER.register("glowing_spores", () -> GlowingSporesBlock.CODEC);
 
 
+    public static final Holder<MapCodec<CrimsonBerryRootsBlock>> CRIMSON_BERRY_ROOTS =
+        REGISTER.register("crimson_berry_roots", () -> CrimsonBerryRootsBlock.CODEC);
+
+    public static final Holder<MapCodec<LothunBlock>> LOTHUN =
+        REGISTER.register("lothun", () -> LothunBlock.CODEC);
+
+    public static final Holder<MapCodec<SinfulEyesBlock>> SINFUL_EYES =
+        REGISTER.register("sinful_eyes", () -> SinfulEyesBlock.CODEC);
+
+    public static final Holder<MapCodec<WildSinfulEyesBlock>> WILD_SINFUL_EYES =
+        REGISTER.register("wild_sinful_eyes", () -> WildSinfulEyesBlock.CODEC);
 
     public static void initialize() {}
 }
