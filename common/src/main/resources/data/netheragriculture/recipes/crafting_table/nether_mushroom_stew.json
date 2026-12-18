@@ -17,11 +17,7 @@
   },
   "conditions": [
     {
-      "type": "forge:not",
-      "value": {
-        "type": "forge:mod_loaded",
-        "modid": "farmersdelight"
-      }
+      "type": "netheragriculture:farmers_delight_integration"
     }
   ]
 }

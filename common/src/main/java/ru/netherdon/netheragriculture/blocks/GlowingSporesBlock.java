@@ -5,6 +5,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -66,6 +67,12 @@ public class GlowingSporesBlock extends Block
         double sporePosZ = blockPos.getZ() + randomSource.nextDouble();
         var particleOptions = new GlowingSporeAirParticleOptions(blockState.getBlock(), blockPos.immutable());
         level.addParticle(particleOptions, sporePosX, sporePosY, sporePosZ, 0d, 0d, 0d);
+    }
+
+    @Override
+    public boolean canBeReplaced(BlockState state, BlockPlaceContext context)
+    {
+        return !context.getItemInHand().is(this.asItem()) && super.canBeReplaced(state, context);
     }
 
     @Override

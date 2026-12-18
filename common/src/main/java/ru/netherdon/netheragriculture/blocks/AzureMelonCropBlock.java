@@ -1,5 +1,6 @@
 package ru.netherdon.netheragriculture.blocks;
 
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
@@ -60,6 +61,11 @@ public class AzureMelonCropBlock extends Block
     @Override
     public BlockState updateShape(BlockState state, Direction facing, BlockState facingState, LevelAccessor level, BlockPos currentPos, BlockPos facingPos)
     {
+        if (facing == Direction.DOWN && !state.canSurvive(level, currentPos))
+        {
+            return Blocks.AIR.defaultBlockState();
+        }
+
         if (!facingState.is(NABlocks.ATTACHED_AZURE_MELON_STEM.value()) && facing == state.getValue(FACING))
         {
             return state.setValue(ATTACHED, false);
@@ -80,7 +86,8 @@ public class AzureMelonCropBlock extends Block
     public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos)
     {
         BlockPos posBelow = pos.below();
-        return level.getBlockState(posBelow).isFaceSturdy(level, posBelow, Direction.UP);
+        BlockState stateBelow = level.getBlockState(posBelow);
+        return stateBelow.getBlock() instanceof NetherFarmlandBlock || stateBelow.isFaceSturdy(level, posBelow, Direction.UP);
     }
 
     @Override

@@ -102,6 +102,65 @@ public final class NetherSurvivalChecks
     }
 
     @GameTest(template = ROOM)
+    public static void placementTillingAndSupport(GameTestHelper h)
+    {
+        var level = h.getLevel();
+        var base = h.absolutePos(new net.minecraft.core.BlockPos(1, 1, 1));
+        var above = base.above();
+        var up = net.minecraft.core.Direction.UP;
+        var player = h.makeMockSurvivalPlayer();
+        var hand = net.minecraft.world.InteractionHand.MAIN_HAND;
+        var stone = net.minecraft.world.level.block.Blocks.STONE.defaultBlockState();
+        var air = net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
+        java.util.function.BiConsumer<net.minecraft.core.BlockPos, net.minecraft.world.item.ItemStack> use = (pos, stack) -> {
+            player.setItemInHand(hand, stack);
+            player.getMainHandItem().useOn(new net.minecraft.world.item.context.UseOnContext(player, hand,
+                new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(pos), up, pos, false)));
+        };
+
+        level.setBlock(base, stone, 3);
+        level.setBlock(above, air, 3);
+        level.setBlock(above.above(), stone, 3);
+        use.accept(base, new net.minecraft.world.item.ItemStack(NAItems.GLOWING_TRAPDOOR.value()));
+        h.assertTrue(level.getBlockState(above).is(NABlocks.GLOWING_TRAPDOOR.value()), "Trapdoor is placed");
+        h.assertTrue(level.getBlockState(above.above()).is(stone.getBlock()), "Placing a trapdoor keeps the block above it");
+        level.setBlock(above.above(), air, 3);
+        level.setBlock(above, air, 3);
+
+        level.setBlock(above, NABlocks.GLOWING_SPORES.value().defaultBlockState(), 3);
+        var bottle = new net.minecraft.world.item.ItemStack(NAItems.GLOWING_SPORES_IN_A_BOTTLE.value());
+        h.assertTrue(!level.getBlockState(above).canBeReplaced(new net.minecraft.world.item.context.BlockPlaceContext(player, hand, bottle,
+            new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(above), up, above, false))), "Bottled spores do not replace a spore cloud");
+        level.setBlock(above, air, 3);
+
+        var nylium = net.minecraft.world.level.block.Blocks.CRIMSON_NYLIUM.defaultBlockState();
+        level.setBlock(base, nylium, 3);
+        level.setBlock(above, stone, 3);
+        use.accept(base, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_HOE));
+        h.assertTrue(level.getBlockState(base).is(nylium.getBlock()), "Covered nylium is not tilled");
+        level.setBlock(above, air, 3);
+        use.accept(base, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_HOE));
+        h.assertTrue(level.getBlockState(base).is(NABlocks.CRIMSON_FARMLAND.value()), "Open nylium is tilled");
+
+        level.setBlock(above, NABlocks.AZURE_MELON_CROP.value().defaultBlockState(), 3);
+        h.assertTrue(level.getBlockState(above).is(NABlocks.AZURE_MELON_CROP.value()), "A grown melon stays on farmland");
+        level.setBlock(base, air, 3);
+        h.assertTrue(level.isEmptyBlock(above), "A grown melon breaks without support");
+
+        level.setBlock(base, nylium, 3);
+        level.setBlock(above, net.minecraft.world.level.block.Blocks.CRIMSON_ROOTS.defaultBlockState(), 3);
+        level.setBlock(above.above(), stone, 3);
+        var meal = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BONE_MEAL, 2);
+        use.accept(above, meal);
+        h.assertTrue(player.getMainHandItem().getCount() == 2, "Blocked roots do not use bone meal");
+        level.setBlock(above.above(), air, 3);
+        use.accept(above, meal);
+        h.assertTrue(player.getMainHandItem().getCount() == 1 && level.getBlockState(above).is(NABlocks.TALL_CRIMSON_ROOTS.value()), "Open roots grow tall");
+        player.setItemInHand(hand, net.minecraft.world.item.ItemStack.EMPTY);
+        h.succeed();
+    }
+
+    @GameTest(template = ROOM)
     public static void tillAndGrowOnBothSoils(GameTestHelper h)
     {
         var level = h.getLevel();

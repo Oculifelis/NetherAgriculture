@@ -1,5 +1,7 @@
 package ru.netherdon.netheragriculture.blocks;
 
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -52,6 +54,17 @@ public class AzureMelonBlock extends Block
     {
         int count = state.getValue(MELONS);
         return SHAPE_BY_COUNT[count - 1];
+    }
+
+    @Override
+    public BlockState updateShape(BlockState state, Direction facing, BlockState facingState, LevelAccessor level, BlockPos currentPos, BlockPos facingPos)
+    {
+        if (facing == Direction.DOWN && !state.canSurvive(level, currentPos))
+        {
+            return Blocks.AIR.defaultBlockState();
+        }
+
+        return super.updateShape(state, facing, facingState, level, currentPos, facingPos);
     }
 
     @Override

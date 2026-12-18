@@ -3,6 +3,8 @@ package ru.netherdon.netheragriculture.events;
 import com.google.common.base.Suppliers;
 import com.google.common.collect.ImmutableMap;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -38,19 +40,25 @@ public final class BlockEventHandler
         return null;
     }
 
+    /** Tilling needs a side or top click and room above, or the farmland would turn to netherrack at once. */
+    @Nullable
+    public static BlockState hoeTill(BlockState state, UseOnContext context)
+    {
+        BlockState farmland = hoeTill(state);
+        return farmland != null && context.getClickedFace() != Direction.DOWN
+            && farmland.canSurvive(context.getLevel(), context.getClickedPos()) ? farmland : null;
+    }
+
     public static boolean applyBoneMeal(BlockState state, Level level, BlockPos pos)
     {
         Block originalBlock = state.getBlock();
-        if (DOUBLE_PLANTS.get().containsKey(originalBlock))
+        DoublePlantBlock doublePlant = DOUBLE_PLANTS.get().get(originalBlock);
+        BlockState doublePlantState = doublePlant == null ? null : doublePlant.defaultBlockState();
+        if (doublePlantState != null && doublePlantState.canSurvive(level, pos) && level.isEmptyBlock(pos.above()))
         {
             if (!level.isClientSide)
             {
-                DoublePlantBlock doublePlant = DOUBLE_PLANTS.get().get(originalBlock);
-                BlockState doublePlantState = doublePlant.defaultBlockState();
-                if (doublePlantState.canSurvive(level, pos) && level.isEmptyBlock(pos.above()))
-                {
-                    DoublePlantBlock.placeAt(level, doublePlantState, pos, 2);
-                }
+                DoublePlantBlock.placeAt(level, doublePlantState, pos, 2);
             }
 
             return true;
