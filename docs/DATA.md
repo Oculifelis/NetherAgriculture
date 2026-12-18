@@ -28,7 +28,8 @@ Run `gradlew -PcropRuleTests :fabric:runRuleDefaults :fabric:runRuleOverride :ne
 
 ## Wild plants, vines and Warp
 
-- `data/netheragriculture/tags/block/wild_plant_soils.json` adds soils for wild Lothun, Sinful Eyes, roots and berry sprouts. The shipped tag includes nylium and soul soil. Each plant retains its ordinary vanilla planting conditions. Nether roots also accept the existing `c:netherracks` tag.
+- `data/netheragriculture/tags/block/wild_plant_soils.json` sets the ground for wild Lothun, Sinful Eyes, Azure Melons, roots and berry sprouts, both for placing them and for world generation, tall roots included. The shipped tag includes nylium and soul soil. Each plant retains its ordinary vanilla planting conditions. Nether roots also accept the existing `c:netherracks` tag.
+- `data/netheragriculture/tags/block/fertile_soils/<crop>.json` lists extra ground that crop can be planted on, and it grows faster there. Nether farmland always works.
 - In `data/netheragriculture/tags/block/vine_fruit/<namespace>/<fruit>.json`, list the vines that grow and attach to that fruit. Wild vines grow wild mortofruct by default. A different block uses its default state for natural growth, bonemeal and world generation. An empty mapping disables fruit. When a vine occurs in several fruit tags, the first matching tag in Minecraft identifier order wins.
 - `data/netheragriculture/tags/entity_type/warp_hunters.json` and `tags/mob_effect/provoking_effects.json` select hunters and the effects whose bearers they target. Defaults are endermen and Warp. Enderman subclasses inherit the base entry while it is present.
 

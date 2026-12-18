@@ -81,7 +81,7 @@ public class NetherCropBlock extends CropBlock implements INetherCrop
     @Override
     protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos)
     {
-        return state.getBlock() instanceof NetherFarmlandBlock;
+        return state.getBlock() instanceof NetherFarmlandBlock || this.isFertileSoil(state);
     }
 
     @Override
