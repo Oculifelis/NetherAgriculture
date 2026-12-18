@@ -1,5 +1,5 @@
 {
-  "type": "minecraft:nether_forest_vegetation",
+  "type": "netheragriculture:nether_forest_vegetation",
   "config": {
     "spread_height": 4,
     "spread_width": 4,
