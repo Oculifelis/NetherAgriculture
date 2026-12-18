@@ -1,8 +1,8 @@
 package ru.netherdon.netheragriculture.world;
 
+import ru.netherdon.netheragriculture.registries.NATags;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
@@ -24,7 +24,7 @@ public class TallNetherVegetationFeature extends Feature<TallNetherVegetationCon
         BlockState state = level.getBlockState(pos.below());
         TallNetherVegetationConfig config = featurePlaceContext.config();
         RandomSource randomSource = featurePlaceContext.random();
-        if (!state.is(BlockTags.NYLIUM))
+        if (!state.is(NATags.Blocks.WILD_PLANT_SOILS))
         {
             return false;
         }

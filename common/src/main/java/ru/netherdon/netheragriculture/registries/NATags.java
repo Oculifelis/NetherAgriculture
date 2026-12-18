@@ -1,5 +1,6 @@
 package ru.netherdon.netheragriculture.registries;
 
+import ru.netherdon.netheragriculture.registries.NATags;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -17,6 +18,7 @@ public final class NATags
 
     public static class Blocks
     {
+        public static final TagKey<Block> WILD_PLANT_SOILS = na("wild_plant_soils");
         public static TagKey<Block> NETHERRACKS = net.minecraftforge.common.Tags.Blocks.NETHERRACK;
         public static TagKey<Block> SINFUL_EYES_FERTILE_SOILS = fertileSoils("sinful_eyes");
         public static TagKey<Block> CRIMSON_BERRY_FERTILE_SOILS = fertileSoils("crimson_berry");

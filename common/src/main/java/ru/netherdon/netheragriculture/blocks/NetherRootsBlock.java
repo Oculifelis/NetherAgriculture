@@ -3,7 +3,6 @@ package ru.netherdon.netheragriculture.blocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -38,8 +37,7 @@ public class NetherRootsBlock extends BushBlock implements BonemealableBlock
     protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos)
     {
         return state.is(NATags.Blocks.NETHERRACKS)
-            || state.is(BlockTags.NYLIUM)
-            || state.is(Blocks.SOUL_SOIL)
+            || state.is(NATags.Blocks.WILD_PLANT_SOILS)
             || super.mayPlaceOn(state, level, pos);
     }
 

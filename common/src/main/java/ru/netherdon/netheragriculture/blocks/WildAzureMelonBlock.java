@@ -1,10 +1,10 @@
 package ru.netherdon.netheragriculture.blocks;
 
+import ru.netherdon.netheragriculture.registries.NATags;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.core.BlockPos;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
@@ -53,7 +53,7 @@ public class WildAzureMelonBlock extends Block
     {
         BlockPos posBelow = pos.below();
         BlockState stateBelow = level.getBlockState(posBelow);
-        return stateBelow.is(BlockTags.NYLIUM);
+        return stateBelow.is(NATags.Blocks.WILD_PLANT_SOILS);
     }
 
 }

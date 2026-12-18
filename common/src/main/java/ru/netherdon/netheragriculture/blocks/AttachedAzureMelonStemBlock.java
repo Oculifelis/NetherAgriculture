@@ -1,5 +1,6 @@
 package ru.netherdon.netheragriculture.blocks;
 
+import ru.netherdon.netheragriculture.registries.NATags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
@@ -61,7 +62,7 @@ public class AttachedAzureMelonStemBlock extends BushBlock
     @Override
     protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos)
     {
-        return state.getBlock() instanceof NetherFarmlandBlock;
+        return state.getBlock() instanceof NetherFarmlandBlock || state.is(NATags.Blocks.AZURE_MELON_FERTILE_SOILS);
     }
 
     @Override
