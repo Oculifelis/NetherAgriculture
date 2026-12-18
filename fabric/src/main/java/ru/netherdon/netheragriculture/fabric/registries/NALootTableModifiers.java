@@ -111,7 +111,6 @@ public final class NALootTableModifiers
 
             for (LootPoolEntryContainer container : oldEntries)
             {
-                poolBuilder.add(container);
                 if (container instanceof LootItem lootItem && modifiers.containsKey(lootItem.item.value()))
                 {
                     poolBuilder.add(modifiers.get(lootItem.item.value()).modify(lootItem));
