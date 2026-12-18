@@ -25,7 +25,7 @@ public class NetherAgricultureClient
     public static void showSporeMarker(GlowingSporesBlock spores, Level level, BlockPos pos)
     {
         var player = Minecraft.getInstance().player;
-        if (player != null && spores.canInteractWith(player.getMainHandItem()))
+        if (spores.canBeInspectedBy(player))
             level.addParticle(NAParticleTypes.GLOWING_SPORES_MARKER.value(), pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 0, 0, 0);
     }
 

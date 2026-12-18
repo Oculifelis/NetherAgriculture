@@ -43,6 +43,7 @@ public class NAJeiPlugin implements IModPlugin
     {
         IModPlugin.super.registerRecipeCatalysts(registration);
         registration.addRecipeCatalyst(NAItems.BLACK_FURNACE.value().getDefaultInstance(), NetherCookingCategory.TYPE);
+        registration.addRecipeCatalyst(NAItems.BLACK_FURNACE.value().getDefaultInstance(), RecipeTypes.FUELING);
     }
 
     @Override

@@ -34,8 +34,7 @@ public class GlowingSporesBlockMarker extends TextureSheetParticle
     {
         if (this.isAlive())
         {
-            ItemStack stack = Minecraft.getInstance().player.getMainHandItem();
-            if (!this.level.getBlockState(this.sourcePos).is(this.sourceBlock) || !this.sourceBlock.canInteractWith(stack))
+            if (!this.level.getBlockState(this.sourcePos).is(this.sourceBlock) || !this.sourceBlock.canBeInspectedBy(Minecraft.getInstance().player))
             {
                 this.remove();
             }

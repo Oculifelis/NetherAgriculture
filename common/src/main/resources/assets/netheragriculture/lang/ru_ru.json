@@ -64,6 +64,7 @@
   "block.netheragriculture.azure_melon_crop": "Лазурная дыня",
   "block.netheragriculture.azure_melon_stem": "Стебель лазурной дыни",
   "block.netheragriculture.attached_azure_melon_stem": "Стебель лазурной дыни",
+  "block.netheragriculture.wild_azure_melon": "Дикая лазурная дыня",
   "block.netheragriculture.dead_vines": "Мёртвая лоза",
   "block.netheragriculture.sinful_eyes": "Глаза грешников",
   "block.netheragriculture.wild_sinful_eyes": "Дикие глаза грешников",
@@ -138,12 +139,12 @@
 
   "effect.netheragriculture.warp": "Искажение",
   "effect.netheragriculture.warp.description": "Даёт небольшой шанс спавна эндермита. Эндермены враждебны к носителю эффекта.",
-  "effect.netheragriculture.warp.desc": "Даёт небольшой шанс спавна эндермита.",
+  "effect.netheragriculture.warp.desc": "Даёт небольшой шанс спавна эндермита. Эндермены враждебны к носителю эффекта.",
   "effect.netheragriculture.blaze_flight": "Полёт всполоха",
   "effect.netheragriculture.blaze_flight.description": "Даёт игроку возможность летать и поджигает его во время полёта.",
   "effect.netheragriculture.blaze_flight.desc": "Даёт возможность летать и поджигает во время полёта.",
   "effect.netheragriculture.internal_heat": "Внутреннее тепло",
-  "effect.netheragriculture.internal_heat.description": "Лавомерка, пораженная этим эффектом, не задыхается вне источников тепла.",
+  "effect.netheragriculture.internal_heat.description": "Лавомерки под этим эффектом не мёрзнут и не замедляются вдали от лавы.",
   "effect.netheragriculture.long_legs": "Длинные ноги",
   "effect.netheragriculture.long_legs.description": "Немного увеличивает высоту шага.",
 
@@ -156,6 +157,8 @@
   "config.category.netheragriculture.overrides": "Переопределение",
   "config.category.netheragriculture.entity": "Сущности",
   "config.category.netheragriculture.mod_compatibility": "Совместимость с модами",
+  "config.category.netheragriculture.mod_compatibility.farmers_delight": "Farmer's Delight",
+  "config.category.netheragriculture.mod_compatibility.nethers_delight": "My Nether's Delight",
 
   "config.category.netheragriculture.overrides.loot": "Модификаторы добычи",
   "config.category.netheragriculture.overrides.configured_feature": "Модификаторы генерации",
@@ -209,5 +212,11 @@
   "tag.block.netheragriculture.fertile_soils.lothun": "Плодородные почвы для лотуна",
   "tag.block.netheragriculture.glowing_stems": "Светящиеся стебли",
   "netheragriculture.viewer.cooking_time": "%s с",
-  "netheragriculture.viewer.experience": "%s опыта"
+  "netheragriculture.viewer.experience": "%s опыта",
+  "jei.netheragriculture.info.hoglin_meat": "Хоглины роняют сырое мясо хоглина вместо сырой свинины. Оно также может заменить свинину в сундуках конюшен хоглинов в бастионах. Эти источники зависят от модификаторов добычи в сборке.",
+  "jei.netheragriculture.info.strider_leg": "Лавомерки роняют сырые ноги лавомерки благодаря модификатору добычи мода. Готовьте их в черной печи; её рецепты показаны в категории «Незерская готовка».",
+  "jei.netheragriculture.info.blaze_fruit_seed": "Семена огненного фрукта можно найти в сундуках крепостей незера. Выращивание и сбор огненного фрукта также дают семена. Добавки в сундуки зависят от модификаторов добычи в сборке.",
+  "jei.netheragriculture.info.crimson_berries": "Собирайте выросшие корни багровой ягоды, чтобы получить багровые ягоды. Ростки и молодые корни при разрушении дают семена, а из ягод можно скрафтить семена. Семена также встречаются в сундуках крепостей незера, если включён модификатор добычи сундуков.",
+  "jei.netheragriculture.info.warped_berries": "Собирайте выросшие корни искажённой ягоды, чтобы получить искажённые ягоды. Ростки и молодые корни при разрушении дают семена, а из ягод можно скрафтить семена. Семена также встречаются в сундуках крепостей незера, если включён модификатор добычи сундуков.",
+  "jei.netheragriculture.info.loot_modifiers": "По умолчанию в сундуках крепостей незера появляются дополнительные припасы, а с лавомерок падают их ноги. Без My Nether's Delight хоглины и сундуки конюшен хоглинов в бастионах также дают сырое мясо хоглина вместо свинины. Это можно изменить набором данных."
 }

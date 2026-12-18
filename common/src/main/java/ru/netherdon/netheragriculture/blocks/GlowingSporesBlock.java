@@ -9,6 +9,7 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUtils;
@@ -25,6 +26,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import ru.netherdon.netheragriculture.client.particles.options.GlowingSporeAirParticleOptions;
 
+import net.minecraft.world.phys.shapes.EntityCollisionContext;
 import java.util.List;
 
 public class GlowingSporesBlock extends Block
@@ -78,12 +80,11 @@ public class GlowingSporesBlock extends Block
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context)
     {
-        for (Item item : this.getInteractableItems())
+        if (context instanceof EntityCollisionContext entityContext
+            && entityContext.getEntity() instanceof LivingEntity living
+            && this.canBeInspectedBy(living))
         {
-            if (context.isHoldingItem(item))
-            {
-                return super.getShape(state, level, pos, context);
-            }
+            return super.getShape(state, level, pos, context);
         }
 
         return Shapes.empty();
@@ -117,5 +118,10 @@ public class GlowingSporesBlock extends Block
     public boolean canInteractWith(ItemStack stack)
     {
         return stack.is(this.asItem()) || stack.is(this.getContainer());
+    }
+
+    public boolean canBeInspectedBy(@org.jetbrains.annotations.Nullable LivingEntity entity)
+    {
+        return entity != null && (this.canInteractWith(entity.getMainHandItem()) || this.canInteractWith(entity.getOffhandItem()));
     }
 }
