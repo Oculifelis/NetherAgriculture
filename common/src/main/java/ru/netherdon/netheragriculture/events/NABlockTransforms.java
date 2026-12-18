@@ -2,7 +2,6 @@ package ru.netherdon.netheragriculture.events;
 
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
-import net.minecraft.core.Vec3i;
 import net.minecraft.core.component.BlockTransformer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.component.BlockTransformers;
@@ -28,7 +27,7 @@ public final class NABlockTransforms
     public static void reload()
     {
         // Farmland under a solid block would turn to netherrack at once.
-        var roomAbove = BlockPredicate.not(BlockPredicate.hasSturdyFace(new Vec3i(0, 1, 0), Direction.DOWN));
+        var roomAbove = BlockPredicate.not(BlockPredicate.hasSturdyFace(Direction.UP, Direction.DOWN));
         var tillRules = RuleBasedStateProvider.builder();
         CropConversions.FARMLANDS.forEach((from, to) -> tillRules.ifTrueThenProvide(
                 BlockPredicate.allOf(BlockPredicate.matchesBlocks(from), roomAbove), to));
