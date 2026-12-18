@@ -1,10 +1,10 @@
 package ru.netherdon.netheragriculture.world;
 
+import ru.netherdon.netheragriculture.registries.NATags;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
@@ -14,7 +14,8 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 
 // Minecraft 26.3 removed the vanilla nether_forest_vegetation feature type.
-// This is the same placement logic as the vanilla type in earlier versions.
+// Same placement logic as the vanilla type in earlier versions, but the ground under the patch
+// is read from the netheragriculture:wild_plant_soils tag instead of minecraft:nylium.
 public record NetherForestVegetationFeature(Holder<BlockStateProvider> stateProvider, int spreadWidth, int spreadHeight) implements Feature
 {
     public static final MapCodec<NetherForestVegetationFeature> CODEC = RecordCodecBuilder.mapCodec((instance) ->
@@ -35,7 +36,7 @@ public record NetherForestVegetationFeature(Holder<BlockStateProvider> stateProv
     public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin)
     {
         BlockState belowState = level.getBlockState(origin.below());
-        if (!belowState.is(BlockTags.NYLIUM))
+        if (!belowState.is(NATags.Blocks.WILD_PLANT_SOILS))
         {
             return false;
         }

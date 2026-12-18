@@ -33,7 +33,8 @@ final class WorldRuleChecks {
     static void run(ServerLevel level, BlockPos pos, boolean override, boolean fabric) {
         var soil = pos.below();
         for (var plant : List.of(NABlocks.CRIMSON_BERRY_SPROUTS.value(), NABlocks.NETHER_ROOTS.value(),
-                NABlocks.TALL_WARPED_ROOTS.value(), NABlocks.WILD_LOTHUN.value(), NABlocks.WILD_SINFUL_EYES.value())) {
+                NABlocks.TALL_WARPED_ROOTS.value(), NABlocks.WILD_LOTHUN.value(), NABlocks.WILD_SINFUL_EYES.value(),
+                NABlocks.WILD_AZURE_MELON.value())) {
             level.setBlockAndUpdate(soil, Blocks.IRON_BLOCK.defaultBlockState());
             check(plant.defaultBlockState().canSurvive(level, pos) == override, "Wild plant on iron " + plant);
             if (!override) {
